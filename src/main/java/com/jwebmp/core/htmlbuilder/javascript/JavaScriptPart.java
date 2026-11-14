@@ -38,7 +38,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.logging.Level;
 
-import static com.guicedee.client.implementations.ObjectBinderKeys.*;
+import static com.guicedee.modules.services.jsonrepresentation.ObjectBinderKeys.*;
 
 /**
  * Defines a section of a JavaScript part e.g. Position

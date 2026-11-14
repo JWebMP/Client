@@ -24,7 +24,7 @@ import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.annotation.JsonDeserialize;
 import tools.jackson.databind.annotation.JsonSerialize;
 import com.guicedee.client.IGuiceContext;
-import com.guicedee.client.implementations.ObjectBinderKeys;
+import com.guicedee.modules.services.jsonrepresentation.ObjectBinderKeys;
 import com.guicedee.modules.services.jsonrepresentation.IJsonRepresentation;
 import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
 import lombok.extern.java.Log;
