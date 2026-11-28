@@ -1,0 +1,22 @@
+{
+  "reflection": [
+    {
+      "type": "com.jwebmp.core.base.ajax.AjaxCall",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.jwebmp.core.base.ajax.AjaxResponse",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    }
+  ]
+}
