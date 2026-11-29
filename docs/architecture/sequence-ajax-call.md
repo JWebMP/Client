@@ -19,5 +19,5 @@ sequenceDiagram
 ```
 
 **Flow notes**
-- `AjaxCall` and `AjaxResponse` are bound per request via `CallScope` from GuicedEE.
+- `AjaxCall` and `AjaxResponse` are bound per request via `CallScope` from Guiced.
 - Interceptors are discovered through `JWebMPInterceptionBinder` keys and can short-circuit or augment the response.

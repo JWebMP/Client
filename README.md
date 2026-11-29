@@ -18,7 +18,7 @@ Every interface defined here serves **dual purposes**:
 - **Compile-time contracts** — higher-level modules code against the interfaces in this library, enabling strict type safety across the ecosystem without circular dependencies
 - **Runtime SPI discovery** — implementations are discovered via `ServiceLoader` (`provides…with` in JPMS or `META-INF/services`), keeping the module graph clean and extensible
 
-Built on [GuicedEE Client](../../GuicedEE/client) · [JWebMP](https://jwebmp.com) · JPMS module `com.jwebmp.client` · Java 25+
+Built on [Guiced Client](../../GuicedEE/client) · [JWebMP](https://jwebmp.com) · JPMS module `com.jwebmp.client` · Java 25+
 
 ## 📦 Installation
 
