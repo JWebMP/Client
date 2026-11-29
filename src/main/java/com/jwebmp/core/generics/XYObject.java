@@ -35,105 +35,90 @@ import java.util.*;
  * @author GedMarc
  * @since 25 Dec 2015
  */
-public class XYObject<X extends Serializable, Y extends Serializable>
+public class XYObject<X extends Serializable, Y extends Serializable> {
 
-{
+    private final SimpleDateFormat outputFormat;
 
+    @JsonIgnore
+    private X X;
 
-	private final SimpleDateFormat outputFormat;
+    @JsonIgnore
+    private Y Y;
 
-	@JsonIgnore
-	private X X;
-	@JsonIgnore
-	private Y Y;
+    /**
+     * Constructs a blank XY Object
+     */
+    public XYObject() {
+        outputFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+    }
 
-	/**
-	 * Constructs a blank XY Object
-	 */
-	public XYObject()
-	{
-		outputFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-	}
+    /**
+     * Constructs with this XY Object
+     *
+     * @param X
+     * @param Y
+     */
+    public XYObject(X X, Y Y) {
+        outputFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        this.X = X;
+        this.Y = Y;
+    }
 
-	/**
-	 * Constructs with this XY Object
-	 *
-	 * @param X
-	 * @param Y
-	 */
-	public XYObject(X X, Y Y)
-	{
-		outputFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-		this.X = X;
-		this.Y = Y;
-	}
+    /**
+     * An Array Representation [X,Y]
+     *
+     * @return
+     */
+    @Override
+    @JsonValue
+    @JsonRawValue
+    public String toString() {
+        if (getX() != null && getY() != null) {
+            if (!StringUtils.isNumericSpace(getX().toString())) {
+                if (getX() instanceof Date) {
+                    return "['" + outputFormat.format((Date) getX()) + "'," + getY() + "]";
+                } else if (getX() instanceof String) {
+                    return "['" + getX() + "'," + getY() + "]";
+                }
+            }
+            return "[" + getX() + StaticStrings.STRING_COMMNA + getY() + "]";
+        }
+        return "[]";
+    }
 
-	/**
-	 * An Array Representation [X,Y]
-	 *
-	 * @return
-	 */
-	@Override
-	@JsonValue
-	@JsonRawValue
-	public String toString()
-	{
-		if (getX() != null && getY() != null)
-		{
-			if (!StringUtils.isNumericSpace(getX().toString()))
-			{
-				if (getX() instanceof Date)
-				{
-					return "['" + outputFormat.format((Date) getX()) + "'," + getY() + "]";
-				}
-				else if (getX() instanceof String)
-				{
-					return "['" + getX() + "'," + getY() + "]";
-				}
-			}
-			return "[" + getX() + StaticStrings.STRING_COMMNA + getY() + "]";
-		}
-		return "[]";
-	}
+    /**
+     * Returns X
+     *
+     * @return
+     */
+    public X getX() {
+        return X;
+    }
 
-	/**
-	 * Returns X
-	 *
-	 * @return
-	 */
-	public X getX()
-	{
-		return X;
-	}
+    /**
+     * Sets X
+     *
+     * @param X
+     */
+    public void setX(X X) {
+        this.X = X;
+    }
 
-	/**
-	 * Sets X
-	 *
-	 * @param X
-	 */
-	public void setX(X X)
-	{
-		this.X = X;
-	}
+    /**
+     * Returns Y
+     *
+     * @return
+     */
+    public Y getY() {
+        return Y;
+    }
 
-	/**
-	 * Returns Y
-	 *
-	 * @return
-	 */
-	public Y getY()
-	{
-		return Y;
-	}
-
-	/**
-	 * Sets Y
-	 *
-	 * @param Y
-	 */
-	public void setY(Y Y)
-	{
-		this.Y = Y;
-	}
-
+    /**
+     * Sets Y
+     *
+     * @param Y
+     */
+    public void setY(Y Y) {
+        this.Y = Y;
+    }
 }

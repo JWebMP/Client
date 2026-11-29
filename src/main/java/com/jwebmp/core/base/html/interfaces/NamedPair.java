@@ -27,20 +27,18 @@ package com.jwebmp.core.base.html.interfaces;
  * @version 1.0
  * @since 2014/12/09
  */
+public interface NamedPair<S, T> {
+    /**
+     * Returns the left value
+     *
+     * @return
+     */
+    S getLeft();
 
-public interface NamedPair<S, T>
-{
-	/**
-	 * Returns the left value
-	 *
-	 * @return
-	 */
-	S getLeft();
-
-	/**
-	 * returns the right value
-	 *
-	 * @return
-	 */
-	T getRight();
+    /**
+     * returns the right value
+     *
+     * @return
+     */
+    T getRight();
 }

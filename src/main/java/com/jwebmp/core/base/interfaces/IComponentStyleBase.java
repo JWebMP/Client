@@ -30,8 +30,7 @@ import java.util.Map;
  * @author GedMarc
  * @since Sep 26, 2016
  */
-public interface IComponentStyleBase<J extends IComponentStyleBase<J>>
-        extends CastableComponent<J> {
+public interface IComponentStyleBase<J extends IComponentStyleBase<J>> extends CastableComponent<J> {
 
     /**
      * Adds a CSS object to the component with the given type
@@ -109,6 +108,5 @@ public interface IComponentStyleBase<J extends IComponentStyleBase<J>>
      *                           <p>
      * @return The Component CSS
      */
-    
     StringBuilder renderCss(int tabCount, boolean renderOpening, boolean renderInQuotations, boolean isAjaxCall);
 }

@@ -24,21 +24,17 @@ import com.fasterxml.jackson.annotation.*;
  * @author GedMarc
  * @since 25 Dec 2015
  */
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY,
-		getterVisibility = JsonAutoDetect.Visibility.NONE,
-		setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
-public abstract class FunctionPart
-		extends JavascriptLiteralFunction
-{
+public abstract class FunctionPart extends JavascriptLiteralFunction {
 
-
-	/**
-	 * Constructs a new literal function part
-	 */
-	public FunctionPart()
-	{
-		//Nothing needed
-	}
-
+    /**
+     * Constructs a new literal function part
+     */
+    public FunctionPart() {
+        // Nothing needed
+    }
 }

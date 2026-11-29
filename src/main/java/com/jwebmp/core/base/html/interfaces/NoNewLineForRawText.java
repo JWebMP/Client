@@ -23,8 +23,4 @@ package com.jwebmp.core.base.html.interfaces;
  * @version 1.0
  * @since 2014 09 23
  */
-
-public interface NoNewLineForRawText
-{
-
-}
+public interface NoNewLineForRawText {}

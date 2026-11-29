@@ -25,78 +25,72 @@ import com.jwebmp.core.generics.*;
  * @version 1.0
  * @since 2014/12/09
  */
-public class CSSReference
-		extends WebReference<CSSReference>
-{
-	/**
-	 * Construct a new CSS File Reference
-	 * <p>
-	 *
-	 * @param name
-	 * 		The name of the reference
-	 * @param version
-	 * 		The version of the reference
-	 * @param localReference
-	 * 		The local reference
-	 * @param remoteReference
-	 * 		The remote reference
-	 * @param sortOrder
-	 * 		The sort order for the reference
-	 */
-	public CSSReference(String name, Double version, String localReference, String remoteReference, int sortOrder)
-	{
-		super(name, version, localReference, remoteReference, sortOrder);
-	}
+public class CSSReference extends WebReference<CSSReference> {
+    /**
+     * Construct a new CSS File Reference
+     * <p>
+     *
+     * @param name
+     * 		The name of the reference
+     * @param version
+     * 		The version of the reference
+     * @param localReference
+     * 		The local reference
+     * @param remoteReference
+     * 		The remote reference
+     * @param sortOrder
+     * 		The sort order for the reference
+     */
+    public CSSReference(String name, Double version, String localReference, String remoteReference, int sortOrder) {
+        super(name, version, localReference, remoteReference, sortOrder);
+    }
 
-	/**
-	 * Construct a new CSS File Reference
-	 * <p>
-	 *
-	 * @param name
-	 * 		The name of the reference
-	 * @param version
-	 * 		The version of the reference
-	 * @param localReference
-	 * 		The local reference
-	 * @param remoteReference
-	 * 		The remote reference
-	 */
-	public CSSReference(String name, Double version, String localReference, String remoteReference)
-	{
-		super(name, version, localReference, remoteReference);
-	}
+    /**
+     * Construct a new CSS File Reference
+     * <p>
+     *
+     * @param name
+     * 		The name of the reference
+     * @param version
+     * 		The version of the reference
+     * @param localReference
+     * 		The local reference
+     * @param remoteReference
+     * 		The remote reference
+     */
+    public CSSReference(String name, Double version, String localReference, String remoteReference) {
+        super(name, version, localReference, remoteReference);
+    }
 
-	/**
-	 * Construct a new CSS File Reference
-	 * <p>
-	 *
-	 * @param name
-	 * 		The name of the reference
-	 * @param version
-	 * 		The version of the reference
-	 * @param localReference
-	 * 		The local reference
-	 */
-	public CSSReference(String name, Double version, String localReference)
-	{
-		super(name, version, localReference, localReference);
-	}
+    /**
+     * Construct a new CSS File Reference
+     * <p>
+     *
+     * @param name
+     * 		The name of the reference
+     * @param version
+     * 		The version of the reference
+     * @param localReference
+     * 		The local reference
+     */
+    public CSSReference(String name, Double version, String localReference) {
+        super(name, version, localReference, localReference);
+    }
 
-	/**
-	 * Construct a new CSS File Reference
-	 * <p>
-	 *
-	 * @param name
-	 * 		The name of the reference
-	 * @param version
-	 * 		The version of the reference
-	 * @param localReference
-	 * 		The local reference
-	 * @param sortOrder
-	 * 		The sort order for the reference
-	 */
-	public CSSReference(String name, Double version, String localReference, int sortOrder)
-	{
-		super(name, version, localReference, localReference, sortOrder);
-	}
+    /**
+     * Construct a new CSS File Reference
+     * <p>
+     *
+     * @param name
+     * 		The name of the reference
+     * @param version
+     * 		The version of the reference
+     * @param localReference
+     * 		The local reference
+     * @param sortOrder
+     * 		The sort order for the reference
+     */
+    public CSSReference(String name, Double version, String localReference, int sortOrder) {
+        super(name, version, localReference, localReference, sortOrder);
+    }
 }

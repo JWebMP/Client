@@ -25,55 +25,51 @@ package com.jwebmp.core.generics;
  * @version 1.0
  * @since 2014/05/16
  */
+public enum CompassPoints {
+    /**
+     * North
+     */
+    N,
+    /**
+     * East
+     */
+    E,
+    /**
+     * South
+     */
+    S,
+    /**
+     * West
+     */
+    W,
+    /**
+     * North-East
+     */
+    NE,
+    /**
+     * South-East
+     */
+    SE,
+    /**
+     * South West
+     */
+    SW,
+    /**
+     * North West
+     */
+    NW,
+    /**
+     * All Handles
+     */
+    ALL;
 
-public enum CompassPoints
-{
-	/**
-	 * North
-	 */
-	N,
-	/**
-	 * East
-	 */
-	E,
-	/**
-	 * South
-	 */
-	S,
-	/**
-	 * West
-	 */
-	W,
-	/**
-	 * North-East
-	 */
-	NE,
-	/**
-	 * South-East
-	 */
-	SE,
-	/**
-	 * South West
-	 */
-	SW,
-	/**
-	 * North West
-	 */
-	NW,
-	/**
-	 * All Handles
-	 */
-	ALL;
-
-	/**
-	 * Returns the name of this Resize Handler
-	 *
-	 * @return Lowercase Name
-	 */
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase();
-
-	}
+    /**
+     * Returns the name of this Resize Handler
+     *
+     * @return Lowercase Name
+     */
+    @Override
+    public String toString() {
+        return name().toLowerCase();
+    }
 }

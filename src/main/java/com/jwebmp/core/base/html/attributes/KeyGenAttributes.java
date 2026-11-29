@@ -32,49 +32,45 @@ import com.jwebmp.core.base.html.interfaces.*;
  * 		<p>
  * @since Feb 9, 2015
  */
-public enum KeyGenAttributes
-		implements AttributeDefinitions
-{
+public enum KeyGenAttributes implements AttributeDefinitions {
 
-	/**
-	 * Sets or returns whether a keygen field automatically gets focus when the page loads, or not
-	 */
-	AutoFocus,
-	/**
-	 * Sets or returns the value of the challenge attribute of a keygen field
-	 */
-	Challenge,
-	/**
-	 * Sets or returns whether a keygen field is disabled, or not
-	 */
-	Disabled,
-	/**
-	 * Returns a reference to the form that contains the keygen field
-	 * <p>
-	 */
-	Form,
-	/**
-	 * Sets or returns the value of the keytype attribute of a keygen field
-	 */
-	KeyType,
-	/**
-	 * Sets or returns the value of the name attribute of a keygen field
-	 */
-	Name,
-	/**
-	 * Returns which type of form element the keygen field is
-	 */
-	Type;
+    /**
+     * Sets or returns whether a keygen field automatically gets focus when the page loads, or not
+     */
+    AutoFocus,
+    /**
+     * Sets or returns the value of the challenge attribute of a keygen field
+     */
+    Challenge,
+    /**
+     * Sets or returns whether a keygen field is disabled, or not
+     */
+    Disabled,
+    /**
+     * Returns a reference to the form that contains the keygen field
+     * <p>
+     */
+    Form,
+    /**
+     * Sets or returns the value of the keytype attribute of a keygen field
+     */
+    KeyType,
+    /**
+     * Sets or returns the value of the name attribute of a keygen field
+     */
+    Name,
+    /**
+     * Returns which type of form element the keygen field is
+     */
+    Type;
 
-	@Override
-	public boolean isKeyword()
-	{
-		return false;
-	}
-	
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase();
-	}
+    @Override
+    public boolean isKeyword() {
+        return false;
+    }
+
+    @Override
+    public String toString() {
+        return name().toLowerCase();
+    }
 }

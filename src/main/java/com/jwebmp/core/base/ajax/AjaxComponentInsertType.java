@@ -20,50 +20,39 @@ package com.jwebmp.core.base.ajax;
  * @author GedMarc
  * @since 22 Apr 2017
  */
-public enum AjaxComponentInsertType
-{
-	Replace,
-	Append,
-	Prepend,
-	Insert,
-	Remove,
-	Insert_Last("InsertLast");
-	/**
-	 * Any sub data
-	 */
-	private String data;
+public enum AjaxComponentInsertType {
+    Replace,
+    Append,
+    Prepend,
+    Insert,
+    Remove,
+    Insert_Last("InsertLast");
+    /**
+     * Any sub data
+     */
+    private String data;
 
-	/**
-	 * A new AjaxComponentInsertType
-	 */
-	AjaxComponentInsertType()
-	{
+    /**
+     * A new AjaxComponentInsertType
+     */
+    AjaxComponentInsertType() {}
 
-	}
+    /**
+     * A new AjaxComponentInsertType with data
+     */
+    AjaxComponentInsertType(String data) {}
 
-	/**
-	 * A new AjaxComponentInsertType with data
-	 */
-	AjaxComponentInsertType(String data)
-	{
-
-	}
-
-	/**
-	 * Returns the name or the data contained within
-	 *
-	 * @return
-	 */
-	@Override
-	public String toString()
-	{
-		if (data != null && !data.isEmpty())
-		{
-			return data;
-		}
-		else
-		{
-			return name();
-		}
-	}
+    /**
+     * Returns the name or the data contained within
+     *
+     * @return
+     */
+    @Override
+    public String toString() {
+        if (data != null && !data.isEmpty()) {
+            return data;
+        } else {
+            return name();
+        }
+    }
 }

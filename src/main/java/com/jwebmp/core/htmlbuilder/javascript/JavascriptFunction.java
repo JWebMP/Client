@@ -24,36 +24,31 @@ import com.fasterxml.jackson.annotation.*;
  * @author GedMarc
  * @since 14 Dec 2015
  */
-public abstract class JavascriptFunction<J extends JavascriptFunction<J>>
-		extends JavaScriptPart<J>
-{
+public abstract class JavascriptFunction<J extends JavascriptFunction<J>> extends JavaScriptPart<J> {
 
+    /**
+     * Constructs a new function
+     */
+    public JavascriptFunction() {
+        // Nothing needed
+    }
 
-	/**
-	 * Constructs a new function
-	 */
-	public JavascriptFunction()
-	{
-		//Nothing needed
-	}
+    /**
+     * Renders the to function method as the JSON Value
+     *
+     * @return
+     */
+    @JsonValue
+    @JsonRawValue
+    @Override
+    public String toString() {
+        return renderFunction();
+    }
 
-	/**
-	 * Renders the to function method as the JSON Value
-	 *
-	 * @return
-	 */
-	@JsonValue
-	@JsonRawValue
-	@Override
-	public String toString()
-	{
-		return renderFunction();
-	}
-
-	/**
-	 * Render the full function including function(){};
-	 *
-	 * @return
-	 */
-	public abstract String renderFunction();
+    /**
+     * Render the full function including function(){};
+     *
+     * @return
+     */
+    public abstract String renderFunction();
 }

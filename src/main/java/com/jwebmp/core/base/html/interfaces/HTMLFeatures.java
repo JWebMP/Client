@@ -21,8 +21,4 @@ package com.jwebmp.core.base.html.interfaces;
  *
  * @author MMagon
  */
-public interface HTMLFeatures
-		extends GlobalFeatures
-{
-
-}
+public interface HTMLFeatures extends GlobalFeatures {}

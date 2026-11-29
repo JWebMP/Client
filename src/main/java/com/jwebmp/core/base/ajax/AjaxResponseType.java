@@ -22,35 +22,32 @@ package com.jwebmp.core.base.ajax;
  * @author GedMarc
  * @since 09 May 2016
  */
-public enum AjaxResponseType
-{
-	Default("Default"),
-	Primary("Primary"),
-	Success("Success"),
-	Info("Information"),
-	Warning("Warning"),
-	Danger("Danger");
+public enum AjaxResponseType {
+    Default("Default"),
+    Primary("Primary"),
+    Success("Success"),
+    Info("Information"),
+    Warning("Warning"),
+    Danger("Danger");
 
-	private String valueString;
+    private String valueString;
 
-	/**
-	 * Constructs with the given value string
-	 *
-	 * @param valueString
-	 */
-	AjaxResponseType(String valueString)
-	{
-		this.valueString = valueString;
-	}
+    /**
+     * Constructs with the given value string
+     *
+     * @param valueString
+     */
+    AjaxResponseType(String valueString) {
+        this.valueString = valueString;
+    }
 
-	/**
-	 * Returns the value string associated with this type
-	 *
-	 * @return
-	 */
-	@Override
-	public String toString()
-	{
-		return valueString;
-	}
+    /**
+     * Returns the value string associated with this type
+     *
+     * @return
+     */
+    @Override
+    public String toString() {
+        return valueString;
+    }
 }

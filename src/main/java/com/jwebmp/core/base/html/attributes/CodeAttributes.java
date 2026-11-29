@@ -21,16 +21,11 @@ import com.jwebmp.core.base.html.interfaces.*;
 /**
  * @author GedMarc
  */
-public enum CodeAttributes
-		implements AttributeDefinitions
-{
+public enum CodeAttributes implements AttributeDefinitions {
+    ;
 
-	;
-
-	@Override
-	public boolean isKeyword()
-	{
-		return false;
-	}
-
+    @Override
+    public boolean isKeyword() {
+        return false;
+    }
 }

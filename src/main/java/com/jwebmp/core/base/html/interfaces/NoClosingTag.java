@@ -23,8 +23,4 @@ package com.jwebmp.core.base.html.interfaces;
  * @version 1.0
  * @since 2013/11/13
  */
-
-public interface NoClosingTag
-{
-
-}
+public interface NoClosingTag {}

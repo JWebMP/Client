@@ -17,14 +17,11 @@
 
 package com.jwebmp.core.base.html.interfaces;
 
-
-
 /**
  * An input type that designates a choice - checkbox/radio
  */
 @FunctionalInterface
-public interface InputChoiceType<J>
-{
+public interface InputChoiceType<J> {
 
     J setChecked(boolean checked);
 }

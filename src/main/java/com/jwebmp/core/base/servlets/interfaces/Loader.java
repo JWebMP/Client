@@ -21,7 +21,4 @@ package com.jwebmp.core.base.servlets.interfaces;
  *
  * @author GedMarc
  */
-public interface Loader
-{
-
-}
+public interface Loader {}

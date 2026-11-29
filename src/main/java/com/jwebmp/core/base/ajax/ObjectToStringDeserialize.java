@@ -26,21 +26,17 @@ import com.jwebmp.core.htmlbuilder.javascript.*;
  * @author GedMarc
  * @since Nov 9, 2016
  */
-class ObjectToStringDeserialize
-                extends ValueDeserializer<Object>
-{
-        /**
-         * An instant to serialize everything as tostring
-         */
-        public ObjectToStringDeserialize()
-        {
-                //No config needed
-        }
+class ObjectToStringDeserialize extends ValueDeserializer<Object> {
+    /**
+     * An instant to serialize everything as tostring
+     */
+    public ObjectToStringDeserialize() {
+        // No config needed
+    }
 
-        @Override
-        public Object deserialize(JsonParser jp, DeserializationContext dc)
-        {
-                JsonNode node = jp.readValueAsTree();
-                return new JavaScriptPart().objectAsString(node);
-        }
+    @Override
+    public Object deserialize(JsonParser jp, DeserializationContext dc) {
+        JsonNode node = jp.readValueAsTree();
+        return new JavaScriptPart().objectAsString(node);
+    }
 }

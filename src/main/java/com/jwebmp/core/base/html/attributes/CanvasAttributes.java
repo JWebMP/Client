@@ -21,27 +21,23 @@ import com.jwebmp.core.base.html.interfaces.*;
 /**
  * @author GedMarc
  */
-public enum CanvasAttributes
-		implements AttributeDefinitions
-{
-	/**
-	 * Specifies the height
-	 */
-	Height,
-	/**
-	 * Specifies the width
-	 */
-	Width;
+public enum CanvasAttributes implements AttributeDefinitions {
+    /**
+     * Specifies the height
+     */
+    Height,
+    /**
+     * Specifies the width
+     */
+    Width;
 
-	@Override
-	public boolean isKeyword()
-	{
-		return false;
-	}
-	
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase();
-	}
+    @Override
+    public boolean isKeyword() {
+        return false;
+    }
+
+    @Override
+    public String toString() {
+        return name().toLowerCase();
+    }
 }

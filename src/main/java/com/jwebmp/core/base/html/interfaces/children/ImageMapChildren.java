@@ -25,8 +25,4 @@ import com.jwebmp.core.base.html.interfaces.*;
  * @version 1.0
  * @since 2013/11/22
  */
-public interface ImageMapChildren
-		extends GlobalChildren
-{
-
-}
+public interface ImageMapChildren extends GlobalChildren {}

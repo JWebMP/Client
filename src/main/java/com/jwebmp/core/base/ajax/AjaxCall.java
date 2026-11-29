@@ -39,15 +39,13 @@ import java.util.Map;
  * @since 04 May 2015
  */
 @SuppressWarnings({"JavaDoc", "unused"})
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY,
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
         getterVisibility = JsonAutoDetect.Visibility.NONE,
         setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 @CallScope
-public class AjaxCall<J extends AjaxCall<J>>
-        extends JavaScriptPart<J>
-        implements IAjaxCall<J>
-{
+public class AjaxCall<J extends AjaxCall<J>> extends JavaScriptPart<J> implements IAjaxCall<J> {
     /**
      * The component ID that was sent back
      */
@@ -114,19 +112,13 @@ public class AjaxCall<J extends AjaxCall<J>>
     /**
      * JSon Jackson Constructor
      */
-    public AjaxCall()
-    {
-        //set nothing
+    public AjaxCall() {
+        // set nothing
     }
 
-    public String getAttribute(String attribute)
-    {
-        if (getAttributes() != null && getAttributes()
-                .get(attribute) != null)
-        {
-            return getAttributes()
-                    .get(attribute)
-                    .toString();
+    public String getAttribute(String attribute) {
+        if (getAttributes() != null && getAttributes().get(attribute) != null) {
+            return getAttributes().get(attribute).toString();
         }
         return null;
     }
@@ -135,28 +127,17 @@ public class AjaxCall<J extends AjaxCall<J>>
      * @return
      */
     @SuppressWarnings("Convert2Diamond")
-    public Map<String, Object> getAttributeAsMap(String attributeName)
-    {
+    public Map<String, Object> getAttributeAsMap(String attributeName) {
         String variableText = getAttribute(attributeName);
-        if (Strings.isNullOrEmpty(variableText))
-        {
+        if (Strings.isNullOrEmpty(variableText)) {
             return new HashMap<>();
         }
-        TypeReference<HashMap<String, Object>> typeRef
-                = new TypeReference<HashMap<String, Object>>()
-        {
-        };
-        try
-        {
-            return IGuiceContext
-                    .get(ObjectBinderKeys.DefaultObjectMapper)
-                    .readValue(variableText, typeRef);
-        }
-        catch (JacksonException e)
-        {
+        TypeReference<HashMap<String, Object>> typeRef = new TypeReference<HashMap<String, Object>>() {};
+        try {
+            return IGuiceContext.get(ObjectBinderKeys.DefaultObjectMapper).readValue(variableText, typeRef);
+        } catch (JacksonException e) {
             return new HashMap<>();
         }
-
     }
 
     /**
@@ -164,8 +145,7 @@ public class AjaxCall<J extends AjaxCall<J>>
      *
      * @return
      */
-    public String getHashBang()
-    {
+    public String getHashBang() {
         return hashBang;
     }
 
@@ -174,21 +154,18 @@ public class AjaxCall<J extends AjaxCall<J>>
      *
      * @param hashBang
      */
-    public void setHashBang(String hashBang)
-    {
+    public void setHashBang(String hashBang) {
         this.hashBang = hashBang;
     }
 
     @Override
-    public final String getComponentId()
-    {
+    public final String getComponentId() {
         return componentId;
     }
 
     @Override
     @SuppressWarnings("unchecked")
-    public J fromCall(AjaxCall<?> incoming)
-    {
+    public J fromCall(AjaxCall<?> incoming) {
         setComponent(incoming.getComponent());
         setComponentId(incoming.getComponentId());
         setDatetime(incoming.getDatetime());
@@ -205,61 +182,51 @@ public class AjaxCall<J extends AjaxCall<J>>
     }
 
     @Override
-    public Date getDatetime()
-    {
+    public Date getDatetime() {
         return datetime;
     }
 
     @Override
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setComponent(IComponentHierarchyBase<?, ?> component)
-    {
+    public @org.jspecify.annotations.NonNull J setComponent(IComponentHierarchyBase<?, ?> component) {
         this.component = component;
         return (J) this;
     }
 
     @Override
-    public IEventTypes<?> getEventType()
-    {
+    public IEventTypes<?> getEventType() {
         return eventType;
     }
 
     @Override
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setComponentId(String componentId)
-    {
+    public @org.jspecify.annotations.NonNull J setComponentId(String componentId) {
         this.componentId = componentId;
         return (J) this;
     }
 
     @Override
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setDatetime(Date datetime)
-    {
+    public @org.jspecify.annotations.NonNull J setDatetime(Date datetime) {
         this.datetime = datetime;
         return (J) this;
     }
 
     @Override
-    public IComponentHierarchyBase<?, ?> getComponent()
-    {
+    public IComponentHierarchyBase<?, ?> getComponent() {
         return component;
     }
 
     @Override
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setEventType(IEventTypes<?> eventType)
-    {
+    public @org.jspecify.annotations.NonNull J setEventType(IEventTypes<?> eventType) {
         this.eventType = eventType;
         return (J) this;
     }
 
     @Override
-    
-    public Map<String, String> getParameters()
-    {
-        if (parameters == null)
-        {
+    public Map<String, String> getParameters() {
+        if (parameters == null) {
             parameters = new HashMap<>();
         }
         return parameters;
@@ -267,24 +234,19 @@ public class AjaxCall<J extends AjaxCall<J>>
 
     @Override
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setParameters(Map<String, String> parameters)
-    {
+    public @org.jspecify.annotations.NonNull J setParameters(Map<String, String> parameters) {
         this.parameters = parameters;
         return (J) this;
     }
 
     @Override
-    
-    public String getClassName()
-    {
+    public String getClassName() {
         return className;
     }
 
     @Override
-    
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setClassName(String className)
-    {
+    public @org.jspecify.annotations.NonNull J setClassName(String className) {
         this.className = className;
         return (J) this;
     }
@@ -294,8 +256,7 @@ public class AjaxCall<J extends AjaxCall<J>>
      *
      * @return
      */
-    public boolean isPageCall()
-    {
+    public boolean isPageCall() {
         return pageCall;
     }
 
@@ -306,8 +267,7 @@ public class AjaxCall<J extends AjaxCall<J>>
      * @return
      */
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setPageCall(boolean pageCall)
-    {
+    public @org.jspecify.annotations.NonNull J setPageCall(boolean pageCall) {
         this.pageCall = pageCall;
         return (J) this;
     }
@@ -317,10 +277,8 @@ public class AjaxCall<J extends AjaxCall<J>>
      *
      * @return
      */
-    public Map<String, String> getSessionStorage()
-    {
-        if (sessionStorage == null)
-        {
+    public Map<String, String> getSessionStorage() {
+        if (sessionStorage == null) {
             sessionStorage = new HashMap<>();
         }
         return sessionStorage;
@@ -332,8 +290,7 @@ public class AjaxCall<J extends AjaxCall<J>>
      * @param sessionStorage
      * @return
      */
-    public @org.jspecify.annotations.NonNull J setSessionStorage(Map<String, String> sessionStorage)
-    {
+    public @org.jspecify.annotations.NonNull J setSessionStorage(Map<String, String> sessionStorage) {
         this.sessionStorage = sessionStorage;
         return (J) this;
     }
@@ -343,10 +300,8 @@ public class AjaxCall<J extends AjaxCall<J>>
      *
      * @return
      */
-    public Map<String, String> getLocalStorage()
-    {
-        if (localStorage == null)
-        {
+    public Map<String, String> getLocalStorage() {
+        if (localStorage == null) {
             localStorage = new HashMap<>();
         }
         return localStorage;
@@ -358,86 +313,70 @@ public class AjaxCall<J extends AjaxCall<J>>
      * @param localStorage
      * @return
      */
-    public @org.jspecify.annotations.NonNull J setLocalStorage(Map<String, String> localStorage)
-    {
+    public @org.jspecify.annotations.NonNull J setLocalStorage(Map<String, String> localStorage) {
         this.localStorage = localStorage;
         return (J) this;
     }
 
-
     @JsonAnyGetter
-    public Map<String, Object> getUnknownFields()
-    {
+    public Map<String, Object> getUnknownFields() {
         return unknownFields;
     }
 
     @JsonAnySetter
-    public void setOtherField(String name, Object value)
-    {
+    public void setOtherField(String name, Object value) {
         unknownFields.put(name, value);
     }
 
-
-    public Map<String, Object> getAttributes()
-    {
-        if (attributes == null)
-        {
+    public Map<String, Object> getAttributes() {
+        if (attributes == null) {
             attributes = new HashMap<>();
         }
         return attributes;
     }
 
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setAttributes(Map<String, Object> attributes)
-    {
+    public @org.jspecify.annotations.NonNull J setAttributes(Map<String, Object> attributes) {
         this.attributes = attributes;
         return (J) this;
     }
 
-    public HeadersDTO getHeaders()
-    {
+    public HeadersDTO getHeaders() {
         return headers;
     }
 
     @SuppressWarnings("unchecked")
-    public J setHeaders(HeadersDTO headers)
-    {
+    public J setHeaders(HeadersDTO headers) {
         this.headers = headers;
         return (J) this;
     }
 
-    public String getRoute()
-    {
+    public String getRoute() {
         return route;
     }
 
     @SuppressWarnings("unchecked")
-    public J setRoute(String route)
-    {
+    public J setRoute(String route) {
         this.route = route;
         return (J) this;
     }
 
-    public Map<String, Object> getState()
-    {
+    public Map<String, Object> getState() {
         return state;
     }
 
     @SuppressWarnings("unchecked")
-    public J setState(Map<String, Object> state)
-    {
+    public J setState(Map<String, Object> state) {
         this.state = state;
         return (J) this;
     }
 
-    public Map<String, Object> getHistory()
-    {
+    public Map<String, Object> getHistory() {
         return history;
     }
 
     @SuppressWarnings("unchecked")
-    public J setHistory(HashMap<String, Object> history)
-    {
+    public J setHistory(HashMap<String, Object> history) {
         this.history = history;
         return (J) this;
     }

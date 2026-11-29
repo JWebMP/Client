@@ -23,8 +23,4 @@ package com.jwebmp.core.base.html.interfaces;
  * @version 1.0
  * @since 2014/05/15
  */
-
-public interface EasingAnimation
-{
-
-}
+public interface EasingAnimation {}

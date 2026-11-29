@@ -25,8 +25,4 @@ import com.jwebmp.core.base.html.interfaces.*;
  * @version 1.0
  * @since 2014/06/16
  */
-public interface ListChildren
-		extends GlobalChildren
-{
-
-}
+public interface ListChildren extends GlobalChildren {}

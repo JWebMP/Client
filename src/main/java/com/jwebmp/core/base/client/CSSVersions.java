@@ -66,26 +66,25 @@ package com.jwebmp.core.base.client;
  * @version 1.0
  * @since 22 Jun 2013
  */
-public enum CSSVersions
-{
-	/**
-	 * CSS Version 1.0
-	 */
-	CSS1,
-	/**
-	 * CSS Version 2.0
-	 */
-	CSS2,
-	/**
-	 * CSS Version 2.1
-	 */
-	CSS21,
-	/**
-	 * CSS Version 3
-	 */
-	CSS3,
-	/**
-	 * CSS Version 4
-	 */
-	CSS4
+public enum CSSVersions {
+    /**
+     * CSS Version 1.0
+     */
+    CSS1,
+    /**
+     * CSS Version 2.0
+     */
+    CSS2,
+    /**
+     * CSS Version 2.1
+     */
+    CSS21,
+    /**
+     * CSS Version 3
+     */
+    CSS3,
+    /**
+     * CSS Version 4
+     */
+    CSS4
 }

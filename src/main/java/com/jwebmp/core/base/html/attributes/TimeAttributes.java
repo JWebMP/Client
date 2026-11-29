@@ -23,24 +23,20 @@ import com.jwebmp.core.base.html.interfaces.*;
  * @version 1.0
  * @since Mar 1, 2015
  */
-public enum TimeAttributes
-		implements AttributeDefinitions
-{
-	/**
-	 * Represent a machine-readable date/time of the time element
-	 */
-	DateTime,
-	;
+public enum TimeAttributes implements AttributeDefinitions {
+    /**
+     * Represent a machine-readable date/time of the time element
+     */
+    DateTime,
+    ;
 
-	@Override
-	public boolean isKeyword()
-	{
-		return false;
-	}
-	
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase();
-	}
+    @Override
+    public boolean isKeyword() {
+        return false;
+    }
+
+    @Override
+    public String toString() {
+        return name().toLowerCase();
+    }
 }

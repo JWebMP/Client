@@ -27,8 +27,8 @@ import java.lang.annotation.*;
 @Target({ElementType.TYPE})
 @Retention(RetentionPolicy.RUNTIME)
 @Inherited
-public @interface FeatureInformation
-{
-	String name() default "NotSet";
-	String purpose() default "NotSet";
+public @interface FeatureInformation {
+    String name() default "NotSet";
+
+    String purpose() default "NotSet";
 }

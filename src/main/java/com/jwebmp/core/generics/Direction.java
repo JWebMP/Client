@@ -25,23 +25,19 @@ package com.jwebmp.core.generics;
  * 		<p>
  * @since Directions
  */
-public enum Direction
-{
+public enum Direction {
 
-	/**
-	 * A Horizontal Direction
-	 */
-	Horizontal,
-	/**
-	 * A Vertical Direction
-	 */
-	Vertical;
+    /**
+     * A Horizontal Direction
+     */
+    Horizontal,
+    /**
+     * A Vertical Direction
+     */
+    Vertical;
 
-	@Override
-	public String toString()
-	{
-		return super.toString()
-		            .toLowerCase();
-	}
-
+    @Override
+    public String toString() {
+        return super.toString().toLowerCase();
+    }
 }

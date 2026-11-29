@@ -22,14 +22,13 @@ package com.jwebmp.core.htmlbuilder.css.enumarations;
  * @author GedMarc
  * @since 22 May 2016
  */
-public enum CSSTypePosition
-{
-	Before,
-	Middle,
-	After,
-	Wrap,
-	/**
-	 * Sets this field as not set
-	 */
-	Unset
+public enum CSSTypePosition {
+    Before,
+    Middle,
+    After,
+    Wrap,
+    /**
+     * Sets this field as not set
+     */
+    Unset
 }

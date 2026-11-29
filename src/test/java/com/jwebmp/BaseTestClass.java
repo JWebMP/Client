@@ -22,9 +22,6 @@ package com.jwebmp;
  * @author GedMarc
  * @since 13 Jan 2016
  */
-public class BaseTestClass
-{
-    public BaseTestClass()
-    {
-    }
+public class BaseTestClass {
+    public BaseTestClass() {}
 }

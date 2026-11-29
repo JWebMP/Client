@@ -23,31 +23,27 @@ import com.jwebmp.core.base.html.interfaces.*;
  *
  * @author GedMarc
  */
-public enum InputRangeAttributes
-		implements AttributeDefinitions
-{
-	/**
-	 * The minimum for the range type
-	 */
-	Min,
-	/**
-	 * The maximum for the range type
-	 */
-	Max,
-	/**
-	 * The step to apply for the range type
-	 */
-	Step;
+public enum InputRangeAttributes implements AttributeDefinitions {
+    /**
+     * The minimum for the range type
+     */
+    Min,
+    /**
+     * The maximum for the range type
+     */
+    Max,
+    /**
+     * The step to apply for the range type
+     */
+    Step;
 
-	@Override
-	public boolean isKeyword()
-	{
-		return false;
-	}
-	
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase();
-	}
+    @Override
+    public boolean isKeyword() {
+        return false;
+    }
+
+    @Override
+    public String toString() {
+        return name().toLowerCase();
+    }
 }

@@ -22,7 +22,4 @@ package com.jwebmp.core.base.html.interfaces;
  * @author GedMarc
  * @since 2015/03/01
  */
-public interface NoNewLineBeforeChildren
-{
-
-}
+public interface NoNewLineBeforeChildren {}

@@ -25,16 +25,11 @@ import com.jwebmp.core.base.html.interfaces.*;
  * @version 1.0
  * @since 23 Sep 2013
  */
-public enum NoAttributes
-        implements AttributeDefinitions
-{
-
+public enum NoAttributes implements AttributeDefinitions {
     ;
 
     @Override
-    public boolean isKeyword()
-    {
+    public boolean isKeyword() {
         return false;
     }
-
 }

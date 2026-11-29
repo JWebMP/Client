@@ -4,12 +4,12 @@ import com.fasterxml.jackson.annotation.*;
 
 import java.util.*;
 
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY,
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
         getterVisibility = JsonAutoDetect.Visibility.NONE,
         setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class HeadersDTO
-{
+public class HeadersDTO {
     public String useragent;
     public String referer;
     public String myIP;
@@ -41,28 +41,24 @@ public class HeadersDTO
         this.myIP = myIP;
         return this;
     }
-    
+
     private Map<String, Object> unknownFields = new HashMap<>();
-    
+
     @JsonAnyGetter
-    public Map<String, Object> getUnknownFields()
-    {
+    public Map<String, Object> getUnknownFields() {
         return unknownFields;
     }
-    
+
     @JsonAnySetter
-    public void setOtherField(String name, Object value)
-    {
+    public void setOtherField(String name, Object value) {
         unknownFields.put(name, value);
     }
-    
-    public String getAppClassName()
-    {
+
+    public String getAppClassName() {
         return appClassName;
     }
-    
-    public HeadersDTO setAppClassName(String appClassName)
-    {
+
+    public HeadersDTO setAppClassName(String appClassName) {
         this.appClassName = appClassName;
         return this;
     }

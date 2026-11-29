@@ -2,13 +2,11 @@ package com.jwebmp.core.databind;
 
 import com.jwebmp.core.htmlbuilder.javascript.events.interfaces.IEvent;
 
-
 /**
  * SPI for handling variable watchers. The returned string must be JavaScript that will watch the given variable
  */
 @FunctionalInterface
-public interface IClientVariableWatcher
-{
+public interface IClientVariableWatcher {
     /**
      * SPI for handling variable watchers. The returned string must be JavaScript that will watch the given variable
      *
@@ -17,5 +15,5 @@ public interface IClientVariableWatcher
      * @param eventClass   The event class
      * @return The java script to render
      */
-    String onClientVariableRequest( String watchName,  String variableName,  Class<? extends IEvent<?, ?>> eventClass);
+    String onClientVariableRequest(String watchName, String variableName, Class<? extends IEvent<?, ?>> eventClass);
 }

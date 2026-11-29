@@ -25,9 +25,4 @@ import com.jwebmp.core.base.html.interfaces.*;
  * @version 1.0
  * @since 1013/11/14
  */
-
-public interface BodyChildren
-		extends GlobalChildren
-{
-
-}
+public interface BodyChildren extends GlobalChildren {}

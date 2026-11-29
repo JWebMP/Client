@@ -21,27 +21,24 @@ import com.jwebmp.core.base.html.interfaces.*;
 /**
  * @author GedMarc
  */
-public enum DirectoryListAttributes
-		implements AttributeDefinitions
-{
+public enum DirectoryListAttributes implements AttributeDefinitions {
 
-	/**
-	 * Not supported in HTML5. Specifies that the list should render smaller than normal
-	 *
-	 * @deprecated
-	 */@Deprecated
-	Compact,
-	;
+    /**
+     * Not supported in HTML5. Specifies that the list should render smaller than normal
+     *
+     * @deprecated
+     */
+    @Deprecated
+    Compact,
+    ;
 
-	@Override
-	public boolean isKeyword()
-	{
-		return false;
-	}
-	
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase();
-	}
+    @Override
+    public boolean isKeyword() {
+        return false;
+    }
+
+    @Override
+    public String toString() {
+        return name().toLowerCase();
+    }
 }

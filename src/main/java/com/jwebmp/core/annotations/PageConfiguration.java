@@ -28,26 +28,25 @@ import java.lang.annotation.*;
 @Retention(RetentionPolicy.RUNTIME)
 @Inherited
 @Documented
-public @interface PageConfiguration
-{
-	/**
-	 * Specifies the URL that this page serves
-	 *
-	 * @return
-	 */
-	String url() default StaticStrings.STRING_FORWARD_SLASH;
+public @interface PageConfiguration {
+    /**
+     * Specifies the URL that this page serves
+     *
+     * @return
+     */
+    String url() default StaticStrings.STRING_FORWARD_SLASH;
 
-	/**
-	 * Specifies the type this page serves (best to leave it alone - or only use one page for error types etc)
-	 *
-	 * @return
-	 */
-	PageTypes type() default PageTypes.Default;
+    /**
+     * Specifies the type this page serves (best to leave it alone - or only use one page for error types etc)
+     *
+     * @return
+     */
+    PageTypes type() default PageTypes.Default;
 
-	/**
-	 * If this configuration should be ignored on deployed
-	 *
-	 * @return
-	 */
-	boolean ignore() default false;
+    /**
+     * If this configuration should be ignored on deployed
+     *
+     * @return
+     */
+    boolean ignore() default false;
 }

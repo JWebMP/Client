@@ -21,8 +21,4 @@ import com.jwebmp.core.base.html.interfaces.*;
 /**
  * @author GedMarc
  */
-public interface TableColumnGroupChildren
-		extends GlobalChildren
-{
-
-}
+public interface TableColumnGroupChildren extends GlobalChildren {}

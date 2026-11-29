@@ -26,22 +26,21 @@ import com.fasterxml.jackson.annotation.*;
  * @since 21 Jul 2013
  */
 @FunctionalInterface
-public interface AttributeDefinitions
-{
+public interface AttributeDefinitions {
 
-	/**
-	 * returns the attribute tag name to use
-	 *
-	 * @return
-	 */
-	@JsonValue
-	@Override
-	String toString();
+    /**
+     * returns the attribute tag name to use
+     *
+     * @return
+     */
+    @JsonValue
+    @Override
+    String toString();
 
-	/**
-	 * Returns if this attribute is just a keyword, or a key/value pair
-	 *
-	 * @return
-	 */
-	boolean isKeyword();
+    /**
+     * Returns if this attribute is just a keyword, or a key/value pair
+     *
+     * @return
+     */
+    boolean isKeyword();
 }

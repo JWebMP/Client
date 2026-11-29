@@ -21,27 +21,23 @@ import com.jwebmp.core.base.html.interfaces.*;
 /**
  * @author GedMarc
  */
-public enum OptionAttributes
-		implements AttributeDefinitions
-{
-	/**
-	 * Specifies the label
-	 */
-	Label,
-	/**
-	 * Specifies the value of an option
-	 */
-	Value;
+public enum OptionAttributes implements AttributeDefinitions {
+    /**
+     * Specifies the label
+     */
+    Label,
+    /**
+     * Specifies the value of an option
+     */
+    Value;
 
-	@Override
-	public boolean isKeyword()
-	{
-		return false;
-	}
-	
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase();
-	}
+    @Override
+    public boolean isKeyword() {
+        return false;
+    }
+
+    @Override
+    public String toString() {
+        return name().toLowerCase();
+    }
 }

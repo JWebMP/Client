@@ -26,8 +26,6 @@ import com.jwebmp.core.base.ajax.AjaxResponse;
  * @author GedMarc
  * @since 10 Apr 2017
  */
-public interface SiteCallIntercepter<J extends SiteCallIntercepter<J>>
-		extends IDefaultService<J>
-{
-	void intercept(AjaxCall<?> call, AjaxResponse<?> response);
+public interface SiteCallIntercepter<J extends SiteCallIntercepter<J>> extends IDefaultService<J> {
+    void intercept(AjaxCall<?> call, AjaxResponse<?> response);
 }

@@ -21,8 +21,4 @@ import com.jwebmp.core.base.html.interfaces.children.generics.*;
 /**
  * @author GedMarc
  */
-public interface BiDirectionalOverrideChildren
-		extends ParagraphChildren
-{
-
-}
+public interface BiDirectionalOverrideChildren extends ParagraphChildren {}

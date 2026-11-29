@@ -24,27 +24,23 @@ import com.jwebmp.core.base.html.interfaces.*;
  * @author GedMarc
  * @since 2014/12/20
  */
-public enum BiDirectionalDirection
-		implements AttributeDefinitions
-{
-	/**
-	 * Left to Right
-	 */
-	Ltr,
-	/**
-	 * Right to Left
-	 */
-	Rtl;
+public enum BiDirectionalDirection implements AttributeDefinitions {
+    /**
+     * Left to Right
+     */
+    Ltr,
+    /**
+     * Right to Left
+     */
+    Rtl;
 
-	@Override
-	public boolean isKeyword()
-	{
-		return false;
-	}
-	
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase();
-	}
+    @Override
+    public boolean isKeyword() {
+        return false;
+    }
+
+    @Override
+    public String toString() {
+        return name().toLowerCase();
+    }
 }

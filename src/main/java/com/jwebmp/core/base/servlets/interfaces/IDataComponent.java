@@ -16,7 +16,6 @@
  */
 package com.jwebmp.core.base.servlets.interfaces;
 
-
 /**
  * Marks a component as one with Data that is available as either AJAX or direct
  *
@@ -24,10 +23,9 @@ package com.jwebmp.core.base.servlets.interfaces;
  * @since Nov 9, 2016
  */
 @FunctionalInterface
-public interface IDataComponent
-{
-	/**
-	 * Renders the physical data on call
-	 */
-	 StringBuilder renderData();
+public interface IDataComponent {
+    /**
+     * Renders the physical data on call
+     */
+    StringBuilder renderData();
 }

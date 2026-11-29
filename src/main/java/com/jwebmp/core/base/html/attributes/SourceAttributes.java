@@ -23,32 +23,28 @@ import com.jwebmp.core.base.html.interfaces.*;
  * @version 1.0
  * @since Mar 1, 2015
  */
-public enum SourceAttributes
-		implements AttributeDefinitions
-{
+public enum SourceAttributes implements AttributeDefinitions {
 
-	/**
-	 * Specifies the type of media resource
-	 */
-	Media,
-	/**
-	 * Specifies the URL of the media file
-	 */
-	URL,
-	/**
-	 * Specifies the media type of the media resource
-	 */
-	Type;
+    /**
+     * Specifies the type of media resource
+     */
+    Media,
+    /**
+     * Specifies the URL of the media file
+     */
+    URL,
+    /**
+     * Specifies the media type of the media resource
+     */
+    Type;
 
-	@Override
-	public boolean isKeyword()
-	{
-		return false;
-	}
-	
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase();
-	}
+    @Override
+    public boolean isKeyword() {
+        return false;
+    }
+
+    @Override
+    public String toString() {
+        return name().toLowerCase();
+    }
 }

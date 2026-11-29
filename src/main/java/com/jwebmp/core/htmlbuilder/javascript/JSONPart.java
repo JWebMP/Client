@@ -24,24 +24,19 @@ import com.fasterxml.jackson.annotation.*;
  * @author GedMarc
  * @since 25 Dec 2015
  */
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY,
-		getterVisibility = JsonAutoDetect.Visibility.NONE,
-		setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
-public class JSONPart
-		extends JavaScriptPart
-{
+public class JSONPart extends JavaScriptPart {
 
+    public JSONPart() {
+        // No configuration needed
+    }
 
-	public JSONPart()
-	{
-		//No configuration needed
-	}
-
-	@Override
-	public String toString()
-	{
-		return super.toString();
-	}
-
+    @Override
+    public String toString() {
+        return super.toString();
+    }
 }

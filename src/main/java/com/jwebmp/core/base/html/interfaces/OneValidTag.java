@@ -23,8 +23,4 @@ package com.jwebmp.core.base.html.interfaces;
  * @version 1.0
  * @since 2011/11/14
  */
-
-public interface OneValidTag
-{
-
-}
+public interface OneValidTag {}

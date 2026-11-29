@@ -37,8 +37,7 @@ import java.util.Set;
  */
 @SuppressWarnings("MissingClassJavaDoc")
 public interface IComponentHierarchyBase<C extends GlobalChildren, J extends IComponentHierarchyBase<C, J>>
-        extends GlobalChildren, CastableComponent<J>
-{
+        extends GlobalChildren, CastableComponent<J> {
     /**
      * Takes an instance and wraps around the component
      * <p>
@@ -47,7 +46,6 @@ public interface IComponentHierarchyBase<C extends GlobalChildren, J extends ICo
      * @param component
      * @return
      */
-
     <T extends IComponentHierarchyBase<?, ?>> T wrap(T component);
 
     /**
@@ -59,7 +57,6 @@ public interface IComponentHierarchyBase<C extends GlobalChildren, J extends ICo
      * @param component
      * @return
      */
-
     <T extends IComponentHierarchyBase<?, ?>> T embed(T component);
 
     /**
@@ -370,7 +367,6 @@ public interface IComponentHierarchyBase<C extends GlobalChildren, J extends ICo
      */
     boolean readChildrenPropertyFirstResult(String propertyName, boolean returnBool);
 
-
     /**
      * if children should be rendered
      *
@@ -404,8 +400,7 @@ public interface IComponentHierarchyBase<C extends GlobalChildren, J extends ICo
      */
     <T> Set<T> getConfigurations(Class<T> configurationType, boolean childrenHierarchy);
 
-    default <T> Set<T> getConfigurations(Class<T> configurationType)
-    {
+    default <T> Set<T> getConfigurations(Class<T> configurationType) {
         return getConfigurations(configurationType, false);
     }
 }

@@ -22,7 +22,4 @@ package com.jwebmp.core.services;
  * @author GedMarc
  * @since 30 May 2017
  */
-public interface RenderBeforeDynamicScripts
-		extends DefaultRenderer<RenderBeforeDynamicScripts>
-{
-}
+public interface RenderBeforeDynamicScripts extends DefaultRenderer<RenderBeforeDynamicScripts> {}

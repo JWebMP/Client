@@ -29,42 +29,40 @@ import java.lang.annotation.Target;
  */
 @Target({ElementType.TYPE})
 @Retention(RetentionPolicy.RUNTIME)
-public @interface ComponentInformation
-{
+public @interface ComponentInformation {
 
-	/**
-	 * The name of the component
-	 *
-	 * @return
-	 */
-	String name();
+    /**
+     * The name of the component
+     *
+     * @return
+     */
+    String name();
 
-	/**
-	 * The description of the component
-	 *
-	 * @return
-	 */
-	String description();
+    /**
+     * The description of the component
+     *
+     * @return
+     */
+    String description();
 
-	/**
-	 * The URL of the component
-	 *
-	 * @return
-	 */
-	String url() default "https://github.com/GedMarc/JWebMP";
+    /**
+     * The URL of the component
+     *
+     * @return
+     */
+    String url() default "https://github.com/GedMarc/JWebMP";
 
-	/**
-	 * The wiki url of the component
-	 *
-	 * @return
-	 */
-	String wikiUrl() default "https://github.com/GedMarc/JWebMP/wiki";
+    /**
+     * The wiki url of the component
+     *
+     * @return
+     */
+    String wikiUrl() default "https://github.com/GedMarc/JWebMP/wiki";
 
-	/**
-	 * The icon of the component
-	 *
-	 * @return
-	 */
-	String icon() default "";
-
+    /**
+     * The icon of the component
+     *
+     * @return
+     */
+    String icon() default "";
 }

@@ -22,8 +22,4 @@ package com.jwebmp.core.services;
  * @author GedMarc
  * @since 30 May 2017
  */
-public interface RenderAfterScripts
-		extends DefaultRenderer<RenderAfterScripts>
-{
-
-}
+public interface RenderAfterScripts extends DefaultRenderer<RenderAfterScripts> {}

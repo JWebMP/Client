@@ -20,39 +20,31 @@ package com.jwebmp.core.annotations;
  * @author GedMarc
  * @since 05 Apr 2017
  */
-public enum PageTypes
-{
-	Default,
-	Mobile,
-	Error;
-	/**
-	 * Any sub data
-	 */
-	private String data;
+public enum PageTypes {
+    Default,
+    Mobile,
+    Error;
+    /**
+     * Any sub data
+     */
+    private String data;
 
-	/**
-	 * A new PageTypes
-	 */
-	PageTypes()
-	{
+    /**
+     * A new PageTypes
+     */
+    PageTypes() {}
 
-	}
-
-	/**
-	 * Returns the name or the data contained within
-	 *
-	 * @return
-	 */
-	@Override
-	public String toString()
-	{
-		if (data != null && !data.isEmpty())
-		{
-			return data;
-		}
-		else
-		{
-			return name();
-		}
-	}
+    /**
+     * Returns the name or the data contained within
+     *
+     * @return
+     */
+    @Override
+    public String toString() {
+        if (data != null && !data.isEmpty()) {
+            return data;
+        } else {
+            return name();
+        }
+    }
 }

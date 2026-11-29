@@ -23,31 +23,30 @@ package com.jwebmp.core.base.client;
  * @version 1.0
  * @since 22 Jun 2013
  */
-public enum BrowserGroups
-{
-	/**
-	 * Defines an Internet explorer browser
-	 */
-	InternetExplorer,
-	/**
-	 * Defines a FireFox browser
-	 */
-	Firefox,
-	/**
-	 * Defines an Opera browser
-	 */
-	Opera,
-	/**
-	 * Safari
-	 */
-	Safari,
-	/*
-	 * Defines the chrome browser
-	 */
-	Chrome,
-	/**
-	 * *
-	 * Defines Edge
-	 */
-	Edge
+public enum BrowserGroups {
+    /**
+     * Defines an Internet explorer browser
+     */
+    InternetExplorer,
+    /**
+     * Defines a FireFox browser
+     */
+    Firefox,
+    /**
+     * Defines an Opera browser
+     */
+    Opera,
+    /**
+     * Safari
+     */
+    Safari,
+    /*
+     * Defines the chrome browser
+     */
+    Chrome,
+    /**
+     * *
+     * Defines Edge
+     */
+    Edge
 }

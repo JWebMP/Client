@@ -21,24 +21,20 @@ import com.jwebmp.core.base.html.interfaces.*;
 /**
  * @author GedMarc
  */
-public enum AbbreviationAttributes
-		implements AttributeDefinitions
-{
+public enum AbbreviationAttributes implements AttributeDefinitions {
 
-	/**
-	 * Defines the title of the abbreviation
-	 */
-	Title;
+    /**
+     * Defines the title of the abbreviation
+     */
+    Title;
 
-	@Override
-	public boolean isKeyword()
-	{
-		return false;
-	}
-	
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase();
-	}
+    @Override
+    public boolean isKeyword() {
+        return false;
+    }
+
+    @Override
+    public String toString() {
+        return name().toLowerCase();
+    }
 }

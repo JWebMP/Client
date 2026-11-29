@@ -25,9 +25,4 @@ import com.jwebmp.core.htmlbuilder.javascript.events.interfaces.*;
  * @version 1.0
  * @since 2014 08 12
  */
-
-public interface FeatureEvents
-		extends IEvent
-{
-
-}
+public interface FeatureEvents extends IEvent {}

@@ -22,8 +22,4 @@ package com.jwebmp.interception.services;
  * @author GedMarc
  * @since 10 Apr 2017
  */
-public interface AjaxCallIntercepter<J extends AjaxCallIntercepter<J>>
-		extends SiteCallIntercepter<J>
-{
-
-}
+public interface AjaxCallIntercepter<J extends AjaxCallIntercepter<J>> extends SiteCallIntercepter<J> {}

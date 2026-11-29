@@ -29,10 +29,7 @@ import io.smallrye.mutiny.Uni;
  *
  * @author GedMarc
  */
-public interface IEvent<F extends GlobalFeatures, J extends IEvent<F, J>>
-        extends IFeature<F, J>,
-        GlobalEvents<J>
-{
+public interface IEvent<F extends GlobalFeatures, J extends IEvent<F, J>> extends IFeature<F, J>, GlobalEvents<J> {
     /**
      * The method that is fired on call
      *

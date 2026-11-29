@@ -25,31 +25,25 @@ import com.jwebmp.core.base.html.interfaces.*;
  * @version 1.0
  * @since 2013/11/13
  */
-public enum MetaAttributes
-		implements AttributeDefinitions
-{
-	Name,
-	Schema,
-	Http_Equiv,
-	Content,
-	Charset;
+public enum MetaAttributes implements AttributeDefinitions {
+    Name,
+    Schema,
+    Http_Equiv,
+    Content,
+    Charset;
 
-	/**
-	 * Returns the lowercase variant of the attribute
-	 *
-	 * @return
-	 */
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase()
-		             .replace('_', '-');
-	}
+    /**
+     * Returns the lowercase variant of the attribute
+     *
+     * @return
+     */
+    @Override
+    public String toString() {
+        return name().toLowerCase().replace('_', '-');
+    }
 
-	@Override
-	public boolean isKeyword()
-	{
-		return false;
-	}
-
+    @Override
+    public boolean isKeyword() {
+        return false;
+    }
 }

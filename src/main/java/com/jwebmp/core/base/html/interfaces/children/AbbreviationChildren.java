@@ -23,8 +23,4 @@ import com.jwebmp.core.base.html.interfaces.*;
  *
  * @author GedMarc
  */
-public interface AbbreviationChildren
-		extends GlobalChildren
-{
-
-}
+public interface AbbreviationChildren extends GlobalChildren {}

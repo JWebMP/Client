@@ -23,7 +23,4 @@ package com.jwebmp.core.base.html.interfaces;
  * @version 1.0
  * @since 2013/04/23
  */
-public interface NoClassAttribute
-{
-
-}
+public interface NoClassAttribute {}

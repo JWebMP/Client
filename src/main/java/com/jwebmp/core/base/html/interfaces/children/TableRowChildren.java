@@ -21,6 +21,4 @@ import com.jwebmp.core.base.html.interfaces.*;
 /**
  * @author MMagon
  */
-public interface TableRowChildren
-		extends GlobalChildren
-{}
+public interface TableRowChildren extends GlobalChildren {}

@@ -25,8 +25,4 @@ import com.jwebmp.core.htmlbuilder.javascript.events.interfaces.*;
  * @version 1.0
  * @since 2014/05/16
  */
-public interface ResizableEvents
-		extends IEvent
-{
-
-}
+public interface ResizableEvents extends IEvent {}

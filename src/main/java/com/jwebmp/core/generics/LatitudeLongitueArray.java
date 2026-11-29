@@ -22,29 +22,24 @@ package com.jwebmp.core.generics;
  * @author GedMarc
  * @since 10 Jun 2017
  */
-public class LatitudeLongitueArray
-		extends XYObject<Double, Double>
-{
+public class LatitudeLongitueArray extends XYObject<Double, Double> {
 
+    /*
+     * Constructs a new LatitudeLongitueArray. X is latitude usually
+     */
+    public LatitudeLongitueArray() {
+        // Nothing needed
+    }
 
-	/*
-	 * Constructs a new LatitudeLongitueArray. X is latitude usually
-	 */
-	public LatitudeLongitueArray()
-	{
-		//Nothing needed
-	}
-
-	/**
-	 * Sets the parameters
-	 *
-	 * @param X
-	 * 		Latitude
-	 * @param Y
-	 * 		Longitude
-	 */
-	public LatitudeLongitueArray(Double X, Double Y)
-	{
-		super(X, Y);
-	}
+    /**
+     * Sets the parameters
+     *
+     * @param X
+     * 		Latitude
+     * @param Y
+     * 		Longitude
+     */
+    public LatitudeLongitueArray(Double X, Double Y) {
+        super(X, Y);
+    }
 }

@@ -25,23 +25,19 @@ import com.jwebmp.core.base.html.interfaces.*;
  * @version 1.0
  * @since Mar 1, 2015
  */
-public enum QuotationAttributes
-		implements AttributeDefinitions
-{
-	/**
-	 * Specifies the source URL of the quote
-	 */
-	Cite;
+public enum QuotationAttributes implements AttributeDefinitions {
+    /**
+     * Specifies the source URL of the quote
+     */
+    Cite;
 
-	@Override
-	public boolean isKeyword()
-	{
-		return false;
-	}
-	
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase();
-	}
+    @Override
+    public boolean isKeyword() {
+        return false;
+    }
+
+    @Override
+    public String toString() {
+        return name().toLowerCase();
+    }
 }

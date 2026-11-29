@@ -30,128 +30,106 @@ import java.util.*;
  *
  * @author MMagon
  */
-public class Pair<L, R>
-		implements NamedPair<L, R>, Comparable<Pair>, Comparator<Pair>
-{
+public class Pair<L, R> implements NamedPair<L, R>, Comparable<Pair>, Comparator<Pair> {
 
+    private static boolean leftOnly = true;
+    /**
+     * The left side
+     */
+    protected L left;
+    /**
+     * The right side
+     */
+    protected R right;
 
-	private static boolean leftOnly = true;
-	/**
-	 * The left side
-	 */
-	protected L left;
-	/**
-	 * The right side
-	 */
-	protected R right;
+    public Pair() {}
 
-	public Pair()
-	{
-	}
+    /**
+     * Constructs a new pair
+     *
+     * @param left
+     * @param right
+     */
+    public Pair(L left, R right) {
+        this.left = left;
+        this.right = right;
+    }
 
-	/**
-	 * Constructs a new pair
-	 *
-	 * @param left
-	 * @param right
-	 */
-	public Pair(L left, R right)
-	{
-		this.left = left;
-		this.right = right;
-	}
+    /**
+     * Returns if this pair is set to validate on the left field only
+     * <p>
+     *
+     * @return
+     */
+    public static boolean isLeftOnly() {
+        return leftOnly;
+    }
 
-	/**
-	 * Returns if this pair is set to validate on the left field only
-	 * <p>
-	 *
-	 * @return
-	 */
-	public static boolean isLeftOnly()
-	{
-		return leftOnly;
-	}
+    /**
+     * Sets if this pair should validate on the left pair only
+     * <p>
+     *
+     * @param leftOnly
+     */
+    public static void setLeftOnly(boolean leftOnly) {
+        Pair.leftOnly = leftOnly;
+    }
 
-	/**
-	 * Sets if this pair should validate on the left pair only
-	 * <p>
-	 *
-	 * @param leftOnly
-	 */
-	public static void setLeftOnly(boolean leftOnly)
-	{
-		Pair.leftOnly = leftOnly;
-	}
+    @Override
+    public int compare(Pair o1, Pair o2) {
+        return o1.left.toString().compareTo(o2.left.toString());
+    }
 
-	@Override
-	public int compare(Pair o1, Pair o2)
-	{
-		return o1.left.toString()
-		              .compareTo(o2.left.toString());
-	}
+    @Override
+    public int compareTo(Pair o) {
+        if (o == null) {
+            return -1;
+        }
+        return left.toString().compareTo(o.left.toString());
+    }
 
-	@Override
-	public int compareTo(Pair o)
-	{
-		if (o == null)
-		{
-			return -1;
-		}
-		return left.toString()
-		           .compareTo(o.left.toString());
-	}
+    @Override
+    public int hashCode() {
+        return left.hashCode() ^ right.hashCode();
+    }
 
-	@Override
-	public int hashCode()
-	{
-		return left.hashCode() ^ right.hashCode();
-	}
+    @Override
+    public boolean equals(Object o) {
+        if (o == null) {
+            return false;
+        }
+        if (!(o instanceof Pair)) {
+            return false;
+        }
+        Pair pairo = (Pair) o;
+        return left.equals(pairo.getLeft()) && right.equals(pairo.getRight());
+    }
 
-	@Override
-	public boolean equals(Object o)
-	{
-		if (o == null)
-		{
-			return false;
-		}
-		if (!(o instanceof Pair))
-		{
-			return false;
-		}
-		Pair pairo = (Pair) o;
-		return left.equals(pairo.getLeft()) && right.equals(pairo.getRight());
-	}
+    /**
+     * Gets the left side
+     *
+     * @return
+     */
+    @Override
+    public L getLeft() {
+        return left;
+    }
 
-	/**
-	 * Gets the left side
-	 *
-	 * @return
-	 */
-	@Override
-	public L getLeft()
-	{
-		return left;
-	}
+    public void setLeft(L left) {
+        this.left = left;
+    }
 
-	public void setLeft(L left)
-	{
-		this.left = left;
-	}
+    /**
+     * Gets the right side
+     *
+     * @return
+     */
+    @Override
+    public R getRight() {
+        return right;
+    }
 
-	/**
-	 * Gets the right side
-	 *
-	 * @return
-	 */
-	@Override
-	public R getRight()
-	{
-		return right;
-	}
-
-	public void setRight(R right)
-	{
-		this.right = right;
-	}
-
+    public void setRight(R right) {
+        this.right = right;
+    }
 }

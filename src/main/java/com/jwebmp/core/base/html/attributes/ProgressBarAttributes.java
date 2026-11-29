@@ -23,27 +23,23 @@ import com.jwebmp.core.base.html.interfaces.*;
  * @version 1.0
  * @since Mar 1, 2015
  */
-public enum ProgressBarAttributes
-		implements AttributeDefinitions
-{
-	/**
-	 * Sets the Maximum Value
-	 */
-	Max,
-	/**
-	 * Sets the current value
-	 */
-	Value;
+public enum ProgressBarAttributes implements AttributeDefinitions {
+    /**
+     * Sets the Maximum Value
+     */
+    Max,
+    /**
+     * Sets the current value
+     */
+    Value;
 
-	@Override
-	public boolean isKeyword()
-	{
-		return false;
-	}
-	
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase();
-	}
+    @Override
+    public boolean isKeyword() {
+        return false;
+    }
+
+    @Override
+    public String toString() {
+        return name().toLowerCase();
+    }
 }

@@ -25,9 +25,7 @@ import com.jwebmp.core.base.interfaces.CastableComponent;
  * @version 1.0
  * @since 2014/10/26
  */
-
-public interface GlobalChildren
-{
+public interface GlobalChildren {
 
     boolean isConfigured();
 
@@ -40,8 +38,7 @@ public interface GlobalChildren
      *
      * @return
      */
-    default CastableComponent cast()
-    {
+    default CastableComponent cast() {
         return (CastableComponent) this;
     }
 
@@ -61,5 +58,4 @@ public interface GlobalChildren
      * @return The sting with the given tab counts
      */
     String toString(Integer tabCount);
-
 }

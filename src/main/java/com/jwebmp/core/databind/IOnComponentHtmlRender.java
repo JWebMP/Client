@@ -3,8 +3,7 @@ package com.jwebmp.core.databind;
 import com.guicedee.client.services.IDefaultService;
 import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 
-public interface IOnComponentHtmlRender<J extends IOnComponentHtmlRender<J>> extends IDefaultService<J>
-{
+public interface IOnComponentHtmlRender<J extends IOnComponentHtmlRender<J>> extends IDefaultService<J> {
     /**
      * intercepts the html render and provides a return value on whether children should be rendered
      *

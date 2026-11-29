@@ -21,8 +21,4 @@ import com.jwebmp.core.base.html.interfaces.*;
 /**
  * @author GedMarc
  */
-public interface DirectoryListChildren
-		extends GlobalChildren
-{
-
-}
+public interface DirectoryListChildren extends GlobalChildren {}

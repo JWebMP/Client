@@ -24,26 +24,22 @@ import com.jwebmp.core.base.html.interfaces.*;
  * @author GedMarc
  * @since 2014/12/20
  */
-public enum BlockQuoteAttributes
-		implements AttributeDefinitions
-{
+public enum BlockQuoteAttributes implements AttributeDefinitions {
 
-	/**
-	 * Specifies the source of the quotation.
-	 * <p>
-	 * String
-	 */
-	Cite;
+    /**
+     * Specifies the source of the quotation.
+     * <p>
+     * String
+     */
+    Cite;
 
-	@Override
-	public boolean isKeyword()
-	{
-		return false;
-	}
-	
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase();
-	}
+    @Override
+    public boolean isKeyword() {
+        return false;
+    }
+
+    @Override
+    public String toString() {
+        return name().toLowerCase();
+    }
 }

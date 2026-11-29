@@ -25,21 +25,17 @@ import com.jwebmp.core.base.html.interfaces.*;
  * @version 1.0
  * @since 23 Sep 2013
  */
-public enum TableAttributes
-		implements AttributeDefinitions
-{
-	CellSpacing,
-	CellPadding;
+public enum TableAttributes implements AttributeDefinitions {
+    CellSpacing,
+    CellPadding;
 
-	@Override
-	public boolean isKeyword()
-	{
-		return false;
-	}
-	
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase();
-	}
+    @Override
+    public boolean isKeyword() {
+        return false;
+    }
+
+    @Override
+    public String toString() {
+        return name().toLowerCase();
+    }
 }

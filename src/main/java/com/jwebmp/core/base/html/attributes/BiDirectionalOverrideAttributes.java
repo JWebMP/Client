@@ -22,23 +22,19 @@ import com.jwebmp.core.base.html.interfaces.*;
  * @author GedMarc
  * @since 2014/12/20
  */
-public enum BiDirectionalOverrideAttributes
-		implements AttributeDefinitions
-{
-	/**
-	 * Required. Specifies the text direction of the text inside the &gt;bdo&lt; element
-	 */
-	Dir;
+public enum BiDirectionalOverrideAttributes implements AttributeDefinitions {
+    /**
+     * Required. Specifies the text direction of the text inside the &gt;bdo&lt; element
+     */
+    Dir;
 
-	@Override
-	public boolean isKeyword()
-	{
-		return false;
-	}
-	
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase();
-	}
+    @Override
+    public boolean isKeyword() {
+        return false;
+    }
+
+    @Override
+    public String toString() {
+        return name().toLowerCase();
+    }
 }

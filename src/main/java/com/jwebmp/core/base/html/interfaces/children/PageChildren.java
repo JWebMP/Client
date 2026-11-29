@@ -24,8 +24,4 @@ import com.jwebmp.core.base.html.interfaces.*;
  * @author MMagon
  * @since 2013/07/16
  */
-public interface PageChildren
-        extends HtmlChildren
-{
-
-}
+public interface PageChildren extends HtmlChildren {}

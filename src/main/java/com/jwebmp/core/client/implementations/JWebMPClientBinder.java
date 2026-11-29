@@ -18,38 +18,30 @@ import net.sf.uadetector.service.UADetectorServiceFactory;
 import java.util.ServiceLoader;
 
 @SuppressWarnings("unchecked")
-public class JWebMPClientBinder extends AbstractModule implements IGuiceModule<JWebMPClientBinder>
-{
+public class JWebMPClientBinder extends AbstractModule implements IGuiceModule<JWebMPClientBinder> {
     private static final UserAgentStringParser userAgentParser = UADetectorServiceFactory.getResourceModuleParser();
 
     @Override
-    protected void configure()
-    {
-        bind(UserAgentStringParser.class)
-                .toInstance(userAgentParser);
+    protected void configure() {
+        bind(UserAgentStringParser.class).toInstance(userAgentParser);
 
+        bind(AjaxResponse.class).in(CallScope.class);
 
-        bind(AjaxResponse.class)
-                .in(CallScope.class);
-
-        bind(AjaxCall.class)
-                .in(CallScope.class);
+        bind(AjaxCall.class).in(CallScope.class);
 
         bind(JWebMPInterceptionBinder.AjaxCallInterceptorKey)
-                .toProvider(() -> IGuiceContext
-                        .instance()
+                .toProvider(() -> IGuiceContext.instance()
                         .getLoader(AjaxCallIntercepter.class, ServiceLoader.load(AjaxCallIntercepter.class)))
                 .in(Singleton.class);
 
         bind(JWebMPInterceptionBinder.DataCallInterceptorKey)
                 .toProvider(() -> IGuiceContext.instance()
-                                               .getLoader(DataCallIntercepter.class, ServiceLoader.load(DataCallIntercepter.class)))
+                        .getLoader(DataCallIntercepter.class, ServiceLoader.load(DataCallIntercepter.class)))
                 .in(Singleton.class);
 
         bind(JWebMPInterceptionBinder.SiteCallInterceptorKey)
                 .toProvider(() -> IGuiceContext.instance()
-                                               .getLoader(SiteCallIntercepter.class, ServiceLoader.load(SiteCallIntercepter.class)))
+                        .getLoader(SiteCallIntercepter.class, ServiceLoader.load(SiteCallIntercepter.class)))
                 .in(Singleton.class);
-
     }
 }

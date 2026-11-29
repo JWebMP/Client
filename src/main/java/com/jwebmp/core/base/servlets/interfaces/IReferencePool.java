@@ -24,40 +24,37 @@ import java.io.*;
  * @author GedMarc
  * @since Oct 24, 2016
  */
-public interface IReferencePool<J extends IReferencePool<J>>
-		extends Serializable
-{
+public interface IReferencePool<J extends IReferencePool<J>> extends Serializable {
 
-	/**
-	 * Gets the CSS Reference
-	 * <p>
-	 *
-	 * @return
-	 */
-	CSSReference getCssReference();
+    /**
+     * Gets the CSS Reference
+     * <p>
+     *
+     * @return
+     */
+    CSSReference getCssReference();
 
-	/**
-	 * Sets the CSS Reference
-	 * <p>
-	 *
-	 * @param cssReference
-	 */
-	void setCssReference(CSSReference cssReference);
+    /**
+     * Sets the CSS Reference
+     * <p>
+     *
+     * @param cssReference
+     */
+    void setCssReference(CSSReference cssReference);
 
-	/**
-	 * Gets the JavaScript reference
-	 * <p>
-	 *
-	 * @return
-	 */
-	JavascriptReference getJavaScriptReference();
+    /**
+     * Gets the JavaScript reference
+     * <p>
+     *
+     * @return
+     */
+    JavascriptReference getJavaScriptReference();
 
-	/**
-	 * Sets the JavaScript reference
-	 * <p>
-	 *
-	 * @param javaScriptReference
-	 */
-	void setJavaScriptReference(JavascriptReference javaScriptReference);
-
+    /**
+     * Sets the JavaScript reference
+     * <p>
+     *
+     * @param javaScriptReference
+     */
+    void setJavaScriptReference(JavascriptReference javaScriptReference);
 }

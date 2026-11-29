@@ -26,8 +26,4 @@ package com.jwebmp.core.base.html.interfaces.events;
  * @version 1.0
  * @since 2013/11/12
  */
-public interface NoEvents
-		extends GlobalEvents
-{
-
-}
+public interface NoEvents extends GlobalEvents {}

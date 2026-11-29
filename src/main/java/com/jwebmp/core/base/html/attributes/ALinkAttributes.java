@@ -52,186 +52,171 @@ import com.jwebmp.core.base.html.interfaces.*;
  * 		Updated attributes to full suite
  * @since 23 Sep 2013
  */
-public enum ALinkAttributes
-		implements AttributeDefinitions
-{
-	/**
-	 * Not supported in HTML5.
-	 * Specifies the character-set of a linked document
-	 *
-	 * @deprecated
-	 */
-	@Deprecated
-	Charset(HTMLVersions.HTML401Transitional),
-	/**
-	 * Specifies the coordinates of a link
-	 *
-	 * @deprecated
-	 */
-	@Deprecated
-	Coords(HTMLVersions.HTML401Transitional),
-	/**
-	 * Specifies that the target will be downloaded when a user clicks
-	 */
-	Download(HTMLVersions.HTML5, true),
-	/**
-	 * Specifies the URL of the page the link goes to
-	 */
-	HRef,
-	/**
-	 * Specifies the language of the linked document
-	 */
-	HRefLang,
-	/**
-	 * Specifies what media/device the linked document is optimized for
-	 */
-	Media,
-	/**
-	 * Specifies the name of an anchor
-	 * Not Supported in HTML5 use global attribute ID instead
-	 *
-	 * @deprecated
-	 */
-	@Deprecated
-	Name(HTMLVersions.HTML401Transitional),
-	/**
-	 * Specifies the relationship between the current document and the linked document
-	 */
-	Rel,
-	/**
-	 * Not supported in HTML5.
-	 *
-	 * @deprecated
-	 */
-	@Deprecated
-	Rev(HTMLVersions.HTML401Transitional, true),
-	/**
-	 * Specifies the shape of a link
-	 *
-	 * @deprecated
-	 */
-	@Deprecated
-	Shape(HTMLVersions.HTML401Transitional),
-	/**
-	 * Specifies where to open the linked document
-	 */
-	Target,
-	/**
-	 * Specifies the media type of the linked document
-	 */
-	Type;
+public enum ALinkAttributes implements AttributeDefinitions {
+    /**
+     * Not supported in HTML5.
+     * Specifies the character-set of a linked document
+     *
+     * @deprecated
+     */
+    @Deprecated
+    Charset(HTMLVersions.HTML401Transitional),
+    /**
+     * Specifies the coordinates of a link
+     *
+     * @deprecated
+     */
+    @Deprecated
+    Coords(HTMLVersions.HTML401Transitional),
+    /**
+     * Specifies that the target will be downloaded when a user clicks
+     */
+    Download(HTMLVersions.HTML5, true),
+    /**
+     * Specifies the URL of the page the link goes to
+     */
+    HRef,
+    /**
+     * Specifies the language of the linked document
+     */
+    HRefLang,
+    /**
+     * Specifies what media/device the linked document is optimized for
+     */
+    Media,
+    /**
+     * Specifies the name of an anchor
+     * Not Supported in HTML5 use global attribute ID instead
+     *
+     * @deprecated
+     */
+    @Deprecated
+    Name(HTMLVersions.HTML401Transitional),
+    /**
+     * Specifies the relationship between the current document and the linked document
+     */
+    Rel,
+    /**
+     * Not supported in HTML5.
+     *
+     * @deprecated
+     */
+    @Deprecated
+    Rev(HTMLVersions.HTML401Transitional, true),
+    /**
+     * Specifies the shape of a link
+     *
+     * @deprecated
+     */
+    @Deprecated
+    Shape(HTMLVersions.HTML401Transitional),
+    /**
+     * Specifies where to open the linked document
+     */
+    Target,
+    /**
+     * Specifies the media type of the linked document
+     */
+    Type;
 
-	/**
-	 * The maximum supported version of this tag
-	 */
-	private HTMLVersions maxsupportedVersion = HTMLVersions.HTML5;
-	/**
-	 * The minimum supported version of this tag
-	 */
-	private HTMLVersions minsupportedVersion = HTMLVersions.HTML401Frameset;
-	/**
-	 * If the restriction is minimum based
-	 */
-	private boolean minSet;
+    /**
+     * The maximum supported version of this tag
+     */
+    private HTMLVersions maxsupportedVersion = HTMLVersions.HTML5;
+    /**
+     * The minimum supported version of this tag
+     */
+    private HTMLVersions minsupportedVersion = HTMLVersions.HTML401Frameset;
+    /**
+     * If the restriction is minimum based
+     */
+    private boolean minSet;
 
-	/**
-	 * Construct a new "a" tag with all the predefined supported HTML versions
-	 */
-	ALinkAttributes()
-	{
-	}
+    /**
+     * Construct a new "a" tag with all the predefined supported HTML versions
+     */
+    ALinkAttributes() {}
 
-	ALinkAttributes(HTMLVersions maxsupportedVersion)
-	{
-		this.maxsupportedVersion = maxsupportedVersion;
-	}
+    ALinkAttributes(HTMLVersions maxsupportedVersion) {
+        this.maxsupportedVersion = maxsupportedVersion;
+    }
 
-	ALinkAttributes(HTMLVersions minsupportedVersion, boolean trues)
-	{
-		this.minsupportedVersion = minsupportedVersion;
-		minSet = trues;
-	}
+    ALinkAttributes(HTMLVersions minsupportedVersion, boolean trues) {
+        this.minsupportedVersion = minsupportedVersion;
+        minSet = trues;
+    }
 
-	/**
-	 * Returns the minimum supported version of this tag
-	 *
-	 * @return
-	 */
-	public HTMLVersions getMaxsupportedVersion()
-	{
-		return maxsupportedVersion;
-	}
+    /**
+     * Returns the minimum supported version of this tag
+     *
+     * @return
+     */
+    public HTMLVersions getMaxsupportedVersion() {
+        return maxsupportedVersion;
+    }
 
-	/**
-	 * Sets the maximum version of this tag
-	 *
-	 * @param maxsupportedVersion
-	 */
-	public void setMaxsupportedVersion(HTMLVersions maxsupportedVersion)
-	{
-		this.maxsupportedVersion = maxsupportedVersion;
-	}
+    /**
+     * Sets the maximum version of this tag
+     *
+     * @param maxsupportedVersion
+     */
+    public void setMaxsupportedVersion(HTMLVersions maxsupportedVersion) {
+        this.maxsupportedVersion = maxsupportedVersion;
+    }
 
-	/**
-	 * Gets the minimum html version of this tag
-	 *
-	 * @return
-	 */
-	public HTMLVersions getMinsupportedVersion()
-	{
-		return minsupportedVersion;
-	}
+    /**
+     * Gets the minimum html version of this tag
+     *
+     * @return
+     */
+    public HTMLVersions getMinsupportedVersion() {
+        return minsupportedVersion;
+    }
 
-	/**
-	 * Sets the minimum version of this tag
-	 *
-	 * @param minsupportedVersion
-	 */
-	public void setMinsupportedVersion(HTMLVersions minsupportedVersion)
-	{
-		this.minsupportedVersion = minsupportedVersion;
-	}
+    /**
+     * Sets the minimum version of this tag
+     *
+     * @param minsupportedVersion
+     */
+    public void setMinsupportedVersion(HTMLVersions minsupportedVersion) {
+        this.minsupportedVersion = minsupportedVersion;
+    }
 
-	/**
-	 * Returns the lowercase
-	 *
-	 * @return
-	 */
-	@Override
-	public String toString()
-	{
-		return super.toString()
-		            .toLowerCase();
-	}
+    /**
+     * Returns the lowercase
+     *
+     * @return
+     */
+    @Override
+    public String toString() {
+        return super.toString().toLowerCase();
+    }
 
-	/**
-	 * Whether or not this tag is actually just a keyword
-	 *
-	 * @return
-	 */
-	@Override
-	public boolean isKeyword()
-	{
-		return false;
-	}
+    /**
+     * Whether or not this tag is actually just a keyword
+     *
+     * @return
+     */
+    @Override
+    public boolean isKeyword() {
+        return false;
+    }
 
-	/**
-	 * If the restriction is min set
-	 *
-	 * @return
-	 */
-	public boolean isMinSet()
-	{
-		return minSet;
-	}
+    /**
+     * If the restriction is min set
+     *
+     * @return
+     */
+    public boolean isMinSet() {
+        return minSet;
+    }
 
-	/**
-	 * Sets if the restriction is min or max based
-	 *
-	 * @param minSet
-	 */
-	public void setMinSet(boolean minSet)
-	{
-		this.minSet = minSet;
-	}
+    /**
+     * Sets if the restriction is min or max based
+     *
+     * @param minSet
+     */
+    public void setMinSet(boolean minSet) {
+        this.minSet = minSet;
+    }
 }

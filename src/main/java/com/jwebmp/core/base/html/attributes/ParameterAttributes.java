@@ -25,47 +25,43 @@ import com.jwebmp.core.base.html.interfaces.*;
  * @version 1.0
  * @since Mar 1, 2015
  */
-public enum ParameterAttributes
-		implements AttributeDefinitions
-{
+public enum ParameterAttributes implements AttributeDefinitions {
 
-	/**
-	 * Specifies the name of a parameter
-	 */
-	Name,
-	/**
-	 * Not supported in HTML5. Specifies the media type of the parameter
-	 *
-	 * @deprecated
-	 */
-	@Deprecated
-	Type,
-	/**
-	 * Specifies the value of the parameter
-	 */
-	Value,
-	/**
-	 * Not supported in HTML5
-	 * <p>
-	 * Specifies the type of the value
-	 * data
-	 * ref
-	 * object
-	 *
-	 * @deprecated
-	 */
-	@Deprecated
-	ValueType;
+    /**
+     * Specifies the name of a parameter
+     */
+    Name,
+    /**
+     * Not supported in HTML5. Specifies the media type of the parameter
+     *
+     * @deprecated
+     */
+    @Deprecated
+    Type,
+    /**
+     * Specifies the value of the parameter
+     */
+    Value,
+    /**
+     * Not supported in HTML5
+     * <p>
+     * Specifies the type of the value
+     * data
+     * ref
+     * object
+     *
+     * @deprecated
+     */
+    @Deprecated
+    ValueType;
 
-	@Override
-	public boolean isKeyword()
-	{
-		return false;
-	}
-	
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase();
-	}
+    @Override
+    public boolean isKeyword() {
+        return false;
+    }
+
+    @Override
+    public String toString() {
+        return name().toLowerCase();
+    }
 }

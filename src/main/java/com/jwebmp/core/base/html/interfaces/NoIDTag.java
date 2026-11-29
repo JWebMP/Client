@@ -22,7 +22,4 @@ package com.jwebmp.core.base.html.interfaces;
  * @author mmagon
  * @since 2013/07/17
  */
-public interface NoIDTag
-{
-
-}
+public interface NoIDTag {}

@@ -16,7 +16,6 @@
  */
 package com.jwebmp.core.base.servlets.enumarations;
 
-
 import java.util.Properties;
 
 /**
@@ -26,77 +25,70 @@ import java.util.Properties;
  * @version 1.0
  * @since 2013/11/20
  */
-public enum DevelopmentEnvironments
-{
-	/**
-	 * All commenting and everything
-	 */
-	Local(null),
-	/**
-	 * Lots of commenting
-	 */
-	Sandbox(null),
-	/**
-	 * Always pretty print HTML
-	 */
-	Development,
-	/**
-	 * Allows for pretty print of HTML
-	 */
-	QA,
-	/**
-	 * UI Test Environment
-	 */
-	UITest,
-	/**
-	 * PreProduction Environment
-	 */
-	PreProduction,
-	/**
-	 * Forces tiny HTML to be rendered
-	 */
-	Production;
+public enum DevelopmentEnvironments {
+    /**
+     * All commenting and everything
+     */
+    Local(null),
+    /**
+     * Lots of commenting
+     */
+    Sandbox(null),
+    /**
+     * Always pretty print HTML
+     */
+    Development,
+    /**
+     * Allows for pretty print of HTML
+     */
+    QA,
+    /**
+     * UI Test Environment
+     */
+    UITest,
+    /**
+     * PreProduction Environment
+     */
+    PreProduction,
+    /**
+     * Forces tiny HTML to be rendered
+     */
+    Production;
 
-	private Properties environmentProperties;
+    private Properties environmentProperties;
 
-	DevelopmentEnvironments()
-	{
-		environmentProperties = null;
-	}
+    DevelopmentEnvironments() {
+        environmentProperties = null;
+    }
 
-	/**
-	 * Constructs with a default properties set
-	 *
-	 * @param environmentProperties
-	 */
-	DevelopmentEnvironments(Properties environmentProperties)
-	{
-		this.environmentProperties = environmentProperties;
-	}
+    /**
+     * Constructs with a default properties set
+     *
+     * @param environmentProperties
+     */
+    DevelopmentEnvironments(Properties environmentProperties) {
+        this.environmentProperties = environmentProperties;
+    }
 
-	/**
-	 * Returns the assigned environment properties
-	 *
-	 * @return
-	 */
-	
-	public Properties getEnvironmentProperties()
-	{
-		if (environmentProperties == null)
-		{
-			environmentProperties = new Properties();
-		}
-		return environmentProperties;
-	}
+    /**
+     * Returns the assigned environment properties
+     *
+     * @return
+     */
+    public Properties getEnvironmentProperties() {
+        if (environmentProperties == null) {
+            environmentProperties = new Properties();
+        }
+        return environmentProperties;
+    }
 
-	/**
-	 * Sets the default properties
-	 *
-	 * @param environmentProperties
-	 */
-	@SuppressWarnings("unused")
-	public void setEnvironmentProperties( Properties environmentProperties)
-	{
-		this.environmentProperties = environmentProperties;
-	}
+    /**
+     * Sets the default properties
+     *
+     * @param environmentProperties
+     */
+    @SuppressWarnings("unused")
+    public void setEnvironmentProperties(Properties environmentProperties) {
+        this.environmentProperties = environmentProperties;
+    }
 }

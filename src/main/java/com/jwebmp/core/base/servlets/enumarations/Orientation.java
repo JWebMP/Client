@@ -22,16 +22,12 @@ package com.jwebmp.core.base.servlets.enumarations;
  * @author GedMarc
  * @since 30 Dec 2015
  */
-public enum Orientation
-{
-	VERTICAL,
-	HORIZONTAL;
+public enum Orientation {
+    VERTICAL,
+    HORIZONTAL;
 
-	@Override
-	public String toString()
-	{
-		return super.toString()
-		            .toLowerCase();
-	}
-
+    @Override
+    public String toString() {
+        return super.toString().toLowerCase();
+    }
 }

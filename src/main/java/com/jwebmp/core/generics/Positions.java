@@ -22,40 +22,32 @@ package com.jwebmp.core.generics;
  * @author GedMarc
  * @since 13 Jun 2017
  */
-public enum Positions
-{
-	Top,
-	Bottom,
-	Right,
-	Left;
-	/**
-	 * Any sub data
-	 */
-	private String data;
+public enum Positions {
+    Top,
+    Bottom,
+    Right,
+    Left;
+    /**
+     * Any sub data
+     */
+    private String data;
 
-	/**
-	 * A new Positions
-	 */
-	Positions()
-	{
+    /**
+     * A new Positions
+     */
+    Positions() {}
 
-	}
-
-	/**
-	 * Returns the name or the data contained within
-	 *
-	 * @return
-	 */
-	@Override
-	public String toString()
-	{
-		if (data != null && !data.isEmpty())
-		{
-			return data;
-		}
-		else
-		{
-			return name().toLowerCase();
-		}
-	}
+    /**
+     * Returns the name or the data contained within
+     *
+     * @return
+     */
+    @Override
+    public String toString() {
+        if (data != null && !data.isEmpty()) {
+            return data;
+        } else {
+            return name().toLowerCase();
+        }
+    }
 }

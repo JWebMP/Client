@@ -25,32 +25,28 @@ import com.jwebmp.core.base.html.interfaces.*;
  * @version 1.0
  * @since Mar 1, 2015
  */
-public enum ParagraphAttributes
-		implements AttributeDefinitions
-{
+public enum ParagraphAttributes implements AttributeDefinitions {
 
-	/**
-	 * Specifies the alignment of the text within a paragraph
-	 * <p>
-	 * left
-	 * right
-	 * center
-	 * justify
-	 *
-	 * @deprecated Not supported in HTML 5
-	 */
-	@Deprecated
-	Align;
+    /**
+     * Specifies the alignment of the text within a paragraph
+     * <p>
+     * left
+     * right
+     * center
+     * justify
+     *
+     * @deprecated Not supported in HTML 5
+     */
+    @Deprecated
+    Align;
 
-	@Override
-	public boolean isKeyword()
-	{
-		return false;
-	}
-	
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase();
-	}
+    @Override
+    public boolean isKeyword() {
+        return false;
+    }
+
+    @Override
+    public String toString() {
+        return name().toLowerCase();
+    }
 }

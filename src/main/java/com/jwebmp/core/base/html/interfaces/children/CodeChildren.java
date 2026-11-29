@@ -21,7 +21,4 @@ import com.jwebmp.core.base.html.interfaces.*;
 /**
  * @author GedMarc
  */
-public interface CodeChildren extends GlobalChildren
-{
-
-}
+public interface CodeChildren extends GlobalChildren {}

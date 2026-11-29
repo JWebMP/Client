@@ -22,52 +22,47 @@ package com.jwebmp.core.base.servlets.enumarations;
  * @author GedMarc
  * @since 16 Apr 2016
  */
-public enum RequirementsPriority
-		implements Comparable<RequirementsPriority>
-{
-	/**
-	 * Loads it at the top (in the head)
-	 */
-	Top_Shelf,
-	/**
-	 * Run in First Group
-	 */
-	First,
-	/**
-	 * Run in Second Group
-	 */
-	Second,
-	/**
-	 * Run in Third Group
-	 */
-	Third,
-	/**
-	 * Run in Fourth Group
-	 */
-	Fourth,
-	/**
-	 * Run in Fifth Group
-	 */
-	Fifth,
-	/**
-	 * Somewhere in the middle, sorted, but who cares
-	 */
-	DontCare,
-	/**
-	 * Somewhere after the don't care section
-	 */
-	Last,
-	/**
-	 * The very last section. Usually at the end of the page, before or at the scripts section of body
-	 */
-	VeryLast,
-	/**
-	 * After all the dynamic scripts, just before body close tag
-	 */
-	StoneLast;
+public enum RequirementsPriority implements Comparable<RequirementsPriority> {
+    /**
+     * Loads it at the top (in the head)
+     */
+    Top_Shelf,
+    /**
+     * Run in First Group
+     */
+    First,
+    /**
+     * Run in Second Group
+     */
+    Second,
+    /**
+     * Run in Third Group
+     */
+    Third,
+    /**
+     * Run in Fourth Group
+     */
+    Fourth,
+    /**
+     * Run in Fifth Group
+     */
+    Fifth,
+    /**
+     * Somewhere in the middle, sorted, but who cares
+     */
+    DontCare,
+    /**
+     * Somewhere after the don't care section
+     */
+    Last,
+    /**
+     * The very last section. Usually at the end of the page, before or at the scripts section of body
+     */
+    VeryLast,
+    /**
+     * After all the dynamic scripts, just before body close tag
+     */
+    StoneLast;
 
-	RequirementsPriority()
-	{
-	}
-
+    RequirementsPriority() {}
 }

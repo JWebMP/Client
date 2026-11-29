@@ -23,20 +23,16 @@ import tools.jackson.databind.*;
  * @author GedMarc
  * @since Nov 9, 2016
  */
-class AlwaysEmptySerializer
-                extends ValueSerializer<Object>
-{
-        /**
-         * Always serialize as an empty serialization
-         */
-        public AlwaysEmptySerializer()
-        {
-                //Nothing required here
-        }
+class AlwaysEmptySerializer extends ValueSerializer<Object> {
+    /**
+     * Always serialize as an empty serialization
+     */
+    public AlwaysEmptySerializer() {
+        // Nothing required here
+    }
 
-        @Override
-        public void serialize(Object t, JsonGenerator jg, SerializationContext sp)
-        {
-                jg.writeNull();
-        }
+    @Override
+    public void serialize(Object t, JsonGenerator jg, SerializationContext sp) {
+        jg.writeNull();
+    }
 }

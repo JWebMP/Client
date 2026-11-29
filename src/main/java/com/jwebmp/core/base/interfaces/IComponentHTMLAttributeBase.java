@@ -27,9 +27,9 @@ import java.util.Map;
  * @author GedMarc
  * @since Sep 26, 2016
  */
-public interface IComponentHTMLAttributeBase<A extends Enum<?> & AttributeDefinitions, J extends IComponentHTMLAttributeBase<A, J>>
-        extends CastableComponent<J>
-{
+public interface IComponentHTMLAttributeBase<
+                A extends Enum<?> & AttributeDefinitions, J extends IComponentHTMLAttributeBase<A, J>>
+        extends CastableComponent<J> {
     /**
      * Adds an attribute value to the attribute collection, and marks it with a GlobalAttribute Enumeration.
      * <p>
@@ -146,7 +146,6 @@ public interface IComponentHTMLAttributeBase<A extends Enum<?> & AttributeDefini
      * @return A String of the attribute value currently set
      */
     String getAttribute(A attributeValue);
-
 
     /**
      * Gets this list of decoded attribute values

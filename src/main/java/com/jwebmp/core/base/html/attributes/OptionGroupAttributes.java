@@ -23,24 +23,20 @@ import com.jwebmp.core.base.html.interfaces.*;
  * @version 1.0
  * @since Feb 9, 2015
  */
-public enum OptionGroupAttributes
-		implements AttributeDefinitions
-{
-	/**
-	 * Specifies the label for an option group
-	 */
-	Label,
-	;
+public enum OptionGroupAttributes implements AttributeDefinitions {
+    /**
+     * Specifies the label for an option group
+     */
+    Label,
+    ;
 
-	@Override
-	public boolean isKeyword()
-	{
-		return false;
-	}
-	
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase();
-	}
+    @Override
+    public boolean isKeyword() {
+        return false;
+    }
+
+    @Override
+    public String toString() {
+        return name().toLowerCase();
+    }
 }

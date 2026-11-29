@@ -196,7 +196,6 @@ public class WebReference<J extends WebReference<J>>
      * @param left Left side, local reference
      * @return Always this
      */
-
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setLeft(String left) {
         this.left = left;
@@ -220,7 +219,6 @@ public class WebReference<J extends WebReference<J>>
      * @param right The remote reference
      * @return Always this
      */
-
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setRight(String right) {
         this.right = right;
@@ -243,7 +241,6 @@ public class WebReference<J extends WebReference<J>>
      * @param leftOnly if local only
      * @return always this
      */
-
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setLeftOnly(boolean leftOnly) {
         this.leftOnly = leftOnly;
@@ -265,7 +262,6 @@ public class WebReference<J extends WebReference<J>>
      * @param version the version of the reference
      * @return Always this
      */
-
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setVersion(Double version) {
         this.version = version;
@@ -281,13 +277,10 @@ public class WebReference<J extends WebReference<J>>
      */
     @Override
     public int compare(WebReference o1, WebReference o2) {
-        if (o1.getSortOrder()
-                .compareTo(o2.getSortOrder()) == 0) {
-            return o1.toString()
-                    .compareTo(o2.toString());
+        if (o1.getSortOrder().compareTo(o2.getSortOrder()) == 0) {
+            return o1.toString().compareTo(o2.toString());
         }
-        return o1.getSortOrder()
-                .compareTo(o2.getSortOrder());
+        return o1.getSortOrder().compareTo(o2.getSortOrder());
     }
 
     /**
@@ -317,7 +310,6 @@ public class WebReference<J extends WebReference<J>>
      * @param sortOrder The sort order to apply
      * @return Always this
      */
-
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setSortOrder(Integer sortOrder) {
         this.sortOrder = sortOrder;
@@ -336,18 +328,14 @@ public class WebReference<J extends WebReference<J>>
         StringBuilder sb = new StringBuilder();
         if (isIsLocal()) {
             sb.append(getLocalReference());
-            if (useMinAtEndOfExtension && !sb.toString()
-                    .contains(".min.")) {
+            if (useMinAtEndOfExtension && !sb.toString().contains(".min.")) {
                 sb.insert(sb.lastIndexOf(StaticStrings.STRING_DOT), ".min");
             }
 
             try {
-                if ((!(sb.toString()
-                        .toLowerCase()
-                        .startsWith("http://") || sb.toString()
-                        .toLowerCase()
-                        .startsWith("https://") || sb.toString()
-                        .startsWith("//")))) {
+                if ((!(sb.toString().toLowerCase().startsWith("http://")
+                        || sb.toString().toLowerCase().startsWith("https://")
+                        || sb.toString().startsWith("//")))) {
                     sb = renderUrlString(sb);
                 }
 
@@ -356,15 +344,15 @@ public class WebReference<J extends WebReference<J>>
             }
         } else {
             sb.append(getRemoteReference());
-            if (useMinAtEndOfExtension && isCanMinifyAtRemote() && !sb.toString()
-                    .contains(".min.")) {
+            if (useMinAtEndOfExtension
+                    && isCanMinifyAtRemote()
+                    && !sb.toString().contains(".min.")) {
                 sb.insert(sb.lastIndexOf(StaticStrings.STRING_DOT), ".min");
             }
         }
         sb.append("?");
         if (isUseVersionIdentifier()) {
-            sb.append("v=")
-                    .append(version);
+            sb.append("v=").append(version);
         }
 
         return sb.toString();
@@ -404,7 +392,6 @@ public class WebReference<J extends WebReference<J>>
      * @param localReference The local reference
      * @return Always this
      */
-
     @SuppressWarnings({"unchecked", "UnusedReturnValue"})
     public @org.jspecify.annotations.NonNull J setLocalReference(String localReference) {
         setLeft(localReference);
@@ -419,24 +406,24 @@ public class WebReference<J extends WebReference<J>>
      * @return The url to build
      */
     private StringBuilder renderUrlString(StringBuilder sb) {
-		/*try
-		{
-			String url = SessionHelper.getServerPath();
-			if (url == null)
-			{
-				url = StaticStrings.STRING_EMPTY;
-			}
-			else
-			{
-				url += StaticStrings.STRING_EMPTY;
-			}
-			sb = sb.insert(0, url);
-			return sb;
-		}
-		catch (Exception e)
-		{
-			log.log(Level.WARNING, "Error in getting url reference", e);
-		}*/
+        /*try
+        {
+            String url = SessionHelper.getServerPath();
+            if (url == null)
+            {
+                url = StaticStrings.STRING_EMPTY;
+            }
+            else
+            {
+                url += StaticStrings.STRING_EMPTY;
+            }
+            sb = sb.insert(0, url);
+            return sb;
+        }
+        catch (Exception e)
+        {
+            log.log(Level.WARNING, "Error in getting url reference", e);
+        }*/
         return sb;
     }
 
@@ -455,7 +442,6 @@ public class WebReference<J extends WebReference<J>>
      * @param remoteReference The remote reference
      * @return Always this
      */
-
     @SuppressWarnings({"unchecked", "UnusedReturnValue"})
     public @org.jspecify.annotations.NonNull J setRemoteReference(String remoteReference) {
         setRight(remoteReference);
@@ -498,7 +484,6 @@ public class WebReference<J extends WebReference<J>>
      * @param canMinifyAtRemote If verifying on remote is allowed
      * @return Always this
      */
-
     @SuppressWarnings({"unchecked", "UnusedReturnValue"})
     public @org.jspecify.annotations.NonNull J setCanMinifyAtRemote(boolean canMinifyAtRemote) {
         this.canMinifyAtRemote = canMinifyAtRemote;
@@ -520,7 +505,6 @@ public class WebReference<J extends WebReference<J>>
      * @param priority The given priority to apply
      * @return Always this
      */
-
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setPriority(RequirementsPriority priority) {
         this.priority = priority;
@@ -542,7 +526,6 @@ public class WebReference<J extends WebReference<J>>
      * @param cordovaRequired If cordova is requierd
      * @return Always this
      */
-
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setCordovaRequired(boolean cordovaRequired) {
         this.cordovaRequired = cordovaRequired;
@@ -564,7 +547,6 @@ public class WebReference<J extends WebReference<J>>
      * @param specifiedClassName A class string to add
      */
     @SuppressWarnings("unchecked")
-
     public @org.jspecify.annotations.NonNull J setSpecifiedClassName(String specifiedClassName) {
         this.specifiedClassName = specifiedClassName;
         return (J) this;
@@ -597,7 +579,6 @@ public class WebReference<J extends WebReference<J>>
      * @param name The name of this reference
      * @return Always this
      */
-
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setName(String name) {
         this.name = name;
@@ -609,7 +590,6 @@ public class WebReference<J extends WebReference<J>>
      *
      * @return The set
      */
-
     public Set<String> getAdditionalOptions() {
         if (additionalOptions == null) {
             additionalOptions = new LinkedHashSet<>();
@@ -623,7 +603,6 @@ public class WebReference<J extends WebReference<J>>
      * @param additionalOptions The options to add to the tag
      * @return The tag
      */
-
     @SuppressWarnings("unchecked")
     public J setAdditionalOptions(Set<String> additionalOptions) {
         this.additionalOptions = additionalOptions;

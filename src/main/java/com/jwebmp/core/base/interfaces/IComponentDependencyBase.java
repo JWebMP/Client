@@ -27,102 +27,100 @@ import java.util.*;
  *
  * @author GedMarc
  */
-public interface IComponentDependencyBase<J extends IComponentBase<J>>
-{
+public interface IComponentDependencyBase<J extends IComponentBase<J>> {
 
-	/**
-	 * Adds a CSS Reference to the collection
-	 *
-	 * @param cssReference
-	 *
-	 * @return
-	 */
-	J addCssReference(CSSReference cssReference);
+    /**
+     * Adds a CSS Reference to the collection
+     *
+     * @param cssReference
+     *
+     * @return
+     */
+    J addCssReference(CSSReference cssReference);
 
-	/**
-	 * Adds a JavaScript Reference to the collection
-	 *
-	 * @param jsReference
-	 *
-	 * @return
-	 */
-	J addJavaScriptReference(JavascriptReference jsReference);
+    /**
+     * Adds a JavaScript Reference to the collection
+     *
+     * @param jsReference
+     *
+     * @return
+     */
+    J addJavaScriptReference(JavascriptReference jsReference);
 
-	/**
-	 * Returns a clone of the given component type
-	 *
-	 * @return
-	 */
-	J cloneComponent();
+    /**
+     * Returns a clone of the given component type
+     *
+     * @return
+     */
+    J cloneComponent();
 
-	/**
-	 * Returns the strings of the CSS Links this will use
-	 * <p>
-	 *
-	 * @return ArrayList of all CSS File Links in String format
-	 */
-	Set<CSSReference> getCssReferences();
+    /**
+     * Returns the strings of the CSS Links this will use
+     * <p>
+     *
+     * @return ArrayList of all CSS File Links in String format
+     */
+    Set<CSSReference> getCssReferences();
 
-	/**
-	 * Return all the CSS References associated with this component
-	 *
-	 * @return
-	 */
-	Set<CSSReference> getCssReferencesAll();
+    /**
+     * Return all the CSS References associated with this component
+     *
+     * @return
+     */
+    Set<CSSReference> getCssReferencesAll();
 
-	/**
-	 * Returns all the CSS references with the given priority
-	 *
-	 * @param priority
-	 * 		The priority of the references to retrieve
-	 *
-	 * @return A new array list of all the requested for references
-	 */
-	Set<CSSReference> getCssReferencesAll(RequirementsPriority priority);
+    /**
+     * Returns all the CSS references with the given priority
+     *
+     * @param priority
+     * 		The priority of the references to retrieve
+     *
+     * @return A new array list of all the requested for references
+     */
+    Set<CSSReference> getCssReferencesAll(RequirementsPriority priority);
 
-	/**
-	 * Returns the JavaScript links attached to this component
-	 * <p>
-	 *
-	 * @return
-	 */
-	Set<JavascriptReference> getJavascriptReferences();
+    /**
+     * Returns the JavaScript links attached to this component
+     * <p>
+     *
+     * @return
+     */
+    Set<JavascriptReference> getJavascriptReferences();
 
-	/**
-	 * Return all the CSS References associated with this component.
-	 * Override and add the references required for the functionality
-	 *
-	 * @return
-	 */
-	Set<JavascriptReference> getJavascriptReferencesAll();
+    /**
+     * Return all the CSS References associated with this component.
+     * Override and add the references required for the functionality
+     *
+     * @return
+     */
+    Set<JavascriptReference> getJavascriptReferencesAll();
 
-	/**
-	 * Returns all the CSS references with the given priority
-	 * Override and add the references required for the functionality
-	 *
-	 * @param priority
-	 * 		The priority of the references to retrieve
-	 *
-	 * @return A new array list of all the requested for references
-	 */
-	Set<JavascriptReference> getJavascriptReferencesAll(RequirementsPriority priority);
+    /**
+     * Returns all the CSS references with the given priority
+     * Override and add the references required for the functionality
+     *
+     * @param priority
+     * 		The priority of the references to retrieve
+     *
+     * @return A new array list of all the requested for references
+     */
+    Set<JavascriptReference> getJavascriptReferencesAll(RequirementsPriority priority);
 
-	/**
-	 * Removes the CSS Reference from the Component
-	 *
-	 * @param cssReference
-	 *
-	 * @return
-	 */
-	J removeCssReference(CSSReference cssReference);
+    /**
+     * Removes the CSS Reference from the Component
+     *
+     * @param cssReference
+     *
+     * @return
+     */
+    J removeCssReference(CSSReference cssReference);
 
-	/**
-	 * Removes the CSS Reference from the Component
-	 *
-	 * @param jsReference
-	 *
-	 * @return
-	 */
-	J removeJavaScriptReference(JavascriptReference jsReference);
-
+    /**
+     * Removes the CSS Reference from the Component
+     *
+     * @param jsReference
+     *
+     * @return
+     */
+    J removeJavaScriptReference(JavascriptReference jsReference);
 }

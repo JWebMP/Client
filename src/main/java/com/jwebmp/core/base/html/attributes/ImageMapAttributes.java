@@ -25,20 +25,16 @@ import com.jwebmp.core.base.html.interfaces.*;
  * @version 1.0
  * @since Forever
  */
-public enum ImageMapAttributes
-		implements AttributeDefinitions
-{
-	Element;
+public enum ImageMapAttributes implements AttributeDefinitions {
+    Element;
 
-	@Override
-	public boolean isKeyword()
-	{
-		return false;
-	}
-	
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase();
-	}
+    @Override
+    public boolean isKeyword() {
+        return false;
+    }
+
+    @Override
+    public String toString() {
+        return name().toLowerCase();
+    }
 }

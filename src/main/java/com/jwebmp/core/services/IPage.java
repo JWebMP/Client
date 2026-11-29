@@ -32,7 +32,6 @@ import com.jwebmp.core.base.references.CSSReference;
 import com.jwebmp.core.base.references.JavascriptReference;
 import com.jwebmp.core.base.servlets.enumarations.DevelopmentEnvironments;
 
-
 /**
  * Defines a page for use with IPage
  *
@@ -40,8 +39,10 @@ import com.jwebmp.core.base.servlets.enumarations.DevelopmentEnvironments;
  * @since Nov 21, 2016
  */
 public interface IPage<J extends IPage<J> & IComponentHierarchyBase<PageChildren, J>>
-        extends IDefaultService<J>, IComponentStyleBase<J>, IComponentHTMLAttributeBase<NoAttributes, J>,
-        IHtml<PageChildren, J> {
+        extends IDefaultService<J>,
+                IComponentStyleBase<J>,
+                IComponentHTMLAttributeBase<NoAttributes, J>,
+                IHtml<PageChildren, J> {
 
     DevelopmentEnvironments getRunningEnvironment();
 
@@ -62,8 +63,7 @@ public interface IPage<J extends IPage<J> & IComponentHierarchyBase<PageChildren
      *
      * @return The Page Fields object
      */
-    //PageOptions<?> getOptions();
-
+    // PageOptions<?> getOptions();
 
     /**
      * If the page is currently in mobile or smart tablet

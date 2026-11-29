@@ -7,13 +7,12 @@ import com.guicedee.client.services.IDefaultService;
  */
 @SuppressWarnings("MissingClassJavaDoc")
 @FunctionalInterface
-public interface IErrorPage extends IDefaultService<IErrorPage>
-{
-	/**
-	 * Renders the page
-	 *
-	 * @return The completed string to send back to the client
-	 */
-	@SuppressWarnings("unused")
-	IPage<?> renderPage(Throwable T);
+public interface IErrorPage extends IDefaultService<IErrorPage> {
+    /**
+     * Renders the page
+     *
+     * @return The completed string to send back to the client
+     */
+    @SuppressWarnings("unused")
+    IPage<?> renderPage(Throwable T);
 }

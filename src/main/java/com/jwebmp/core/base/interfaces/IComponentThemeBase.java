@@ -25,8 +25,7 @@ import java.util.*;
  * @author GedMarc
  * @since Sep 26, 2016
  */
-public interface IComponentThemeBase<J extends IComponentThemeBase<J>>
-{
+public interface IComponentThemeBase<J extends IComponentThemeBase<J>> {
     /**
      * Adds in the JavaScript References for the Features
      *
@@ -48,5 +47,4 @@ public interface IComponentThemeBase<J extends IComponentThemeBase<J>>
      * @return The theme
      */
     Set<Theme> getThemes();
-
 }

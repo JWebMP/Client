@@ -25,8 +25,4 @@ import com.jwebmp.core.base.html.interfaces.*;
  * @version 1.0
  * @since 23 Sep 2013
  */
-public interface TableChildren
-		extends GlobalChildren
-{
-
-}
+public interface TableChildren extends GlobalChildren {}

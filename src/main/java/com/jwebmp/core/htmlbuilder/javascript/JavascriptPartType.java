@@ -23,20 +23,18 @@ package com.jwebmp.core.htmlbuilder.javascript;
  * 		Determines how to display the key to the object
  * @since 31 Aug 2015
  */
-public enum JavascriptPartType
-{
+public enum JavascriptPartType {
 
-	/**
-	 * Don't use quotes around the key
-	 */
-	Javascript,
-	/**
-	 * Use quotes around the key
-	 */
-	JSON,
-	/**
-	 * As a Function
-	 */
-	Function
-
+    /**
+     * Don't use quotes around the key
+     */
+    Javascript,
+    /**
+     * Use quotes around the key
+     */
+    JSON,
+    /**
+     * As a Function
+     */
+    Function
 }

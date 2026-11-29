@@ -32,9 +32,7 @@ import java.util.Map;
  * @author GedMarc
  * @since 2016/09/26
  */
-public interface IComponentBase<J extends IComponentBase<J>>
-        extends Cloneable, Serializable
-{
+public interface IComponentBase<J extends IComponentBase<J>> extends Cloneable, Serializable {
     /**
      * Clones this component and assigns a new ID
      * <p>
@@ -108,7 +106,6 @@ public interface IComponentBase<J extends IComponentBase<J>>
      */
     boolean isTiny();
 
-
     /**
      * If this component is already configured
      *
@@ -141,8 +138,7 @@ public interface IComponentBase<J extends IComponentBase<J>>
      * @return
      */
     @SuppressWarnings("unchecked")
-    default J appendText(String text)
-    {
+    default J appendText(String text) {
         setText(getText(0) + text);
         return (J) this;
     }
@@ -204,41 +200,30 @@ public interface IComponentBase<J extends IComponentBase<J>>
      * @return the reconstructed component
      * @throws JsonRenderException if the document has no valid component class or cannot be deserialized
      */
-    static IComponent<?> from(String json)
-    {
-        try
-        {
-            JsonNode root = IJsonRepresentation.getObjectMapper()
-                                                .readTree(json);
+    static IComponent<?> from(String json) {
+        try {
+            JsonNode root = IJsonRepresentation.getObjectMapper().readTree(json);
             JsonNode componentClass = root == null ? null : root.get("componentClass");
-            if (componentClass == null || !componentClass.isTextual())
-            {
+            if (componentClass == null || !componentClass.isTextual()) {
                 throw new JsonRenderException("Component JSON must contain a textual componentClass property");
             }
 
             String className = componentClass.asText();
             Class<?> type = Class.forName(className, false, componentClassLoader());
-            if (!IComponent.class.isAssignableFrom(type))
-            {
+            if (!IComponent.class.isAssignableFrom(type)) {
                 throw new JsonRenderException("Component class does not implement IComponent: " + className);
             }
 
             return (IComponent<?>) IJsonRepresentation.From(json, type.asSubclass(IComponent.class));
-        }
-        catch (JsonRenderException e)
-        {
+        } catch (JsonRenderException e) {
             throw e;
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             throw new JsonRenderException("Unable to deserialize component JSON", e);
         }
     }
 
-    private static ClassLoader componentClassLoader()
-    {
-        ClassLoader contextClassLoader = Thread.currentThread()
-                                               .getContextClassLoader();
+    private static ClassLoader componentClassLoader() {
+        ClassLoader contextClassLoader = Thread.currentThread().getContextClassLoader();
         return contextClassLoader == null ? IComponentBase.class.getClassLoader() : contextClassLoader;
     }
 }

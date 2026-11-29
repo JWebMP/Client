@@ -21,8 +21,4 @@ import com.jwebmp.core.base.html.interfaces.*;
 /**
  * @author GedMarc
  */
-public interface PhraseChildren
-		extends GlobalChildren,FormChildren
-{
-
-}
+public interface PhraseChildren extends GlobalChildren, FormChildren {}

@@ -22,34 +22,33 @@ package com.jwebmp.core.base.ajax;
  * @author GedMarc
  * @since 27 Apr 2016
  */
-public enum ReactionType
-{
-	/**
-	 * Displays a normal message using the System variables messages
-	 */
-	MessageDisplay,
-	/**
-	 * Displays a dialogue using the bootstrap dialog
-	 */
-	DialogDisplay,
-	/**
-	 * Navigates to a new page
-	 */
-	RedirectUrl,
-	/**
-	 * Creates a new window with the URL
-	 */
-	PopoutUrl,
-	/**
-	 * Refreshes the current page
-	 */
-	RefreshPage,
-	/**
-	 * Signals an event listener on a data component to trigger a data refresh
-	 */
-	SignalDataTrigger,
-	/**
-	 * Send the user back home
-	 */
-	RedirectHome,
+public enum ReactionType {
+    /**
+     * Displays a normal message using the System variables messages
+     */
+    MessageDisplay,
+    /**
+     * Displays a dialogue using the bootstrap dialog
+     */
+    DialogDisplay,
+    /**
+     * Navigates to a new page
+     */
+    RedirectUrl,
+    /**
+     * Creates a new window with the URL
+     */
+    PopoutUrl,
+    /**
+     * Refreshes the current page
+     */
+    RefreshPage,
+    /**
+     * Signals an event listener on a data component to trigger a data refresh
+     */
+    SignalDataTrigger,
+    /**
+     * Send the user back home
+     */
+    RedirectHome,
 }

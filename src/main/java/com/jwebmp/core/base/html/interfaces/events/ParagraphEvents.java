@@ -22,8 +22,4 @@ import com.jwebmp.core.htmlbuilder.javascript.events.interfaces.*;
 /**
  * @author MMagon
  */
-public interface ParagraphEvents<F extends GlobalFeatures, J extends ParagraphEvents<F,J>>
-		extends IEvent<F, J>
-{
-
-}
+public interface ParagraphEvents<F extends GlobalFeatures, J extends ParagraphEvents<F, J>> extends IEvent<F, J> {}

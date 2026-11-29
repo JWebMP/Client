@@ -23,7 +23,4 @@ import com.jwebmp.core.base.interfaces.*;
  *
  * @author GedMarc
  */
-public interface IComponent<J extends IComponent<J>>
-{
-
-}
+public interface IComponent<J extends IComponent<J>> {}

@@ -20,8 +20,4 @@ package com.jwebmp.core.services;
  * @author GedMarc
  * @since 30 May 2017
  */
-public interface RenderBeforeLinks
-		extends DefaultRenderer<RenderBeforeLinks>
-{
-
-}
+public interface RenderBeforeLinks extends DefaultRenderer<RenderBeforeLinks> {}

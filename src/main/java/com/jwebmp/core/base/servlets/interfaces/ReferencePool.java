@@ -21,8 +21,4 @@ import java.io.*;
 /**
  * @author GedMarc
  */
-public interface ReferencePool
-		extends Serializable, IReferencePool
-{
-
-}
+public interface ReferencePool extends Serializable, IReferencePool {}

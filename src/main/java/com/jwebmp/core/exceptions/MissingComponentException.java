@@ -22,31 +22,24 @@ package com.jwebmp.core.exceptions;
  * @author GedMarc
  * @since 09 May 2016
  */
-public class MissingComponentException
-		extends Exception
-{
+public class MissingComponentException extends Exception {
 
-	public MissingComponentException()
-	{
-	}
+    public MissingComponentException() {}
 
-	public MissingComponentException(String message)
-	{
-		super(message);
-	}
+    public MissingComponentException(String message) {
+        super(message);
+    }
 
-	public MissingComponentException(String message, Throwable cause)
-	{
-		super(message, cause);
-	}
+    public MissingComponentException(String message, Throwable cause) {
+        super(message, cause);
+    }
 
-	public MissingComponentException(Throwable cause)
-	{
-		super(cause);
-	}
+    public MissingComponentException(Throwable cause) {
+        super(cause);
+    }
 
-	public MissingComponentException(String message, Throwable cause, boolean enableSuppression, boolean writableStackTrace)
-	{
-		super(message, cause, enableSuppression, writableStackTrace);
-	}
+    public MissingComponentException(
+            String message, Throwable cause, boolean enableSuppression, boolean writableStackTrace) {
+        super(message, cause, enableSuppression, writableStackTrace);
+    }
 }

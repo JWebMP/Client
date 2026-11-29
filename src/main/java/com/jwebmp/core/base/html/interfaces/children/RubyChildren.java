@@ -21,8 +21,4 @@ import com.jwebmp.core.base.html.interfaces.*;
 /**
  * @author GedMarc
  */
-public interface RubyChildren
-		extends GlobalChildren
-{
-
-}
+public interface RubyChildren extends GlobalChildren {}

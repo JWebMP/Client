@@ -26,52 +26,48 @@ import com.jwebmp.core.base.html.interfaces.*;
  * @version 1.0
  * @since 2013/11/22
  */
-public enum AreaAttributes
-		implements AttributeDefinitions
-{
-	/**
-	 * Specifies an alternate text for the area. Required if the HRef attribute is present
-	 */
-	Alt,
-	/**
-	 * Specifies the coordinates of the area
-	 */
-	Coords,
-	/**
-	 * Specifies the hyper-link target for the area
-	 */
-	HRef,
-	/**
-	 * Specifies the shape of the area
-	 */
-	Shape,
-	/**
-	 * Specifies where to open the target URL
-	 * <p>
-	 */
-	Target,
-	/**
-	 * The attribute for use with the map highlighting
-	 */
-	Data_MapHilight,
-	/**
-	 * A specific element type
-	 */
-	Element,
-	/**
-	 * Any data element
-	 */
-	Data;
+public enum AreaAttributes implements AttributeDefinitions {
+    /**
+     * Specifies an alternate text for the area. Required if the HRef attribute is present
+     */
+    Alt,
+    /**
+     * Specifies the coordinates of the area
+     */
+    Coords,
+    /**
+     * Specifies the hyper-link target for the area
+     */
+    HRef,
+    /**
+     * Specifies the shape of the area
+     */
+    Shape,
+    /**
+     * Specifies where to open the target URL
+     * <p>
+     */
+    Target,
+    /**
+     * The attribute for use with the map highlighting
+     */
+    Data_MapHilight,
+    /**
+     * A specific element type
+     */
+    Element,
+    /**
+     * Any data element
+     */
+    Data;
 
-	@Override
-	public boolean isKeyword()
-	{
-		return false;
-	}
-	
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase();
-	}
+    @Override
+    public boolean isKeyword() {
+        return false;
+    }
+
+    @Override
+    public String toString() {
+        return name().toLowerCase();
+    }
 }

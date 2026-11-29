@@ -26,12 +26,10 @@ import java.io.*;
  * @since 2014/04/23
  */
 @FunctionalInterface
-public interface CssClass
-		extends Serializable
-{
+public interface CssClass extends Serializable {
 
-	/**
-	 * @return The class name this object must yield
-	 */
-	String getName();
+    /**
+     * @return The class name this object must yield
+     */
+    String getName();
 }

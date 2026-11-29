@@ -21,8 +21,4 @@ package com.jwebmp.core.base.html.interfaces;
  * @version 1.0
  * @since 07 Aug 2015
  */
-public interface DisplayObjects
-	extends GlobalChildren
-{
-
-}
+public interface DisplayObjects extends GlobalChildren {}

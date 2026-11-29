@@ -26,44 +26,42 @@ import com.jwebmp.core.base.client.*;
  * @since 17 Jan 2016
  */
 @CSSAnnotationType
-public interface CSSEnumeration<T extends CSSEnumeration>
-{
+public interface CSSEnumeration<T extends CSSEnumeration> {
 
-	/**
-	 * Returns the Enumeration Name in its clean form
-	 *
-	 * @return The Formatted Output for the enumeration
-	 */
-	@Override
-	String toString();
+    /**
+     * Returns the Enumeration Name in its clean form
+     *
+     * @return The Formatted Output for the enumeration
+     */
+    @Override
+    String toString();
 
-	/**
-	 * Returns the JavaScript CSS Property form
-	 *
-	 * @return
-	 */
-	String getJavascriptSyntax();
+    /**
+     * Returns the JavaScript CSS Property form
+     *
+     * @return
+     */
+    String getJavascriptSyntax();
 
-	/**
-	 * Returns the CSS Version this enumeration is compatible with
-	 *
-	 * @return
-	 */
-	CSSVersions getCSSVersion();
+    /**
+     * Returns the CSS Version this enumeration is compatible with
+     *
+     * @return
+     */
+    CSSVersions getCSSVersion();
 
-	/**
-	 * Returns the value of this CSS Option.
-	 * Usually the name of the Enumeration
-	 *
-	 * @return
-	 */
-	String getValue();
+    /**
+     * Returns the value of this CSS Option.
+     * Usually the name of the Enumeration
+     *
+     * @return
+     */
+    String getValue();
 
-	/**
-	 * Returns the default, AKA exclude render
-	 *
-	 * @return The member to never render, as it is the default
-	 */
-	T getDefault();
-
+    /**
+     * Returns the default, AKA exclude render
+     *
+     * @return The member to never render, as it is the default
+     */
+    T getDefault();
 }

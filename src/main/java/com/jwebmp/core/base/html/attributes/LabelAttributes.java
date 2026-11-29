@@ -21,33 +21,29 @@ import com.jwebmp.core.base.html.interfaces.*;
 /**
  * @author GedMarc
  */
-public enum LabelAttributes
-		implements AttributeDefinitions
-{
+public enum LabelAttributes implements AttributeDefinitions {
 
-	/**
-	 * Returns the labeled control
-	 */
-	Control,
-	/**
-	 * Returns a reference to the form that contains the label
-	 */
-	Form,
-	/**
-	 * Sets or returns the value of the for attribute of a label
-	 */
-	For,
-	;
+    /**
+     * Returns the labeled control
+     */
+    Control,
+    /**
+     * Returns a reference to the form that contains the label
+     */
+    Form,
+    /**
+     * Sets or returns the value of the for attribute of a label
+     */
+    For,
+    ;
 
-	@Override
-	public boolean isKeyword()
-	{
-		return false;
-	}
-	
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase();
-	}
+    @Override
+    public boolean isKeyword() {
+        return false;
+    }
+
+    @Override
+    public String toString() {
+        return name().toLowerCase();
+    }
 }

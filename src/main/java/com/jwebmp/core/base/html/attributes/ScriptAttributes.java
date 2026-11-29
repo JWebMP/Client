@@ -25,36 +25,29 @@ import com.jwebmp.core.base.html.interfaces.*;
  * @version 1.0
  * @since 2013/11/14
  */
-public enum ScriptAttributes
-		implements AttributeDefinitions
-{
-	Async,
-	Charset,
-	Defer,
-	Src,
-	Type;
+public enum ScriptAttributes implements AttributeDefinitions {
+    Async,
+    Charset,
+    Defer,
+    Src,
+    Type;
 
-	private boolean keyWord;
+    private boolean keyWord;
 
-	ScriptAttributes()
-	{
+    ScriptAttributes() {}
 
-	}
+    /**
+     * Returns the lowercase name
+     *
+     * @return
+     */
+    @Override
+    public String toString() {
+        return name().toLowerCase();
+    }
 
-	/**
-	 * Returns the lowercase name
-	 *
-	 * @return
-	 */
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase();
-	}
-
-	@Override
-	public boolean isKeyword()
-	{
-		return keyWord;
-	}
+    @Override
+    public boolean isKeyword() {
+        return keyWord;
+    }
 }

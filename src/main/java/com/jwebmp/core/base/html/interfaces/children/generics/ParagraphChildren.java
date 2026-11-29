@@ -23,7 +23,4 @@ import com.jwebmp.core.base.html.interfaces.*;
  *
  * @author GedMarc
  */
-public interface ParagraphChildren
-        extends GlobalChildren {
-
-}
+public interface ParagraphChildren extends GlobalChildren {}

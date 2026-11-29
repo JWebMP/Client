@@ -24,12 +24,9 @@ import com.jwebmp.core.base.html.interfaces.*;
  * @author GedMarc
  * @since 214/12/20
  */
-public interface GlobalEvents<J extends GlobalEvents<J>>
-		extends LifeCycle
-{
-	/**
-	 * Checks if this feature has been configured and rendered with all the features
-	 */
-	void checkAssignedFunctions();
-
+public interface GlobalEvents<J extends GlobalEvents<J>> extends LifeCycle {
+    /**
+     * Checks if this feature has been configured and rendered with all the features
+     */
+    void checkAssignedFunctions();
 }

@@ -5,8 +5,7 @@ import com.guicedee.modules.services.jsonrepresentation.IJsonRepresentation;
 import java.io.Serializable;
 import java.util.Map;
 
-public interface IAjaxResponse<J extends AjaxResponse<J>> extends Serializable, IJsonRepresentation<J>
-{
+public interface IAjaxResponse<J extends AjaxResponse<J>> extends Serializable, IJsonRepresentation<J> {
     Map<String, String> getProperties();
 
     J addDataResponse(String listener, IJsonRepresentation<?> json);

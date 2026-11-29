@@ -42,9 +42,7 @@ import java.util.logging.Level;
  */
 @SuppressWarnings({"JavaDoc", "unused"})
 @Log
-public class JsonVariable
-        extends JavaScriptPart<JsonVariable>
-{
+public class JsonVariable extends JavaScriptPart<JsonVariable> {
 
     /**
      * The variable name to use
@@ -70,9 +68,7 @@ public class JsonVariable
     /**
      * Constructs a blank object
      */
-    public JsonVariable()
-    {
-    }
+    public JsonVariable() {}
 
     /**
      * Constructs a new instance with a given name and object
@@ -80,8 +76,7 @@ public class JsonVariable
      * @param variableName   The variable name to apply
      * @param variableObject The JSON object to use
      */
-    public JsonVariable(String variableName, String variableObject)
-    {
+    public JsonVariable(String variableName, String variableObject) {
         this.variableName = variableName;
         variableText = variableObject;
         variable = variableText;
@@ -93,8 +88,7 @@ public class JsonVariable
      * @param variableName   The variable name to apply
      * @param variableObject The JSON object to use
      */
-    public JsonVariable(String variableName, Object variableObject)
-    {
+    public JsonVariable(String variableName, Object variableObject) {
         this.variableName = variableName;
         variable = variableObject;
     }
@@ -105,8 +99,7 @@ public class JsonVariable
      * @param variableName   The variable name to apply
      * @param variableObject The JSON object to use
      */
-    public JsonVariable(String variableName, JavaScriptPart<?> variableObject)
-    {
+    public JsonVariable(String variableName, JavaScriptPart<?> variableObject) {
         this.variableName = variableName;
         variable = variableObject;
     }
@@ -119,8 +112,7 @@ public class JsonVariable
      * @return The DTO direct from the call
      * @throws IOException
      */
-    public <T extends Serializable> T getDto(Class<T> classType) throws IOException
-    {
+    public <T extends Serializable> T getDto(Class<T> classType) throws IOException {
         T output = IJsonRepresentation.From(variableText, classType);
         variable = output;
         return output;
@@ -131,8 +123,7 @@ public class JsonVariable
      *
      * @return
      */
-    public String getVariableName()
-    {
+    public String getVariableName() {
         return variableName;
     }
 
@@ -141,8 +132,7 @@ public class JsonVariable
      *
      * @param variableName
      */
-    public void setVariableName(String variableName)
-    {
+    public void setVariableName(String variableName) {
         this.variableName = variableName;
     }
 
@@ -151,8 +141,7 @@ public class JsonVariable
      *
      * @return
      */
-    public Object getVariable()
-    {
+    public Object getVariable() {
         return variable;
     }
 
@@ -161,8 +150,7 @@ public class JsonVariable
      *
      * @param variable
      */
-    public JsonVariable setVariable(Serializable variable)
-    {
+    public JsonVariable setVariable(Serializable variable) {
         this.variable = variable;
         return this;
     }
@@ -173,8 +161,7 @@ public class JsonVariable
      * @return
      */
     @Override
-    public String getReferenceId()
-    {
+    public String getReferenceId() {
         return ownerId;
     }
 
@@ -184,8 +171,7 @@ public class JsonVariable
      * @param referenceId
      */
     @Override
-    public void setReferenceId(String referenceId)
-    {
+    public void setReferenceId(String referenceId) {
         ownerId = referenceId;
     }
 
@@ -193,48 +179,29 @@ public class JsonVariable
      * @return
      */
     @SuppressWarnings("Convert2Diamond")
-    public Map<String, Object> asMap()
-    {
+    public Map<String, Object> asMap() {
         String variableText = getVariableText();
-        TypeReference<HashMap<String, Object>> typeRef
-                = new TypeReference<HashMap<String, Object>>()
-        {
-        };
-        try
-        {
-            return IGuiceContext.get(ObjectBinderKeys.DefaultObjectMapper)
-                                .readValue(variableText, typeRef);
-        }
-        catch (JacksonException e)
-        {
+        TypeReference<HashMap<String, Object>> typeRef = new TypeReference<HashMap<String, Object>>() {};
+        try {
+            return IGuiceContext.get(ObjectBinderKeys.DefaultObjectMapper).readValue(variableText, typeRef);
+        } catch (JacksonException e) {
             return new HashMap<>();
         }
-
     }
 
     /**
      * @return
      */
     @SuppressWarnings("Convert2Diamond")
-    public List<Map<String, Object>> asListMap()
-    {
+    public List<Map<String, Object>> asListMap() {
         String variableText = getVariableText();
-        TypeReference<List<Map<String, Object>>> typeRef
-                = new TypeReference<List<Map<String, Object>>>()
-        {
-        };
-        try
-        {
-            return IGuiceContext.get(ObjectBinderKeys.DefaultObjectMapper)
-                                .readValue(variableText, typeRef);
-        }
-        catch (JacksonException e)
-        {
+        TypeReference<List<Map<String, Object>>> typeRef = new TypeReference<List<Map<String, Object>>>() {};
+        try {
+            return IGuiceContext.get(ObjectBinderKeys.DefaultObjectMapper).readValue(variableText, typeRef);
+        } catch (JacksonException e) {
             return new ArrayList<>();
         }
-
     }
-
 
     /**
      * Returns the variable object in the format requested
@@ -243,15 +210,11 @@ public class JsonVariable
      * @param classType
      * @return
      */
-    public <T> T as(Class<T> classType)
-    {
-        try
-        {
+    public <T> T as(Class<T> classType) {
+        try {
             T instance = IGuiceContext.get(classType);
             return IJsonRepresentation.From(getVariableText(), classType);
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             log.log(Level.WARNING, "Error in decoding Ajax Response Variable", e);
             return null;
         }
@@ -262,8 +225,7 @@ public class JsonVariable
      *
      * @return
      */
-    public String getVariableText()
-    {
+    public String getVariableText() {
         return variableText;
     }
 
@@ -272,8 +234,7 @@ public class JsonVariable
      *
      * @param variableText
      */
-    public JsonVariable setVariableText(String variableText)
-    {
+    public JsonVariable setVariableText(String variableText) {
         this.variableText = variableText;
         return this;
     }
@@ -284,31 +245,23 @@ public class JsonVariable
      * @param <T> Generic type of JavaScript part
      * @return
      */
-    public <T> T update(T object)
-    {
-        try
-        {
+    public <T> T update(T object) {
+        try {
             ObjectMapper om = IGuiceContext.get(ObjectMapper.class);
-            om.readerForUpdating(object)
-              .readValue(getVariableText());
+            om.readerForUpdating(object).readValue(getVariableText());
             return object;
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             log.log(Level.WARNING, "Error in decoding Ajax Response Variable", e);
             return null;
         }
     }
 
     @Override
-    public boolean equals(Object o)
-    {
-        if (this == o)
-        {
+    public boolean equals(Object o) {
+        if (this == o) {
             return true;
         }
-        if (o == null || getClass() != o.getClass())
-        {
+        if (o == null || getClass() != o.getClass()) {
             return false;
         }
         JsonVariable that = (JsonVariable) o;
@@ -316,8 +269,7 @@ public class JsonVariable
     }
 
     @Override
-    public int hashCode()
-    {
+    public int hashCode() {
         return Objects.hash(getVariableName());
     }
 }

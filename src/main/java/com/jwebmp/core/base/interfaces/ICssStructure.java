@@ -24,8 +24,7 @@ package com.jwebmp.core.base.interfaces;
  * @since Sep 26, 2016
  */
 @FunctionalInterface
-public interface ICssStructure<J>
-{
+public interface ICssStructure<J> {
     /**
      * Adds a paragraph component with the attached text
      * <p>

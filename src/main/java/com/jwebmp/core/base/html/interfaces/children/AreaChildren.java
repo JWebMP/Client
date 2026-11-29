@@ -23,7 +23,4 @@ import com.jwebmp.core.base.html.interfaces.*;
  *
  * @author MMagon
  */
-public interface AreaChildren extends GlobalChildren
-{
-
-}
+public interface AreaChildren extends GlobalChildren {}

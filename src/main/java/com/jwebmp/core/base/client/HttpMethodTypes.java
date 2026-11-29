@@ -20,18 +20,16 @@ package com.jwebmp.core.base.client;
  * @author GedMarc
  * @since 20 Mar 2017
  */
-public enum HttpMethodTypes
-{
-	GET,
-	POST,
-	DELETE,
-	PUT;
+public enum HttpMethodTypes {
+    GET,
+    POST,
+    DELETE,
+    PUT;
 
-	/*
-	 * Constructs a new HttpMethodTypes
-	 */
-	HttpMethodTypes()
-	{
-		//Nothing needed
-	}
+    /*
+     * Constructs a new HttpMethodTypes
+     */
+    HttpMethodTypes() {
+        // Nothing needed
+    }
 }

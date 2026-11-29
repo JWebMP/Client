@@ -20,109 +20,95 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
 
-
 /**
  * A JSON Class for component updates
  */
-public class AjaxComponentUpdates<J extends AjaxComponentUpdates<J>>
-		extends JavaScriptPart<J>
-{
-	/**
-	 * The stored HTML
-	 */
-	@JsonProperty("html")
-	private String html;
-	/**
-	 * An assigned ID for a component action
-	 */
-	@JsonProperty("id")
-	private String id;
-	/**
-	 * The type for an action, defaulted to Replace
-	 */
-	@JsonProperty("insertType")
-	private AjaxComponentInsertType insertType;
+public class AjaxComponentUpdates<J extends AjaxComponentUpdates<J>> extends JavaScriptPart<J> {
+    /**
+     * The stored HTML
+     */
+    @JsonProperty("html")
+    private String html;
+    /**
+     * An assigned ID for a component action
+     */
+    @JsonProperty("id")
+    private String id;
+    /**
+     * The type for an action, defaulted to Replace
+     */
+    @JsonProperty("insertType")
+    private AjaxComponentInsertType insertType;
 
-	/**
-	 * Constructs an update class from a given component
-	 *
-	 * @param component
-	 */
-	public AjaxComponentUpdates(IComponentHierarchyBase<?,?> component)
-	{
-		component.setTiny(true);
-		html = component.toString(true);
-		id = component.asBase().getID();
-		insertType = AjaxComponentInsertType.Replace;
-	}
+    /**
+     * Constructs an update class from a given component
+     *
+     * @param component
+     */
+    public AjaxComponentUpdates(IComponentHierarchyBase<?, ?> component) {
+        component.setTiny(true);
+        html = component.toString(true);
+        id = component.asBase().getID();
+        insertType = AjaxComponentInsertType.Replace;
+    }
 
-	/**
-	 * Returns the HTML of the component
-	 *
-	 * @return
-	 */
-	public String getHtml()
-	{
-		return html;
-	}
+    /**
+     * Returns the HTML of the component
+     *
+     * @return
+     */
+    public String getHtml() {
+        return html;
+    }
 
-	/**
-	 * Sets the HTML
-	 *
-	 * @param html
-	 */
-	@SuppressWarnings("unchecked")
-	
-	public @org.jspecify.annotations.NonNull J setHtml(String html)
-	{
-		this.html = html;
-		return (J) this;
-	}
+    /**
+     * Sets the HTML
+     *
+     * @param html
+     */
+    @SuppressWarnings("unchecked")
+    public @org.jspecify.annotations.NonNull J setHtml(String html) {
+        this.html = html;
+        return (J) this;
+    }
 
-	/**
-	 * Returns which component ID is getting replaced
-	 *
-	 * @return
-	 */
-	public String getId()
-	{
-		return id;
-	}
+    /**
+     * Returns which component ID is getting replaced
+     *
+     * @return
+     */
+    public String getId() {
+        return id;
+    }
 
-	/**
-	 * Sets the ID being used for the insert type
-	 *
-	 * @param id
-	 */
-	@SuppressWarnings("unchecked")
-	
-	public @org.jspecify.annotations.NonNull J setId(String id)
-	{
-		this.id = id;
-		return (J) this;
-	}
+    /**
+     * Sets the ID being used for the insert type
+     *
+     * @param id
+     */
+    @SuppressWarnings("unchecked")
+    public @org.jspecify.annotations.NonNull J setId(String id) {
+        this.id = id;
+        return (J) this;
+    }
 
-	/**
-	 * Sets the type of insert that should occur on component ID
-	 *
-	 * @return
-	 */
-	public AjaxComponentInsertType getInsertType()
-	{
-		return insertType;
-	}
+    /**
+     * Sets the type of insert that should occur on component ID
+     *
+     * @return
+     */
+    public AjaxComponentInsertType getInsertType() {
+        return insertType;
+    }
 
-	/**
-	 * Sets the type of insert that should occur on component ID
-	 *
-	 * @param insertType
-	 */
-	@SuppressWarnings("unchecked")
-	
-	public @org.jspecify.annotations.NonNull J setInsertType(AjaxComponentInsertType insertType)
-	{
-		this.insertType = insertType;
-		return (J) this;
-	}
-
+    /**
+     * Sets the type of insert that should occur on component ID
+     *
+     * @param insertType
+     */
+    @SuppressWarnings("unchecked")
+    public @org.jspecify.annotations.NonNull J setInsertType(AjaxComponentInsertType insertType) {
+        this.insertType = insertType;
+        return (J) this;
+    }
 }

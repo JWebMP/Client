@@ -24,106 +24,95 @@ import com.jwebmp.core.services.IEventTypes;
 import java.util.Date;
 import java.util.Map;
 
-public interface IAjaxCall<J extends AjaxCall<J>> extends IJsonRepresentation<J>
-{
-	/**
-	 * Returns this component ID
-	 *
-	 * @return
-	 */
-	String getComponentId();
+public interface IAjaxCall<J extends AjaxCall<J>> extends IJsonRepresentation<J> {
+    /**
+     * Returns this component ID
+     *
+     * @return
+     */
+    String getComponentId();
 
-	/**
-	 * Creates this as a copy from the incoming call
-	 *
-	 * @param incoming
-	 */
-	
-	J fromCall(AjaxCall<?> incoming);
+    /**
+     * Creates this as a copy from the incoming call
+     *
+     * @param incoming
+     */
+    J fromCall(AjaxCall<?> incoming);
 
-	/**
-	 * Returns this date time of this call
-	 *
-	 * @return
-	 */
-	Date getDatetime();
+    /**
+     * Returns this date time of this call
+     *
+     * @return
+     */
+    Date getDatetime();
 
-	/**
-	 * Sets this calls component
-	 *
-	 * @param component
-	 */
-	
-	J setComponent(IComponentHierarchyBase<?,?> component);
+    /**
+     * Sets this calls component
+     *
+     * @param component
+     */
+    J setComponent(IComponentHierarchyBase<?, ?> component);
 
-	/**
-	 * Gets event type
-	 *
-	 * @return
-	 */
-	IEventTypes<?> getEventType();
+    /**
+     * Gets event type
+     *
+     * @return
+     */
+    IEventTypes<?> getEventType();
 
-	/**
-	 * Sets this component ID
-	 *
-	 * @param componentId
-	 */
-	
-	J setComponentId(String componentId);
+    /**
+     * Sets this component ID
+     *
+     * @param componentId
+     */
+    J setComponentId(String componentId);
 
-	/**
-	 * Sets the date time of this call
-	 *
-	 * @param datetime
-	 */
-	
-	J setDatetime(Date datetime);
-	
-	/**
-	 * Returns this calls component
-	 *
-	 * @return
-	 */
-	IComponentHierarchyBase<?,?> getComponent();
+    /**
+     * Sets the date time of this call
+     *
+     * @param datetime
+     */
+    J setDatetime(Date datetime);
 
-	/**
-	 * Sets the event type
-	 *
-	 * @param eventType
-	 */
-	
-	J setEventType(IEventTypes<?> eventType);
-	
-	/**
-	 * Returns a list of parameters
-	 *
-	 * @return
-	 */
-	
-	Map<String, String> getParameters();
+    /**
+     * Returns this calls component
+     *
+     * @return
+     */
+    IComponentHierarchyBase<?, ?> getComponent();
 
-	/**
-	 * Sets the list of parameters
-	 *
-	 * @param parameters
-	 */
-	
-	J setParameters(Map<String, String> parameters);
+    /**
+     * Sets the event type
+     *
+     * @param eventType
+     */
+    J setEventType(IEventTypes<?> eventType);
 
-	/**
-	 * Returns the event class this event is associated with
-	 *
-	 * @return
-	 */
-	
-	String getClassName();
+    /**
+     * Returns a list of parameters
+     *
+     * @return
+     */
+    Map<String, String> getParameters();
 
-	/**
-	 * Sets the class name this event is associated with
-	 *
-	 * @param className
-	 */
-	
-	
-	J setClassName(String className);
+    /**
+     * Sets the list of parameters
+     *
+     * @param parameters
+     */
+    J setParameters(Map<String, String> parameters);
+
+    /**
+     * Returns the event class this event is associated with
+     *
+     * @return
+     */
+    String getClassName();
+
+    /**
+     * Sets the class name this event is associated with
+     *
+     * @param className
+     */
+    J setClassName(String className);
 }

@@ -25,23 +25,18 @@ import com.jwebmp.core.base.html.interfaces.*;
  * @version 1.0
  * @since 2013/11/12
  */
-public enum BaseAttributes
-		implements AttributeDefinitions
-{
-	Target,
-	HRef,
-	;
+public enum BaseAttributes implements AttributeDefinitions {
+    Target,
+    HRef,
+    ;
 
-	@Override
-	public String toString()
-	{
-		return super.toString()
-		            .toLowerCase();
-	}
+    @Override
+    public String toString() {
+        return super.toString().toLowerCase();
+    }
 
-	@Override
-	public boolean isKeyword()
-	{
-		return false;
-	}
+    @Override
+    public boolean isKeyword() {
+        return false;
+    }
 }

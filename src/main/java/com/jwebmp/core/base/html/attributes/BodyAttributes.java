@@ -21,20 +21,16 @@ import com.jwebmp.core.base.html.interfaces.*;
 /**
  * @author MMagon
  */
-public enum BodyAttributes
-		implements AttributeDefinitions
-{
-	JWType;
+public enum BodyAttributes implements AttributeDefinitions {
+    JWType;
 
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase();
-	}
+    @Override
+    public String toString() {
+        return name().toLowerCase();
+    }
 
-	@Override
-	public boolean isKeyword()
-	{
-		return false;
-	}
+    @Override
+    public boolean isKeyword() {
+        return false;
+    }
 }

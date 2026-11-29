@@ -47,15 +47,11 @@ import static com.guicedee.modules.services.jsonrepresentation.ObjectBinderKeys.
  * @author mmagon
  * @since 2014/07/09
  */
-@SuppressWarnings({"MissingClassJavaDoc",
-        "unused",
-        "unchecked"})
+@SuppressWarnings({"MissingClassJavaDoc", "unused", "unchecked"})
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 @JsonIgnoreProperties(ignoreUnknown = true)
 @Log
-public class JavaScriptPart<J extends JavaScriptPart<J>>
-        implements Serializable, IJsonRepresentation<J>
-{
+public class JavaScriptPart<J extends JavaScriptPart<J>> implements Serializable, IJsonRepresentation<J> {
     /**
      * A reference id that can be returned with a given variable
      */
@@ -68,9 +64,8 @@ public class JavaScriptPart<J extends JavaScriptPart<J>>
     /**
      * Constructs a new javascript part
      */
-    public JavaScriptPart()
-    {
-        //No configuration needed
+    public JavaScriptPart() {
+        // No configuration needed
     }
 
     /**
@@ -79,40 +74,26 @@ public class JavaScriptPart<J extends JavaScriptPart<J>>
      * @param o An object to represent
      * @return the string
      */
-    public String objectAsString(Object o)
-    {
-        try
-        {
-            if (IGuiceContext.getContext()
-                             .isBuildingInjector())
-            {
-                return new ObjectMapper().writeValueAsString(o)
-                                         .replace("\r\n", "\n");
+    public String objectAsString(Object o) {
+        try {
+            if (IGuiceContext.getContext().isBuildingInjector()) {
+                return new ObjectMapper().writeValueAsString(o).replace("\r\n", "\n");
             }
             ObjectWriter writer = IGuiceContext.get(JSONObjectWriter);
             // Ensure compact JSON without pretty-print whitespace that can break strict substring checks in tests.
-            try
-            {
+            try {
                 writer = writer.without(tools.jackson.databind.SerializationFeature.INDENT_OUTPUT);
-            }
-            catch (Throwable ignore)
-            {
+            } catch (Throwable ignore) {
                 // If underlying writer doesn't support toggling, proceed with the original writer.
             }
-            return writer.writeValueAsString(o)
-                         .replace("\r\n", "\n");
-        }
-        catch (JacksonException ex)
-        {
+            return writer.writeValueAsString(o).replace("\r\n", "\n");
+        } catch (JacksonException ex) {
             JavaScriptPart.log.log(Level.FINER, "Unable to Serialize as JSON Json Processing Exception", ex);
             return "";
-        }
-        catch (Exception ex)
-        {
+        } catch (Exception ex) {
             JavaScriptPart.log.log(Level.SEVERE, "Unable to Serialize as JSON", ex);
             return "";
         }
-
     }
 
     /**
@@ -121,8 +102,7 @@ public class JavaScriptPart<J extends JavaScriptPart<J>>
      * @return
      */
     @JsonIgnore
-    public ObjectReader getJsonObjectReader()
-    {
+    public ObjectReader getJsonObjectReader() {
         return IGuiceContext.get(JSONObjectReader);
     }
 
@@ -132,8 +112,7 @@ public class JavaScriptPart<J extends JavaScriptPart<J>>
      * @return
      */
     @JsonIgnore
-    public ObjectMapper getFunctionObjectMapper()
-    {
+    public ObjectMapper getFunctionObjectMapper() {
         return IGuiceContext.get(Key.get(ObjectMapper.class, Names.named("JSFUNCTION")));
     }
 
@@ -142,8 +121,7 @@ public class JavaScriptPart<J extends JavaScriptPart<J>>
      *
      * @return String
      */
-    public String render()
-    {
+    public String render() {
         return toString();
     }
 
@@ -155,73 +133,49 @@ public class JavaScriptPart<J extends JavaScriptPart<J>>
      */
     @Override
     @JsonIgnore
-    public String toString()
-    {
+    public String toString() {
         String s = null;
-        switch (getJavascriptType())
-        {
-            case Javascript:
-            {
-                try
-                {
+        switch (getJavascriptType()) {
+            case Javascript: {
+                try {
                     s = getJavascriptObjectMapper().writeValueAsString(this);
-                }
-                catch (tools.jackson.databind.DatabindException mapException)
-                {
+                } catch (tools.jackson.databind.DatabindException mapException) {
                     JavaScriptPart.log.log(Level.SEVERE, "JSON Mapping Exception!", mapException);
-                }
-                catch (JacksonException ex)
-                {
+                } catch (JacksonException ex) {
                     JavaScriptPart.log.log(Level.SEVERE, "Error Writing as Javascript!", ex);
                 }
                 break;
             }
-            case JSON:
-            {
-                try
-                {
+            case JSON: {
+                try {
                     s = getJsonObjectMapper().writeValueAsString(this);
-                }
-                catch (JacksonException ex)
-                {
+                } catch (JacksonException ex) {
                     JavaScriptPart.log.log(Level.SEVERE, "Error Writing as JSON Data!", ex);
                 }
                 break;
             }
-            case Function:
-            {
-                try
-                {
+            case Function: {
+                try {
                     s = getJavascriptObjectMapper().writeValueAsString(this);
-                }
-                catch (JacksonException ex)
-                {
+                } catch (JacksonException ex) {
                     JavaScriptPart.log.log(Level.SEVERE, "Error Writing as Javascript Function!", ex);
                 }
                 break;
             }
-            default:
-            {
-                try
-                {
+            default: {
+                try {
                     s = getJsonObjectMapper().writeValueAsString(this);
-                }
-                catch (JacksonException ex)
-                {
+                } catch (JacksonException ex) {
                     JavaScriptPart.log.log(Level.SEVERE, "Error Writing as Default!", ex);
                 }
                 break;
             }
         }
-        if (s != null)
-        {
-            if ("{ }".equals(s) && !isRenderEmptyBraces())
-            {
+        if (s != null) {
+            if ("{ }".equals(s) && !isRenderEmptyBraces()) {
                 return "";
             }
-        }
-        else
-        {
+        } else {
             return "";
         }
         return s.replace("\r\n", "\n");
@@ -234,8 +188,7 @@ public class JavaScriptPart<J extends JavaScriptPart<J>>
      * @return
      */
     @JsonIgnore
-    public JavascriptPartType getJavascriptType()
-    {
+    public JavascriptPartType getJavascriptType() {
         return JavascriptPartType.Javascript;
     }
 
@@ -245,14 +198,10 @@ public class JavaScriptPart<J extends JavaScriptPart<J>>
      * @return
      */
     @JsonIgnore
-    public ObjectWriter getJavascriptObjectMapper()
-    {
-        try
-        {
+    public ObjectWriter getJavascriptObjectMapper() {
+        try {
             return IGuiceContext.get(JSONObjectWriter);
-        }
-        catch (NullPointerException e)
-        {
+        } catch (NullPointerException e) {
             JavaScriptPart.log.log(Level.SEVERE, "Cant find javascript object mapper, returning default", e);
             return null;
         }
@@ -264,8 +213,7 @@ public class JavaScriptPart<J extends JavaScriptPart<J>>
      * @return
      */
     @JsonIgnore
-    public ObjectWriter getJsonObjectMapper()
-    {
+    public ObjectWriter getJsonObjectMapper() {
         return IGuiceContext.get(Key.get(ObjectWriter.class, Names.named("JSON")));
     }
 
@@ -277,8 +225,7 @@ public class JavaScriptPart<J extends JavaScriptPart<J>>
      * @return the renderEmptyBraces (type boolean) of this JavaScriptPart object.
      */
     @JsonIgnore
-    public boolean isRenderEmptyBraces()
-    {
+    public boolean isRenderEmptyBraces() {
         return renderEmptyBraces;
     }
 
@@ -290,21 +237,16 @@ public class JavaScriptPart<J extends JavaScriptPart<J>>
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
-    public @org.jspecify.annotations.NonNull J setRenderEmptyBraces(boolean renderEmptyBraces)
-    {
+    public @org.jspecify.annotations.NonNull J setRenderEmptyBraces(boolean renderEmptyBraces) {
         this.renderEmptyBraces = renderEmptyBraces;
         return (J) this;
     }
 
     @JsonIgnore
-    public ObjectReader getJavascriptObjectReader()
-    {
-        try
-        {
+    public ObjectReader getJavascriptObjectReader() {
+        try {
             return IGuiceContext.get(JSONObjectReader);
-        }
-        catch (NullPointerException e)
-        {
+        } catch (NullPointerException e) {
             JavaScriptPart.log.log(Level.SEVERE, "Cant find javascript object mapper, returning default", e);
             return null;
         }
@@ -316,36 +258,27 @@ public class JavaScriptPart<J extends JavaScriptPart<J>>
      * @return
      */
     @SuppressWarnings("rawtypes")
-    public Map<String, String> toAttributes()
-    {
+    public Map<String, String> toAttributes() {
         Map<String, String> map = new LinkedHashMap<>();
 
         Field[] fields = getClass().getDeclaredFields();
-        for (Field field : fields)
-        {
-            if (Modifier.isFinal(field.getModifiers()) || Modifier.isStatic(field.getModifiers()))
-            {
+        for (Field field : fields) {
+            if (Modifier.isFinal(field.getModifiers()) || Modifier.isStatic(field.getModifiers())) {
                 continue;
             }
             field.setAccessible(true);
-            try
-            {
+            try {
                 Object result = field.get(this);
-                if (result != null)
-                {
-                    if (JavaScriptPart.class.isAssignableFrom(result.getClass()))
-                    {
-                        map.put(CaseFormat.UPPER_CAMEL.to(CaseFormat.LOWER_HYPHEN, field.getName()), ((JavaScriptPart) result)
-                                .toString(true));
-                    }
-                    else
-                    {
+                if (result != null) {
+                    if (JavaScriptPart.class.isAssignableFrom(result.getClass())) {
+                        map.put(
+                                CaseFormat.UPPER_CAMEL.to(CaseFormat.LOWER_HYPHEN, field.getName()),
+                                ((JavaScriptPart) result).toString(true));
+                    } else {
                         map.put(CaseFormat.UPPER_CAMEL.to(CaseFormat.LOWER_HYPHEN, field.getName()), result.toString());
                     }
                 }
-            }
-            catch (Exception e)
-            {
+            } catch (Exception e) {
                 JavaScriptPart.log.log(Level.WARNING, "Cant format as attributes", e);
             }
         }
@@ -359,16 +292,11 @@ public class JavaScriptPart<J extends JavaScriptPart<J>>
      * @return
      */
     @JsonIgnore
-    public String toString(@SuppressWarnings("unused") boolean tiny)
-    {
+    public String toString(@SuppressWarnings("unused") boolean tiny) {
         String output = null;
-        try
-        {
-            output = IGuiceContext.get(JSONObjectWriterTiny)
-                                  .writeValueAsString(this);
-        }
-        catch (Exception e)
-        {
+        try {
+            output = IGuiceContext.get(JSONObjectWriterTiny).writeValueAsString(this);
+        } catch (Exception e) {
             JavaScriptPart.log.log(Level.WARNING, "Cant render tiny", e);
         }
         return output;
@@ -380,8 +308,7 @@ public class JavaScriptPart<J extends JavaScriptPart<J>>
      * @return
      */
     @JsonProperty(value = "$jwid")
-    public String getReferenceId()
-    {
+    public String getReferenceId() {
         return referenceId;
     }
 
@@ -391,8 +318,7 @@ public class JavaScriptPart<J extends JavaScriptPart<J>>
      * @param referenceId
      */
     @JsonProperty(value = "$jwid")
-    public void setReferenceId(String referenceId)
-    {
+    public void setReferenceId(String referenceId) {
         this.referenceId = referenceId;
     }
 
@@ -402,8 +328,7 @@ public class JavaScriptPart<J extends JavaScriptPart<J>>
      * @return the configured (type boolean) of this JavaScriptPart object.
      */
     @JsonIgnore
-    public boolean isConfigured()
-    {
+    public boolean isConfigured() {
         return true;
     }
 
@@ -413,32 +338,28 @@ public class JavaScriptPart<J extends JavaScriptPart<J>>
      * @return the initialized (type boolean) of this JavaScriptPart object.
      */
     @JsonIgnore
-    public boolean isInitialized()
-    {
+    public boolean isInitialized() {
         return true;
     }
 
     /**
      * Method init ...
      */
-    protected void init()
-    {
-        //No configuration needed
+    protected void init() {
+        // No configuration needed
     }
 
     /**
      * Method preConfigure ...
      */
-    protected void preConfigure()
-    {
-        //No configuration needed
+    protected void preConfigure() {
+        // No configuration needed
     }
 
     /**
      * Method destroy ...
      */
-    public void destroy()
-    {
-        //No configuration needed
+    public void destroy() {
+        // No configuration needed
     }
 }

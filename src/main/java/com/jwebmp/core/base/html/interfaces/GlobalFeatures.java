@@ -23,35 +23,31 @@ import com.jwebmp.core.base.interfaces.*;
  *
  * @author MMagon
  */
-public interface GlobalFeatures
-{
-	/**
-	 * This class with the associated exposed methods
-	 *
-	 * @return This component type-casted
-	 */
-	default IComponentFeatureBase<?, ?> asFeatureBase()
-	{
-		return (IComponentFeatureBase<?, ?>) this;
-	}
-	
-	/**
-	 * Returns the components exposed dependency methods
-	 *
-	 * @return This component type-casted
-	 */
-	default IComponentDependencyBase<?> asDependencyBase()
-	{
-		return (IComponentDependencyBase<?>) this;
-	}
-	
-	/**
-	 * Returns the base exposed methods
-	 *
-	 * @return This component type-casted
-	 */
-	default IComponentBase<?> asBase()
-	{
-		return (IComponentBase<?>) this;
-	}
+public interface GlobalFeatures {
+    /**
+     * This class with the associated exposed methods
+     *
+     * @return This component type-casted
+     */
+    default IComponentFeatureBase<?, ?> asFeatureBase() {
+        return (IComponentFeatureBase<?, ?>) this;
+    }
+
+    /**
+     * Returns the components exposed dependency methods
+     *
+     * @return This component type-casted
+     */
+    default IComponentDependencyBase<?> asDependencyBase() {
+        return (IComponentDependencyBase<?>) this;
+    }
+
+    /**
+     * Returns the base exposed methods
+     *
+     * @return This component type-casted
+     */
+    default IComponentBase<?> asBase() {
+        return (IComponentBase<?>) this;
+    }
 }

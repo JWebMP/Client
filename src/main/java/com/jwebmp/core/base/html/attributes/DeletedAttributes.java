@@ -21,30 +21,26 @@ import com.jwebmp.core.base.html.interfaces.*;
 /**
  * @author GedMarc
  */
-public enum DeletedAttributes
-		implements AttributeDefinitions
-{
+public enum DeletedAttributes implements AttributeDefinitions {
 
-	/**
-	 * Specifies a URL to a document that explains the reason why the text was deleted
-	 */
-	Cite,
-	/**
-	 * Specifies the date and time of when the text was deleted
-	 * <p>
-	 * YYYY-MM-DDThh:mm:ssTZD
-	 */
-	DateTime;
+    /**
+     * Specifies a URL to a document that explains the reason why the text was deleted
+     */
+    Cite,
+    /**
+     * Specifies the date and time of when the text was deleted
+     * <p>
+     * YYYY-MM-DDThh:mm:ssTZD
+     */
+    DateTime;
 
-	@Override
-	public boolean isKeyword()
-	{
-		return false;
-	}
-	
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase();
-	}
+    @Override
+    public boolean isKeyword() {
+        return false;
+    }
+
+    @Override
+    public String toString() {
+        return name().toLowerCase();
+    }
 }

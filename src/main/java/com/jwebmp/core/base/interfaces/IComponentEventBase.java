@@ -31,8 +31,7 @@ import java.util.*;
  * @since $(date)
  */
 public interface IComponentEventBase<E extends GlobalEvents, J extends IComponentEventBase<E, J>>
-        extends GlobalEvents<J>,
-        LifeCycle {
+        extends GlobalEvents<J>, LifeCycle {
     /**
      * Checks if this feature has been configured and rendered with all the features
      */

@@ -25,8 +25,4 @@ import com.jwebmp.core.base.html.interfaces.*;
  * @version 1.0
  * @since 2013/11/20
  */
-public interface BodyFeatures
-		extends GlobalFeatures
-{
-
-}
+public interface BodyFeatures extends GlobalFeatures {}
