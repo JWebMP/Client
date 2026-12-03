@@ -79,13 +79,7 @@ public class JavaScriptPart<J extends JavaScriptPart<J>> implements Serializable
             if (IGuiceContext.getContext().isBuildingInjector()) {
                 return new ObjectMapper().writeValueAsString(o).replace("\r\n", "\n");
             }
-            ObjectWriter writer = IGuiceContext.get(JSONObjectWriter);
-            // Ensure compact JSON without pretty-print whitespace that can break strict substring checks in tests.
-            try {
-                writer = writer.without(tools.jackson.databind.SerializationFeature.INDENT_OUTPUT);
-            } catch (Throwable ignore) {
-                // If underlying writer doesn't support toggling, proceed with the original writer.
-            }
+            ObjectWriter writer = IGuiceContext.get(JSONObjectWriterTiny);
             return writer.writeValueAsString(o).replace("\r\n", "\n");
         } catch (JacksonException ex) {
             JavaScriptPart.log.log(Level.FINER, "Unable to Serialize as JSON Json Processing Exception", ex);
