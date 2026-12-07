@@ -119,36 +119,33 @@ public class JsonVariable extends JavaScriptPart<JsonVariable> {
     }
 
     /**
-     * Gets the variable name
-     *
-     * @return
+     * @return the variable name, or {@code null} if unset
      */
     public String getVariableName() {
         return variableName;
     }
 
     /**
-     * Sets the variable name
+     * Sets the variable name used for identity in {@link #equals(Object)} and {@link #hashCode()}.
      *
-     * @param variableName
+     * @param variableName the new name, or {@code null} to clear it
      */
     public void setVariableName(String variableName) {
         this.variableName = variableName;
     }
 
     /**
-     * Returns the variable if any is applied
-     *
-     * @return
+     * @return the separately stored object value, or {@code null} if unset
      */
     public Object getVariable() {
         return variable;
     }
 
     /**
-     * Sets the variable if any is applied
+     * Replaces the object value. The stored JSON text retains its current value.
      *
-     * @param variable
+     * @param variable the serializable object value, or {@code null} to clear it
+     * @return this variable
      */
     public JsonVariable setVariable(Serializable variable) {
         this.variable = variable;
@@ -156,9 +153,7 @@ public class JsonVariable extends JavaScriptPart<JsonVariable> {
     }
 
     /**
-     * Sets the owning component ID
-     *
-     * @return
+     * @return the owning component identifier carried as {@code $jwid}, or {@code null} if unset
      */
     @Override
     public String getReferenceId() {
@@ -166,9 +161,7 @@ public class JsonVariable extends JavaScriptPart<JsonVariable> {
     }
 
     /**
-     * Gets the owning component ID
-     *
-     * @param referenceId
+     * @param referenceId the owning component identifier to send as {@code $jwid}, or {@code null} to clear it
      */
     @Override
     public void setReferenceId(String referenceId) {
@@ -221,18 +214,17 @@ public class JsonVariable extends JavaScriptPart<JsonVariable> {
     }
 
     /**
-     * Gets a variable object or blank so it at least gets instantiated
-     *
-     * @return
+     * @return the stored JSON text used by the decoding methods, or {@code null} if unset
      */
     public String getVariableText() {
         return variableText;
     }
 
     /**
-     * Sets the variable name to a new object
+     * Replaces the JSON text for subsequent decoding. The stored object value retains its current value.
      *
-     * @param variableText
+     * @param variableText the serialized content, or {@code null} to clear it
+     * @return this variable
      */
     public JsonVariable setVariableText(String variableText) {
         this.variableText = variableText;

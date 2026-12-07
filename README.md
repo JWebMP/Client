@@ -71,6 +71,8 @@ if (quantity != null) {
 
 The handler receives `incoming` as an `AjaxCall<?>` and `response` as an `AjaxResponse<?>`. A listener named `quantity` consumes the response data.
 
+Request metadata uses the getter and setter contracts on `AjaxCall` and `HeadersDTO`. The `IAjaxResponse` setters for success and browser storage retain their published `void` signatures. Methods such as `addDataResponse` and `AjaxCall.setRoute` return the same response or call for chaining. The static settings on `WebReference` apply to URL rendering across references.
+
 ### Register a page configurator via JPMS `ServiceLoader`
 
 ```java
