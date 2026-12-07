@@ -147,36 +147,37 @@ public enum ALinkAttributes implements AttributeDefinitions {
     }
 
     /**
-     * Returns the minimum supported version of this tag
+     * Returns the stored upper HTML version bound for this anchor attribute.
      *
-     * @return
+     * @return the upper bound, initially HTML5 unless the enum constant specifies an earlier version
+     * @see <a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-a-element">HTML anchor attributes</a>
      */
     public HTMLVersions getMaxsupportedVersion() {
         return maxsupportedVersion;
     }
 
     /**
-     * Sets the maximum version of this tag
+     * Changes the upper bound stored on this shared enum constant.
      *
-     * @param maxsupportedVersion
+     * @param maxsupportedVersion the replacement upper bound, which may be {@code null}
      */
     public void setMaxsupportedVersion(HTMLVersions maxsupportedVersion) {
         this.maxsupportedVersion = maxsupportedVersion;
     }
 
     /**
-     * Gets the minimum html version of this tag
+     * Returns the stored lower HTML version bound for this anchor attribute.
      *
-     * @return
+     * @return the lower bound, initially HTML 4.01 Frameset unless the enum constant specifies a different version
      */
     public HTMLVersions getMinsupportedVersion() {
         return minsupportedVersion;
     }
 
     /**
-     * Sets the minimum version of this tag
+     * Changes the lower bound stored on this shared enum constant.
      *
-     * @param minsupportedVersion
+     * @param minsupportedVersion the replacement lower bound, which may be {@code null}
      */
     public void setMinsupportedVersion(HTMLVersions minsupportedVersion) {
         this.minsupportedVersion = minsupportedVersion;
@@ -193,9 +194,9 @@ public enum ALinkAttributes implements AttributeDefinitions {
     }
 
     /**
-     * Whether or not this tag is actually just a keyword
+     * Reports whether the attribute is treated as a JWebMP keyword.
      *
-     * @return
+     * @return {@code false} for every anchor attribute
      */
     @Override
     public boolean isKeyword() {
@@ -203,18 +204,18 @@ public enum ALinkAttributes implements AttributeDefinitions {
     }
 
     /**
-     * If the restriction is min set
+     * Returns which stored bound is designated as the restriction.
      *
-     * @return
+     * @return {@code true} for the lower bound or {@code false} for the upper bound
      */
     public boolean isMinSet() {
         return minSet;
     }
 
     /**
-     * Sets if the restriction is min or max based
+     * Selects the restriction bound on this shared enum constant.
      *
-     * @param minSet
+     * @param minSet {@code true} to designate the lower bound or {@code false} to designate the upper bound
      */
     public void setMinSet(boolean minSet) {
         this.minSet = minSet;

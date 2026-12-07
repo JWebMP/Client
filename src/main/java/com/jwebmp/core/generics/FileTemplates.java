@@ -63,11 +63,11 @@ public class FileTemplates {
     }
 
     /**
-     * Gets the text string for the template script
+     * Looks up a template without loading a resource.
      *
-     * @param templateName
-     *
-     * @return
+     * @param templateName the registered cache key
+     * @return the cached mutable buffer, or {@code null} when the key is absent
+     * @throws NullPointerException if {@code templateName} is {@code null}
      */
     public static StringBuilder getTemplateScript(String templateName) {
         return TemplateScripts.get(templateName);
@@ -127,18 +127,18 @@ public class FileTemplates {
     // public boolean doesFileExist()
 
     /**
-     * Sets all the template scripts currently loaded in memory
+     * Returns the cache used by template lookup and resource loading.
      *
-     * @return
+     * @return the live concurrent cache of template names to mutable script buffers
      */
     public static Map<String, StringBuilder> getTemplateScripts() {
         return TemplateScripts;
     }
 
     /**
-     * Returns all the template variables currently loaded into memory
+     * Returns the variables used by template substitution.
      *
-     * @return
+     * @return the live concurrent map of replacement expressions to mutable value buffers
      */
     public static Map<String, StringBuilder> getTemplateVariables() {
         return TemplateVariables;
@@ -180,44 +180,41 @@ public class FileTemplates {
     }
 
     /**
-     * Returns the template as a string
+     * Loads a classpath resource, using the resource name as its cache key.
      *
-     * @param referenceClass
-     * 		The class to reference to locate the file
-     * @param templateName
-     * 		The file without .min.js or .js attached to it
-     *
-     * @return The string for the file
+     * @param referenceClass the class used to resolve the resource
+     * @param templateName the cache key and resource name
+     * @return the cached or loaded template, or {@code null} if the resource cannot be loaded and the cache has no entry
+     * @throws NullPointerException if {@code templateName} is {@code null}
      */
     public static StringBuilder getFileTemplate(Class<?> referenceClass, String templateName) {
         return getFileTemplate(referenceClass, templateName, templateName);
     }
 
     /**
-     * Returns the template as a string
+     * Returns a cached template or loads the named classpath resource.
      *
-     * @param referenceClass
-     * 		The class to reference to locate the file
-     * @param templateName
-     * 		The file without .min.js or .js attached to it
-     * @param fileName
-     *
-     * @return The string for the file
+     * @param referenceClass the class used to resolve the resource
+     * @param templateName the cache key
+     * @param fileName the resource name, relative to the class or absolute with a leading slash
+     * @return the cached or loaded template, or {@code null} if loading fails and the cache has no entry
+     * @throws NullPointerException if the cache key is null, or if the resource name is null when a load is required
      */
     public static StringBuilder getFileTemplate(Class<?> referenceClass, String templateName, String fileName) {
         return getFileTemplate(referenceClass, templateName, fileName, false);
     }
 
     /**
-     * Returns the template as a string
+     * Reads a UTF-8 classpath resource and caches it by name when a load is required. Missing recognized extensions
+     * default to {@code .js}, and a name ending in {@code .min} gains {@code .js}.
      *
-     * @param referenceClass
-     * 		The class to reference to locate the file
-     * @param templateName
-     * 		The file without .min.js or .js attached to it
-     * @param fileName
-     *
-     * @return The string for the file
+     * @param referenceClass the class used to resolve the resource
+     * @param templateName the cache key
+     * @param fileName the resource name, relative to the class or absolute with a leading slash
+     * @param alwaysRefresh {@code true} to reload even when the cache already contains the key
+     * @return the live cached template buffer, including the previous entry if a refresh fails, or {@code null}
+     *     if no entry exists
+     * @throws NullPointerException if the cache key is null, or if the resource name is null when a load is required
      */
     public static StringBuilder getFileTemplate(
             Class<?> referenceClass, String templateName, String fileName, boolean alwaysRefresh) {
@@ -257,10 +254,11 @@ public class FileTemplates {
     }
 
     /**
-     * Sets the template script
+     * Registers or replaces a cached template. The supplied mutable buffer is shared with later lookups.
      *
-     * @param templateName
-     * @param templateScript
+     * @param templateName the cache key
+     * @param templateScript the buffer to store
+     * @throws NullPointerException if either argument is {@code null}
      */
     public static void setTemplateScript(String templateName, StringBuilder templateScript) {
         TemplateScripts.put(templateName, templateScript);

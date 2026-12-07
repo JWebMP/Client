@@ -44,6 +44,9 @@ public interface IPage<J extends IPage<J> & IComponentHierarchyBase<PageChildren
                 IComponentHTMLAttributeBase<NoAttributes, J>,
                 IHtml<PageChildren, J> {
 
+    /**
+     * {@inheritDoc}
+     */
     DevelopmentEnvironments getRunningEnvironment();
 
     /**
@@ -81,28 +84,23 @@ public interface IPage<J extends IPage<J> & IComponentHierarchyBase<PageChildren
     String toString(boolean renderHtml);
 
     /**
-     * Returns the current browser or FireFox
-     *
-     * @return
+     * {@inheritDoc}
      */
     Browsers getBrowser();
 
     /**
-     * Sets the component browser to render for
-     *
-     * @param browser
-     * @return
+     * {@inheritDoc}
      */
     J setBrowser(Browsers browser);
 
     /**
-     * Returns a valid HTML Version
-     * <p>
-     *
-     * @return Browser
+     * {@inheritDoc}
      */
     HTMLVersions getHtmlVersion();
 
+    /**
+     * {@inheritDoc}
+     */
     IComponentHierarchyBase<BodyChildren, ?> getBody();
 
     J addCssReference(CSSReference cssReference);

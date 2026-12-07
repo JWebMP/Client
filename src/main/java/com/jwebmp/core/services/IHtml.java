@@ -10,69 +10,73 @@ import com.jwebmp.core.base.servlets.enumarations.DevelopmentEnvironments;
 
 public interface IHtml<C extends HtmlChildren, J extends IComponentHierarchyBase<C, J>> {
     /**
-     * Returns the body object
+     * Returns the document's body component.
      *
-     * @return
+     * @return the body component, which Core creates on first access when unset
+     * @see <a href="https://html.spec.whatwg.org/multipage/sections.html#the-body-element">HTML body element</a>
      */
     IComponentHierarchyBase<BodyChildren, ?> getBody();
 
     /**
-     * Returns the current browser or FireFox
+     * Returns the browser configured for markup rendering.
      *
-     * @return
+     * @return the configured browser, defaulting to {@link Browsers#Firefox19} in Core
      */
     Browsers getBrowser();
 
     /**
-     * Returns the current browser or FireFox
+     * Sets the browser used to select the rendered document type.
      *
-     * @param browser
+     * @param browser the target browser, or {@code null} to use the default on the next lookup in Core
+     * @return this HTML component
      */
     J setBrowser(Browsers browser);
 
     /**
-     * Returns a valid HTML Version
-     * <p>
+     * Returns the HTML version chosen at construction.
      *
-     * @return Browser
+     * @return the version associated with the browser supplied at construction in Core
      */
     HTMLVersions getHtmlVersion();
 
     /**
-     * Returns the currently set running environment
-     * <p>
+     * Returns the configured environment for this document.
      *
-     * @return The current Environment.
+     * @return the environment setting, initially {@link DevelopmentEnvironments#Development} in Core
      */
     DevelopmentEnvironments getRunningEnvironment();
 
     /**
-     * Sets the global running environment value
-     * <p>
+     * Sets the environment for this document.
      *
-     * @param runningEnvironmentSetting The running environment value
+     * @param runningEnvironmentSetting the environment to store, which may be {@code null} in Core
+     * @return this HTML component
      */
     J setRunningEnvironment(DevelopmentEnvironments runningEnvironmentSetting);
 
     /**
-     * Returns the head object on the HTML Tag
+     * Returns the document's metadata container.
      *
-     * @return
+     * @return the head component, which Core creates when unset
+     * @see <a href="https://html.spec.whatwg.org/multipage/semantics.html#the-head-element">HTML head element</a>
      */
     IComponentHierarchyBase<HeadChildren, ?> getHead();
 
     /**
-     * Sets the body for this class
+     * Replaces the document's body component.
      *
-     * @param body
+     * @param body the new body, or {@code null} to have Core create a default body on the next lookup
+     * @return this HTML component
+     * @throws ClassCastException in Core if a non-null argument is not a Core body component
      */
     J setBody(IBody<?, ?> body);
 
     /**
-     * Sets the header object for this html page
+     * Replaces the document's metadata container.
      *
-     * @param head
-     * @return
+     * @param head the new head, or {@code null} to have Core create a default head on the next lookup
+     * @return this HTML component
+     * @throws ClassCastException in Core if a non-null argument is not a Core head component
      */
     J setHead(IHead head);
 }
