@@ -71,18 +71,7 @@ public enum CSSTypes {
      * :focus input:focus Selects the input element which has focus
      */
     Focus(2.0, "*", CSSTypePosition.After);
-    /**
-     * Where to place the position
-     */
-    private final CSSTypePosition cssPosition;
-    /**
-     * The physical version of this CSS
-     */
-    private double cssVersion;
-    /**
-     * The name to represent
-     */
-    private String cssName;
+    private final SelectorMetadata selector;
 
     /**
      * Constructs a new CSS Render Type
@@ -95,9 +84,7 @@ public enum CSSTypes {
      * 		Where to place the type
      */
     CSSTypes(double cssVersion, String cssName, CSSTypePosition cssPosition) {
-        this.cssVersion = cssVersion;
-        this.cssName = cssName;
-        this.cssPosition = cssPosition;
+        selector = new SelectorMetadata(cssVersion, cssName, cssPosition);
     }
 
     /**
@@ -106,7 +93,7 @@ public enum CSSTypes {
      * @return the configured version number
      */
     public double getCssVersion() {
-        return cssVersion;
+        return selector.version;
     }
 
     /**
@@ -115,7 +102,7 @@ public enum CSSTypes {
      * @param cssVersion the replacement version number
      */
     public void setCssVersion(double cssVersion) {
-        this.cssVersion = cssVersion;
+        selector.version = cssVersion;
     }
 
     /**
@@ -124,7 +111,7 @@ public enum CSSTypes {
      * @return the configured selector text
      */
     public String getCssName() {
-        return cssName;
+        return selector.name;
     }
 
     /**
@@ -133,7 +120,7 @@ public enum CSSTypes {
      * @param cssName the replacement selector text, which may be {@code null}
      */
     public void setCssName(String cssName) {
-        this.cssName = cssName;
+        selector.name = cssName;
     }
 
     /**
@@ -142,6 +129,6 @@ public enum CSSTypes {
      * @return the position used to place the item in the selector chain
      */
     public CSSTypePosition getCssPosition() {
-        return cssPosition;
+        return selector.position;
     }
 }
