@@ -217,18 +217,18 @@ public enum Browsers {
     }
 
     /**
-     * Sets the browser group for this enumeration
+     * Changes the classification of this shared browser constant.
      *
-     * @param browserGroup
+     * @param browserGroup the browser family to store, or {@code null} to leave it unspecified
      */
     public void setBrowserGroup(BrowserGroups browserGroup) {
         this.browserGroup = browserGroup;
     }
 
     /**
-     * Sets the browser version
+     * Changes the version metadata of this shared browser constant.
      *
-     * @param browserVersion
+     * @param browserVersion the replacement version number
      */
     public void setBrowserVersion(double browserVersion) {
         this.browserVersion = browserVersion;
@@ -244,9 +244,9 @@ public enum Browsers {
     }
 
     /**
-     * Sets the capable CSS Version
+     * Changes the CSS compatibility metadata of this shared browser constant.
      *
-     * @param capableCSSVersion
+     * @param capableCSSVersion the version to store, or {@code null} to leave it unspecified
      */
     public void setCapableCSSVersion(CSSVersions capableCSSVersion) {
         this.capableCSSVersion = capableCSSVersion;
@@ -262,9 +262,10 @@ public enum Browsers {
     }
 
     /**
-     * Sets the capable HTML version of this version
+     * Changes the HTML compatibility metadata of this shared browser constant. This version is used by Core when
+     *     choosing the document type for the browser.
      *
-     * @param htmlVersion
+     * @param htmlVersion the HTML version to store
      */
     public void setHtmlVersion(HTMLVersions htmlVersion) {
         this.htmlVersion = htmlVersion;

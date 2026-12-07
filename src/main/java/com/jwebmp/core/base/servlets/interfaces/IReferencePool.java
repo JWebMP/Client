@@ -27,34 +27,30 @@ import java.io.*;
 public interface IReferencePool<J extends IReferencePool<J>> extends Serializable {
 
     /**
-     * Gets the CSS Reference
-     * <p>
+     * Returns the stylesheet reference registered in this pool.
      *
-     * @return
+     * @return the stylesheet reference, or {@code null} if none is assigned
      */
     CSSReference getCssReference();
 
     /**
-     * Sets the CSS Reference
-     * <p>
+     * Assigns a stylesheet reference to this pool.
      *
-     * @param cssReference
+     * @param cssReference the stylesheet reference to assign
      */
     void setCssReference(CSSReference cssReference);
 
     /**
-     * Gets the JavaScript reference
-     * <p>
+     * Returns the script reference registered in this pool.
      *
-     * @return
+     * @return the JavaScript reference, or {@code null} if none is assigned
      */
     JavascriptReference getJavaScriptReference();
 
     /**
-     * Sets the JavaScript reference
-     * <p>
+     * Assigns a script reference to this pool.
      *
-     * @param javaScriptReference
+     * @param javaScriptReference the JavaScript reference to assign
      */
     void setJavaScriptReference(JavascriptReference javaScriptReference);
 }

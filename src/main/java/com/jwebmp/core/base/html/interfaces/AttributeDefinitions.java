@@ -38,9 +38,9 @@ public interface AttributeDefinitions {
     String toString();
 
     /**
-     * Returns if this attribute is just a keyword, or a key/value pair
+     * Reports whether the renderer treats this attribute as a standalone keyword.
      *
-     * @return
+     * @return {@code true} when the attribute uses keyword rendering
      */
     boolean isKeyword();
 }

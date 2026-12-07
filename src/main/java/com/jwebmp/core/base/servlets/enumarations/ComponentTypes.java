@@ -543,18 +543,18 @@ public enum ComponentTypes {
     }
 
     /**
-     * Returns an array of all the values
+     * Lists the component types in declaration order.
      *
-     * @return
+     * @return a new array containing all component type constants
      */
     public static ComponentTypes[] getAll() {
         return values();
     }
 
     /**
-     * Returns the component tag
+     * Returns the markup tag configured for the component type.
      *
-     * @return
+     * @return the tag name or internal tag marker stored by the type
      */
     public String getComponentTag() {
         return componentTag;

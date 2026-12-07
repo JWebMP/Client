@@ -27,16 +27,16 @@ import java.util.*;
  */
 public interface IComponentThemeBase<J extends IComponentThemeBase<J>> {
     /**
-     * Adds in the JavaScript References for the Features
+     * Returns stylesheets required by the component and its active themes.
      *
-     * @return
+     * @return the stylesheet dependency set, including theme stylesheets
      */
     Set<CSSReference> getCssReferencesAll();
 
     /**
-     * Adds in the JavaScript References for the Features
+     * Returns scripts required by the component and its active themes.
      *
-     * @return
+     * @return the script dependency set, including theme scripts
      */
     Set<JavascriptReference> getJavascriptReferencesAll();
 

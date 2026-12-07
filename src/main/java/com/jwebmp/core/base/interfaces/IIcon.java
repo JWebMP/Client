@@ -9,26 +9,25 @@ import com.jwebmp.core.base.html.interfaces.children.generics.*;
 public interface IIcon<C, J extends IComponentBase<J> & IIcon<C, J>>
         extends FormChildren, BodyChildren, ParagraphChildren, PhraseChildren, ListItemChildren, ListChildren {
     /**
-     * If the string class or a component should be used.
-     * Determined is string class is null
+     * Checks whether the icon implementation returns a null CSS class name.
      *
-     * @return
+     * @return {@code true} when {@link #getClassName()} returns {@code null}
      */
     default boolean isCssClass() {
         return getClassName() == null;
     }
 
     /**
-     * A class name to be applied
+     * Returns the CSS class advertised by the icon implementation.
      *
-     * @return
+     * @return the class name, or {@code null} when unspecified
      */
     String getClassName();
 
     /**
-     * A component to render that is the actual icon
+     * Returns the component used to render this icon.
      *
-     * @return
+     * @return the icon component supplied by the implementation
      */
     IComponentHierarchyBase<?, ?> getIconComponent();
 }

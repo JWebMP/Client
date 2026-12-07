@@ -71,9 +71,10 @@ public enum DevelopmentEnvironments {
     }
 
     /**
-     * Returns the assigned environment properties
+     * Returns the properties associated with this shared environment constant, creating an empty set on first
+     *     access or after reset.
      *
-     * @return
+     * @return the live properties for this environment
      */
     public Properties getEnvironmentProperties() {
         if (environmentProperties == null) {
@@ -83,9 +84,10 @@ public enum DevelopmentEnvironments {
     }
 
     /**
-     * Sets the default properties
+     * Replaces the properties associated with this shared environment constant. The properties are retained by
+     *     reference.
      *
-     * @param environmentProperties
+     * @param environmentProperties the replacement properties, or {@code null} to reset them
      */
     @SuppressWarnings("unused")
     public void setEnvironmentProperties(Properties environmentProperties) {

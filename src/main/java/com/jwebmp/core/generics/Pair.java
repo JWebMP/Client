@@ -56,20 +56,18 @@ public class Pair<L, R> implements NamedPair<L, R>, Comparable<Pair>, Comparator
     }
 
     /**
-     * Returns if this pair is set to validate on the left field only
-     * <p>
+     * Returns the current value of the static left-only flag shared by all pairs.
      *
-     * @return
+     * @return {@code true} when the flag is enabled, its initial value
      */
     public static boolean isLeftOnly() {
         return leftOnly;
     }
 
     /**
-     * Sets if this pair should validate on the left pair only
-     * <p>
+     * Updates the static left-only flag shared by all pairs.
      *
-     * @param leftOnly
+     * @param leftOnly {@code true} to enable the flag or {@code false} to clear it
      */
     public static void setLeftOnly(boolean leftOnly) {
         Pair.leftOnly = leftOnly;
@@ -106,29 +104,39 @@ public class Pair<L, R> implements NamedPair<L, R>, Comparable<Pair>, Comparator
     }
 
     /**
-     * Gets the left side
+     * Returns the first stored value.
      *
-     * @return
+     * @return the left value, or {@code null} if unset
      */
     @Override
     public L getLeft() {
         return left;
     }
 
+    /**
+     * Replaces the first stored value by reference.
+     *
+     * @param left the new left value, or {@code null} to clear it
+     */
     public void setLeft(L left) {
         this.left = left;
     }
 
     /**
-     * Gets the right side
+     * Returns the second stored value.
      *
-     * @return
+     * @return the right value, or {@code null} if unset
      */
     @Override
     public R getRight() {
         return right;
     }
 
+    /**
+     * Replaces the second stored value by reference.
+     *
+     * @param right the new right value, or {@code null} to clear it
+     */
     public void setRight(R right) {
         this.right = right;
     }

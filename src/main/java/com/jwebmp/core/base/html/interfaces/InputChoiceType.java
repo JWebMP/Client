@@ -23,5 +23,11 @@ package com.jwebmp.core.base.html.interfaces;
 @FunctionalInterface
 public interface InputChoiceType<J> {
 
+    /**
+     * Sets the initial checked state of the choice input.
+     *
+     * @param checked {@code true} to mark the input checked or {@code false} to clear it
+     * @return this choice input
+     */
     J setChecked(boolean checked);
 }

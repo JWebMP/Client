@@ -71,18 +71,7 @@ public enum CSSTypes {
      * :focus input:focus Selects the input element which has focus
      */
     Focus(2.0, "*", CSSTypePosition.After);
-    /**
-     * Where to place the position
-     */
-    private final CSSTypePosition cssPosition;
-    /**
-     * The physical version of this CSS
-     */
-    private double cssVersion;
-    /**
-     * The name to represent
-     */
-    private String cssName;
+    private final SelectorMetadata selector;
 
     /**
      * Constructs a new CSS Render Type
@@ -95,53 +84,51 @@ public enum CSSTypes {
      * 		Where to place the type
      */
     CSSTypes(double cssVersion, String cssName, CSSTypePosition cssPosition) {
-        this.cssVersion = cssVersion;
-        this.cssName = cssName;
-        this.cssPosition = cssPosition;
+        selector = new SelectorMetadata(cssVersion, cssName, cssPosition);
     }
 
     /**
-     * Returns the capable CSS Version
+     * Returns the CSS version metadata stored on this selector type.
      *
-     * @return
+     * @return the configured version number
      */
     public double getCssVersion() {
-        return cssVersion;
+        return selector.version;
     }
 
     /**
-     * Sets the capable CSS Version
+     * Changes the CSS version metadata on this selector type.
      *
-     * @param cssVersion
+     * @param cssVersion the replacement version number
      */
     public void setCssVersion(double cssVersion) {
-        this.cssVersion = cssVersion;
+        selector.version = cssVersion;
     }
 
     /**
-     * Returns the CSS Name of this type
+     * Returns the CSS representation stored on this selector type.
      *
-     * @return
+     * @return the configured selector text
      */
     public String getCssName() {
-        return cssName;
+        return selector.name;
     }
 
     /**
-     * Returns the CSS Name of this type
+     * Replaces the CSS representation stored on this selector type.
      *
-     * @param cssName
+     * @param cssName the replacement selector text, which may be {@code null}
      */
     public void setCssName(String cssName) {
-        this.cssName = cssName;
+        selector.name = cssName;
     }
 
     /**
-     * Returns where this CSS name type is placed
+     * Returns the placement rule for this selector type.
      *
-     * @return
+     * @return the position used to place the item in the selector chain
      */
     public CSSTypePosition getCssPosition() {
-        return cssPosition;
+        return selector.position;
     }
 }

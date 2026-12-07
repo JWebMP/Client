@@ -62,7 +62,9 @@ public enum InputResetTypeAttributes implements AttributeDefinitions {
     ;
 
     /**
+     * Reports whether this attribute is rendered as a standalone keyword by JWebMP.
      *
+     * @return {@code false} for every reset input attribute
      */
     @Override
     public boolean isKeyword() {

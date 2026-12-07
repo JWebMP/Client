@@ -14,9 +14,9 @@ import java.util.*;
 public interface ITheme {
 
     /**
-     * The Actual Class Name for the Theme
+     * Returns the CSS class associated with this theme.
      *
-     * @return
+     * @return the CSS class name, or {@code null} when unspecified
      */
     String getClassName();
 

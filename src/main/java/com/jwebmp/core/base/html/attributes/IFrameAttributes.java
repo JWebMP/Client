@@ -130,9 +130,9 @@ public enum IFrameAttributes implements AttributeDefinitions {
     }
 
     /**
-     * Returns if this attribute is just a keyword, or a key/value pair
+     * Reports whether this attribute is rendered as a standalone keyword by JWebMP.
      *
-     * @return
+     * @return {@code false} for every iframe attribute
      */
     @Override
     public boolean isKeyword() {

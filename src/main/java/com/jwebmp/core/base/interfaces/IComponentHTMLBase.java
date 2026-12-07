@@ -134,17 +134,17 @@ public interface IComponentHTMLBase<J extends IComponentHTMLBase<J>> {
     String toString(Integer tabCount);
 
     /**
-     * if the tag should render at all
+     * Reports whether the renderer emits this component's own markup tag.
      *
-     * @return
+     * @return {@code true} to emit the tag
      */
     boolean isRenderTag();
 
     /**
-     * If the tag should render at all
+     * Controls whether the renderer emits this component's own markup tag.
      *
-     * @param renderTag
-     * @return
+     * @param renderTag {@code true} to emit the tag or {@code false} to suppress it
+     * @return this component
      */
     J setRenderTag(boolean renderTag);
 }
