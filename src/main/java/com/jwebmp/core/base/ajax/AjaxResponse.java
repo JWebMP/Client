@@ -93,10 +93,8 @@ public class AjaxResponse<J extends AjaxResponse<J>> extends JavaScriptPart<J> i
     }
 
     /**
-     * Sets the properties for this response
-     *
-     * @param properties
-     * @return
+     * @param properties the properties map to store by reference, or {@code null} to clear it
+     * @return this response
      */
     @SuppressWarnings("unchecked")
     public J setProperties(Map<String, String> properties) {
@@ -122,9 +120,7 @@ public class AjaxResponse<J extends AjaxResponse<J>> extends JavaScriptPart<J> i
     }
 
     /**
-     * Gets features assigned to the response
-     *
-     * @return
+     * @return the response features, initialized to an empty sorted set if unset
      */
     public Set<IFeature<?, ?>> getFeatures() {
         if (features == null) {
@@ -134,29 +130,17 @@ public class AjaxResponse<J extends AjaxResponse<J>> extends JavaScriptPart<J> i
     }
 
     /**
-     * Sets features assigned to the response
-     *
-     * @param features
+     * @param features the replacement feature set, or {@code null} to reset it
      */
     public void setFeatures(Set<IFeature<?, ?>> features) {
         this.features = features;
     }
 
-    /**
-     * If the server action was a success
-     *
-     * @return
-     */
     @Override
     public boolean isSuccess() {
         return success;
     }
 
-    /**
-     * If the server action was a success, default is no
-     *
-     * @param success
-     */
     @Override
     public void setSuccess(boolean success) {
         this.success = success;
@@ -175,9 +159,10 @@ public class AjaxResponse<J extends AjaxResponse<J>> extends JavaScriptPart<J> i
     }
 
     /**
-     * Adds a client reaction to be performed
+     * Adds a reaction to the set of actions sent to the client.
      *
-     * @param reaction
+     * @param reaction the action to send
+     * @return this response
      */
     @SuppressWarnings("unchecked")
     public J addReaction(AjaxResponseReaction<?> reaction) {
@@ -186,9 +171,7 @@ public class AjaxResponse<J extends AjaxResponse<J>> extends JavaScriptPart<J> i
     }
 
     /**
-     * Returns the list of client reactions available
-     *
-     * @return
+     * @return the mutable reaction set, initialized to an empty insertion-ordered set if unset
      */
     public Set<AjaxResponseReaction<?>> getReactions() {
         if (reactions == null) {
@@ -197,11 +180,6 @@ public class AjaxResponse<J extends AjaxResponse<J>> extends JavaScriptPart<J> i
         return reactions;
     }
 
-    /**
-     * Returns the map going back for the local storage
-     *
-     * @return
-     */
     @Override
     public Map<String, String> getLocalStorage() {
         if (localStorage == null) {
@@ -210,21 +188,11 @@ public class AjaxResponse<J extends AjaxResponse<J>> extends JavaScriptPart<J> i
         return localStorage;
     }
 
-    /**
-     * Sets the map for the local storage going back
-     *
-     * @param localStorage
-     */
     @Override
     public void setLocalStorage(Map<String, String> localStorage) {
         this.localStorage = localStorage;
     }
 
-    /**
-     * Gets the local session going back
-     *
-     * @return
-     */
     @Override
     public Map<String, String> getSessionStorage() {
         if (sessionStorage == null) {
@@ -233,21 +201,11 @@ public class AjaxResponse<J extends AjaxResponse<J>> extends JavaScriptPart<J> i
         return sessionStorage;
     }
 
-    /**
-     * The session storage going back
-     *
-     * @param sessionStorage
-     */
     @Override
     public void setSessionStorage(Map<String, String> sessionStorage) {
         this.sessionStorage = sessionStorage;
     }
 
-    /**
-     * List of all data sending objects to pop out
-     *
-     * @return
-     */
     @Override
     public Map<String, Object> getDataReturns() {
         if (dataReturns == null) {

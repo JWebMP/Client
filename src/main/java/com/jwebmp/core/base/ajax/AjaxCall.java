@@ -116,6 +116,12 @@ public class AjaxCall<J extends AjaxCall<J>> extends JavaScriptPart<J> implement
         // set nothing
     }
 
+    /**
+     * Converts the submitted value with {@link Object#toString()}.
+     *
+     * @param attribute the attribute name
+     * @return the string value, or {@code null} if the attribute is absent or its value is null
+     */
     public String getAttribute(String attribute) {
         if (getAttributes() != null && getAttributes().get(attribute) != null) {
             return getAttributes().get(attribute).toString();
@@ -124,7 +130,10 @@ public class AjaxCall<J extends AjaxCall<J>> extends JavaScriptPart<J> implement
     }
 
     /**
-     * @return
+     * Parses a submitted attribute string as a JSON object.
+     *
+     * @param attributeName the attribute name
+     * @return a decoded map, an empty map for absent, empty or invalid JSON, or {@code null} for JSON null
      */
     @SuppressWarnings("Convert2Diamond")
     public Map<String, Object> getAttributeAsMap(String attributeName) {
@@ -141,18 +150,14 @@ public class AjaxCall<J extends AjaxCall<J>> extends JavaScriptPart<J> implement
     }
 
     /**
-     * The given hash bang
-     *
-     * @return
+     * @return the browser-submitted hash-bang value, or {@code null} when unset
      */
     public String getHashBang() {
         return hashBang;
     }
 
     /**
-     * The given hash bang
-     *
-     * @param hashBang
+     * @param hashBang the browser-submitted hash-bang value, or {@code null} to clear it
      */
     public void setHashBang(String hashBang) {
         this.hashBang = hashBang;
@@ -256,19 +261,15 @@ public class AjaxCall<J extends AjaxCall<J>> extends JavaScriptPart<J> implement
     }
 
     /**
-     * If the call originates as a live page call, or a supporting servlet call
-     *
-     * @return
+     * @return {@code true} if the caller marked this as a page request, false by default
      */
     public boolean isPageCall() {
         return pageCall;
     }
 
     /**
-     * If the call originates as a live page call, or a supporting servlet call
-     *
-     * @param pageCall
-     * @return
+     * @param pageCall whether to mark this as a page request
+     * @return this call
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setPageCall(boolean pageCall) {
@@ -277,9 +278,7 @@ public class AjaxCall<J extends AjaxCall<J>> extends JavaScriptPart<J> implement
     }
 
     /**
-     * Returns the sent through state of the session storage
-     *
-     * @return
+     * @return the submitted session storage map, initialized to an empty mutable map on first access if unset
      */
     public Map<String, String> getSessionStorage() {
         if (sessionStorage == null) {
@@ -289,10 +288,8 @@ public class AjaxCall<J extends AjaxCall<J>> extends JavaScriptPart<J> implement
     }
 
     /**
-     * Sets the call list for session storage
-     *
-     * @param sessionStorage
-     * @return
+     * @param sessionStorage the session storage map to store by reference, or {@code null} to reset it
+     * @return this call
      */
     public @org.jspecify.annotations.NonNull J setSessionStorage(Map<String, String> sessionStorage) {
         this.sessionStorage = sessionStorage;
@@ -300,9 +297,7 @@ public class AjaxCall<J extends AjaxCall<J>> extends JavaScriptPart<J> implement
     }
 
     /**
-     * Gets the local storage
-     *
-     * @return
+     * @return the submitted local storage map, initialized to an empty mutable map on first access if unset
      */
     public Map<String, String> getLocalStorage() {
         if (localStorage == null) {
@@ -312,21 +307,28 @@ public class AjaxCall<J extends AjaxCall<J>> extends JavaScriptPart<J> implement
     }
 
     /**
-     * Sets local storage
-     *
-     * @param localStorage
-     * @return
+     * @param localStorage the local storage map to store by reference, or {@code null} to reset it
+     * @return this call
      */
     public @org.jspecify.annotations.NonNull J setLocalStorage(Map<String, String> localStorage) {
         this.localStorage = localStorage;
         return (J) this;
     }
 
+    /**
+     * @return the mutable map of JSON fields outside the declared request properties, initially empty
+     */
     @JsonAnyGetter
     public Map<String, Object> getUnknownFields() {
         return unknownFields;
     }
 
+    /**
+     * Stores or replaces an extension field for JSON round trips.
+     *
+     * @param name the JSON property name
+     * @param value its decoded value, which may be null
+     */
     @JsonAnySetter
     public void setOtherField(String name, Object value) {
         unknownFields.put(name, value);
@@ -352,10 +354,17 @@ public class AjaxCall<J extends AjaxCall<J>> extends JavaScriptPart<J> implement
         return (J) this;
     }
 
+    /**
+     * @return the transport-supplied headers, or {@code null} when unset
+     */
     public HeadersDTO getHeaders() {
         return headers;
     }
 
+    /**
+     * @param headers the transport-supplied headers, or {@code null} to clear them
+     * @return this call
+     */
     @SuppressWarnings("unchecked")
     public J setHeaders(HeadersDTO headers) {
         this.headers = headers;

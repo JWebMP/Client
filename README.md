@@ -1,8 +1,8 @@
 # JWebMP Client
 
-[![Build](https://github.com/JWebMP/Client/actions/workflows/maven-publish.yml/badge.svg)](https://github.com/JWebMP/Client/actions/workflows/build.yml)
+[![Build](https://github.com/JWebMP/Client/actions/workflows/maven-publish.yml/badge.svg)](https://github.com/JWebMP/Client/actions/workflows/maven-publish.yml)
 [![Maven Central](https://img.shields.io/maven-central/v/com.jwebmp/jwebmp-client)](https://central.sonatype.com/artifact/com.jwebmp/jwebmp-client)
-[![Maven Snapshot](https://img.shields.io/nexus/s/com.jwebmp/jwebmp-client?server=https%3A%2F%2Foss.sonatype.org&label=Maven%20Snapshot)](https://oss.sonatype.org/content/repositories/snapshots/com/jwebmp/jwebmp-client/)
+[Development snapshots](https://maven.guiced.net/snapshots/com/jwebmp/jwebmp-client/2.0.3-SNAPSHOT/maven-metadata.xml)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue)](https://www.apache.org/licenses/LICENSE-2.0)
 
 ![Java 25+](https://img.shields.io/badge/Java-25%2B-green)
@@ -33,7 +33,7 @@ Built on [Guiced Client](../../GuicedEE/client) · [JWebMP](https://jwebmp.com) 
 <summary>Gradle (Kotlin DSL)</summary>
 
 ```kotlin
-implementation("com.jwebmp:jwebmp-client:2.0.0-SNAPSHOT")
+implementation("com.jwebmp:jwebmp-client:2.0.2")
 ```
 </details>
 
@@ -41,7 +41,7 @@ implementation("com.jwebmp:jwebmp-client:2.0.0-SNAPSHOT")
 
 ## ✨ Features
 
-- **AJAX pipeline DTOs** — `AjaxCall` and `AjaxResponse` are `CallScope`-scoped, JSON-serializable objects that carry request payloads and DOM update instructions between browser and server
+- **AJAX pipeline DTOs** carry browser event data, named response data, storage entries and reactions. `AjaxCall` and `AjaxResponse` are JSON-serializable and use `CallScope` when injected.
 - **Three interceptor SPIs** — `SiteCallIntercepter`, `AjaxCallIntercepter`, `DataCallIntercepter` — each uses CRTP and `IDefaultService` for sort-ordered, pluggable request processing
 - **Page contracts** — `IPage`, `IPageConfigurator`, `IBody`, `IHead`, `IHtml` define the full page lifecycle without depending on core rendering
 - **Component model interfaces** — `IComponentHierarchyBase`, `IComponentHTMLBase`, `IComponentHTMLAttributeBase`, `IComponentStyleBase`, `IComponentFeatureBase`, `IComponentEventBase`, `IComponentDataBindingBase`, `IComponentDependencyBase`, `IComponentThemeBase`, `IComponentHTMLOptionsBase`, and `IComponentBase` form the type-safe component tree
@@ -58,6 +58,18 @@ implementation("com.jwebmp:jwebmp-client:2.0.0-SNAPSHOT")
 - **Static strings** — `StaticStrings` centralises well-known constants used across the framework
 
 ## 🚀 Quick Start
+
+### Read an AJAX request and add listener data
+
+```java
+AjaxCall<?> call = new AjaxCall<>().fromCall(incoming);
+String quantity = call.getParameters().get("quantity");
+if (quantity != null) {
+    response.addDataResponse("quantity", quantity);
+}
+```
+
+The handler receives `incoming` as an `AjaxCall<?>` and `response` as an `AjaxResponse<?>`. A listener named `quantity` consumes the response data.
 
 ### Register a page configurator via JPMS `ServiceLoader`
 
@@ -372,7 +384,7 @@ mvn -B -ntp -DskipTests package
 mvn -B -ntp verify
 ```
 
-Prerequisites: Java 25+, Maven 3.9+
+Prerequisites are Java 25 or newer and Maven 4.
 
 ## 🤝 Contributing
 
