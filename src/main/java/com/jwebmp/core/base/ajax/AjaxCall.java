@@ -176,6 +176,10 @@ public class AjaxCall<J extends AjaxCall<J>> extends JavaScriptPart<J> implement
         setLocalStorage(incoming.getLocalStorage());
         setSessionStorage(incoming.getSessionStorage());
         setHashBang(incoming.getHashBang());
+        setRoute(incoming.getRoute());
+        attributes = incoming.attributes == null ? null : new HashMap<>(incoming.attributes);
+        state = incoming.state == null ? null : new HashMap<>(incoming.state);
+        history = incoming.history == null ? null : new HashMap<>(incoming.history);
         unknownFields = new HashMap<>(incoming.unknownFields);
 
         return (J) this;
