@@ -87,36 +87,36 @@ public class XYObject<X extends Serializable, Y extends Serializable> {
     }
 
     /**
-     * Returns X
+     * Returns the first coordinate.
      *
-     * @return
+     * @return the stored X value
      */
     public X getX() {
         return X;
     }
 
     /**
-     * Sets X
+     * Replaces the first coordinate.
      *
-     * @param X
+     * @param X the new X value, which may be {@code null}
      */
     public void setX(X X) {
         this.X = X;
     }
 
     /**
-     * Returns Y
+     * Returns the second coordinate.
      *
-     * @return
+     * @return the stored Y value
      */
     public Y getY() {
         return Y;
     }
 
     /**
-     * Sets Y
+     * Replaces the second coordinate.
      *
-     * @param Y
+     * @param Y the new Y value, which may be {@code null}
      */
     public void setY(Y Y) {
         this.Y = Y;

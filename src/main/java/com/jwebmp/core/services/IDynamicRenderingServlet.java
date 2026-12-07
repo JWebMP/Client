@@ -10,9 +10,10 @@ import com.jwebmp.core.base.interfaces.*;
 public interface IDynamicRenderingServlet<J extends IDynamicRenderingServlet<J>>
         extends IDefaultService<J>, IServiceEnablement<J> {
     /**
-     * Returns the script location
+     * Returns the location used to obtain a dynamically rendered script for the page.
      *
-     * @return The script
+     * @param page the page for which the location is requested
+     * @return the script location supplied by the servlet
      */
     String getScriptLocation(IPage<?> page);
 

@@ -27,8 +27,18 @@ import com.jwebmp.core.base.interfaces.CastableComponent;
  */
 public interface GlobalChildren {
 
+    /**
+     * Reports whether component configuration has completed.
+     *
+     * @return {@code true} once the component has been configured
+     */
     boolean isConfigured();
 
+    /**
+     * Reports whether the component has completed initialization.
+     *
+     * @return {@code true} once the component has been initialized
+     */
     boolean isInitialized();
 
     void destroy();

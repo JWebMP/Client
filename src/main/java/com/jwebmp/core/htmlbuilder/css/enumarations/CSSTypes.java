@@ -101,45 +101,45 @@ public enum CSSTypes {
     }
 
     /**
-     * Returns the capable CSS Version
+     * Returns the CSS version metadata stored on this selector type.
      *
-     * @return
+     * @return the configured version number
      */
     public double getCssVersion() {
         return cssVersion;
     }
 
     /**
-     * Sets the capable CSS Version
+     * Changes the CSS version metadata on this selector type.
      *
-     * @param cssVersion
+     * @param cssVersion the replacement version number
      */
     public void setCssVersion(double cssVersion) {
         this.cssVersion = cssVersion;
     }
 
     /**
-     * Returns the CSS Name of this type
+     * Returns the CSS representation stored on this selector type.
      *
-     * @return
+     * @return the configured selector text
      */
     public String getCssName() {
         return cssName;
     }
 
     /**
-     * Returns the CSS Name of this type
+     * Replaces the CSS representation stored on this selector type.
      *
-     * @param cssName
+     * @param cssName the replacement selector text, which may be {@code null}
      */
     public void setCssName(String cssName) {
         this.cssName = cssName;
     }
 
     /**
-     * Returns where this CSS name type is placed
+     * Returns the placement rule for this selector type.
      *
-     * @return
+     * @return the position used to place the item in the selector chain
      */
     public CSSTypePosition getCssPosition() {
         return cssPosition;

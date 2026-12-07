@@ -81,10 +81,21 @@ public enum HTMLVersions {
         this.dtd = dtd;
     }
 
+    /**
+     * Returns the stored document type declaration with leading and trailing whitespace removed.
+     *
+     * @return the trimmed declaration
+     * @throws NullPointerException if the declaration was set to {@code null}
+     */
     public String getDtd() {
         return dtd.trim();
     }
 
+    /**
+     * Replaces the document type declaration stored on this shared HTML version constant.
+     *
+     * @param dtd the declaration to store for later rendering
+     */
     public void setDtd(String dtd) {
         this.dtd = dtd;
     }

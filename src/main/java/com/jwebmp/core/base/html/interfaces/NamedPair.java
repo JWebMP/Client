@@ -29,16 +29,16 @@ package com.jwebmp.core.base.html.interfaces;
  */
 public interface NamedPair<S, T> {
     /**
-     * Returns the left value
+     * Returns the first value of the pair.
      *
-     * @return
+     * @return the left value, which may be {@code null}
      */
     S getLeft();
 
     /**
-     * returns the right value
+     * Returns the second value of the pair.
      *
-     * @return
+     * @return the right value, which may be {@code null}
      */
     T getRight();
 }

@@ -37,24 +37,26 @@ public interface CSSEnumeration<T extends CSSEnumeration> {
     String toString();
 
     /**
-     * Returns the JavaScript CSS Property form
+     * Returns the JavaScript style expression associated with this CSS value.
      *
-     * @return
+     * @return the style expression, or a null or empty value when the implementation supplies none
+     * @throws UnsupportedOperationException if the implementation does not support JavaScript style expressions
      */
     String getJavascriptSyntax();
 
     /**
-     * Returns the CSS Version this enumeration is compatible with
+     * Returns the CSS version metadata assigned by JWebMP.
      *
-     * @return
+     * @return the associated CSS version, or {@code null} if unspecified
+     * @throws UnsupportedOperationException if the implementation does not expose version metadata
      */
     CSSVersions getCSSVersion();
 
     /**
-     * Returns the value of this CSS Option.
-     * Usually the name of the Enumeration
+     * Returns the underlying value exposed by this CSS enumeration. Formatting for CSS output is supplied by
+     *     {@link #toString()}.
      *
-     * @return
+     * @return the value as supplied by the implementation
      */
     String getValue();
 

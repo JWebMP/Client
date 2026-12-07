@@ -34,9 +34,9 @@ public interface IComponentDataBindingBase<J extends IComponentDataBindingBase<J
     J addDto(String name, Object dataObject);
 
     /**
-     * Returns the angular objects mapped to this component
+     * Returns the named objects registered for JSON serialization by the component.
      *
-     * @return
+     * @return the map of object names to their registered values
      */
     Map<String, Object> getJsonObjects();
 
