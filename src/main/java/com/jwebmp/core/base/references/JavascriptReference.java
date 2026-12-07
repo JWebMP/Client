@@ -151,10 +151,12 @@ public class JavascriptReference extends WebReference<JavascriptReference> {
     }
 
     /**
-     * If this reference should render with defer
+     * Adds or removes the HTML {@code defer} attribute. For a classic external script,
+     * this schedules execution after document parsing when {@code async} is absent.
      *
-     * @param defer
-     * 		If defer is enabled
+     * @param defer whether to emit the attribute, false by default
+     * @return this reference
+     * @see <a href="https://html.spec.whatwg.org/multipage/scripting.html#attr-script-defer">HTML defer attribute</a>
      */
     public JavascriptReference setDefer(boolean defer) {
         this.defer = defer;
@@ -167,21 +169,20 @@ public class JavascriptReference extends WebReference<JavascriptReference> {
     }
 
     /**
-     * If this reference should render with asyc
+     * Reports whether this reference is configured to emit the HTML {@code async} attribute.
      *
-     * @return If async is enabled
+     * @return {@code true} if async is enabled
      */
     public boolean isAsync() {
         return async;
     }
 
     /**
-     * Sets if this reference should render async
+     * Adds or removes the HTML {@code async} attribute so a supported script executes as soon as it is available.
      *
-     * @param async
-     * 		If async is enabled
-     *
-     * @return This
+     * @param async whether to emit the attribute, false by default
+     * @return this reference
+     * @see <a href="https://html.spec.whatwg.org/multipage/scripting.html#attr-script-async">HTML async attribute</a>
      */
     public JavascriptReference setAsync(boolean async) {
         this.async = async;
@@ -194,17 +195,18 @@ public class JavascriptReference extends WebReference<JavascriptReference> {
     }
 
     /**
-     * Returns the script type for this reference
-     * @return
+     * @return the configured HTML script type, initially {@code text/javascript}
      */
     public String getScriptType() {
         return scriptType;
     }
 
     /**
-     * Sets the script type for this reference
-     * @param scriptType
-     * @return
+     * Sets the value used for the HTML {@code script} element's {@code type} attribute.
+     *
+     * @param scriptType the script type, such as {@code text/javascript} or {@code module}
+     * @return this reference
+     * @see <a href="https://html.spec.whatwg.org/multipage/scripting.html#attr-script-type">HTML script type attribute</a>
      */
     public JavascriptReference setScriptType(String scriptType) {
         this.scriptType = scriptType;

@@ -332,6 +332,9 @@ public class AjaxCall<J extends AjaxCall<J>> extends JavaScriptPart<J> implement
         unknownFields.put(name, value);
     }
 
+    /**
+     * @return the mutable map of submitted element attributes, initialized on first access
+     */
     public Map<String, Object> getAttributes() {
         if (attributes == null) {
             attributes = new HashMap<>();
@@ -339,6 +342,10 @@ public class AjaxCall<J extends AjaxCall<J>> extends JavaScriptPart<J> implement
         return attributes;
     }
 
+    /**
+     * @param attributes the replacement attribute map, or {@code null} to reset it
+     * @return this call
+     */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setAttributes(Map<String, Object> attributes) {
         this.attributes = attributes;
@@ -355,30 +362,51 @@ public class AjaxCall<J extends AjaxCall<J>> extends JavaScriptPart<J> implement
         return (J) this;
     }
 
+    /**
+     * @return the browser-supplied route, or {@code null} when absent
+     */
     public String getRoute() {
         return route;
     }
 
+    /**
+     * @param route the browser-supplied route, or {@code null} when absent
+     * @return this call
+     */
     @SuppressWarnings("unchecked")
     public J setRoute(String route) {
         this.route = route;
         return (J) this;
     }
 
+    /**
+     * @return the submitted browser state, or {@code null} when absent
+     */
     public Map<String, Object> getState() {
         return state;
     }
 
+    /**
+     * @param state the browser state map, or {@code null} when absent
+     * @return this call
+     */
     @SuppressWarnings("unchecked")
     public J setState(Map<String, Object> state) {
         this.state = state;
         return (J) this;
     }
 
+    /**
+     * @return the browser history metadata, initially empty and {@code null} if explicitly cleared
+     */
     public Map<String, Object> getHistory() {
         return history;
     }
 
+    /**
+     * @param history the browser history metadata map, or {@code null} to clear it
+     * @return this call
+     */
     @SuppressWarnings("unchecked")
     public J setHistory(HashMap<String, Object> history) {
         this.history = history;

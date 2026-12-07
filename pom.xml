@@ -14,7 +14,7 @@
     <version>2.0.3-SNAPSHOT</version>
     <name>JWebMP Client</name>
 
-    <description>A client library for interacting with JWebMP</description>
+    <description>JWebMP contracts for AJAX requests and responses, page configuration, and browser resource references.</description>
     <url>https://github.com/JWebMP/Client</url>
 
     <properties>
