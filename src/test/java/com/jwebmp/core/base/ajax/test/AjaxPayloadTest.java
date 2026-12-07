@@ -52,6 +52,36 @@ class AjaxPayloadTest {
     }
 
     @Test
+    void copiesBrowserRouteStateAndAttributesThenClearsThemOnAnEmptyCall() {
+        var incoming = JSON.readValue("""
+                {
+                  "route": "/inventory/quantity",
+                  "attributes": {"id": "quantity-button"},
+                  "state": {"tab": "inventory"},
+                  "history": {"navigationId": 4}
+                }
+                """, AjaxCall.class);
+        var call = new AjaxCall<>().setPageCall(true);
+        call.fromCall(incoming);
+
+        assertEquals("/inventory/quantity", call.getRoute());
+        assertEquals("quantity-button", call.getAttribute("id"));
+        assertEquals(Map.of("tab", "inventory"), call.getState());
+        assertEquals(Map.of("navigationId", 4), call.getHistory());
+        assertTrue(call.isPageCall());
+
+        call.getAttributes().put("id", "local-id");
+        assertEquals("quantity-button", incoming.getAttribute("id"));
+
+        call.fromCall(new AjaxCall<>());
+        assertNull(call.getRoute());
+        assertTrue(call.getAttributes().isEmpty());
+        assertNull(call.getState());
+        assertTrue(call.getHistory().isEmpty());
+        assertTrue(call.isPageCall());
+    }
+
+    @Test
     void serializesNamedResponseDataAndFailureStatus() throws Exception {
         var response = new AjaxResponse<>().addDataResponse("quantity", Map.of("value", 2));
         assertTrue(JSON.valueToTree(response).path("success").asBoolean());
