@@ -47,47 +47,34 @@ public interface IComponentEventBase<E extends GlobalEvents, J extends IComponen
     J addEvent(E event);
 
     /**
-     * Adds in the JavaScript References for the Features
-     *
-     * @return
+     * @return the stylesheet references needed when rendering registered events and features
      */
     Set<CSSReference> getCssReferencesAll();
 
     /**
-     * Returns the event type for this event
-     *
-     * @return
+     * @return the event type reported by the component
      */
     @JsonProperty(value = "eventType")
     IEventTypes<?> getEventTypes();
 
     /**
-     * Gets all registered events
-     * <p>
-     *
-     * @return A Hash Map containing the event type and the events associated with it
+     * @return the registered events
      */
     Set<E> getEvents();
 
     /**
-     * Returns all the events associated with the given type
-     *
-     * @param eventType
-     * @return
+     * @param eventType the event type to select
+     * @return the matching events
      */
     Set<IComponentEventBase<?, ?>> getEventsFor(IEventTypes<?> eventType);
 
     /**
-     * Adds in the JavaScript References for the Features
-     *
-     * @return
+     * @return the script references needed when rendering registered events and features
      */
     Set<JavascriptReference> getJavascriptReferencesAll();
 
     /**
-     * In case need to put extra logic here
-     *
-     * @return
+     * @return the generated JavaScript fragments for features and registered events
      */
     Set<StringBuilder> getQueriesAll();
 
@@ -103,17 +90,14 @@ public interface IComponentEventBase<E extends GlobalEvents, J extends IComponen
     J removeEvent(E event);
 
     /**
-     * Sets the event type of an event
-     *
-     * @param eventType
+     * @param eventType the event type to assign
+     * @return this component
      */
     J setEventType(IEventTypes<?> eventType);
 
     /**
-     * Sets all the events to tiny
-     *
-     * @param tiny
-     * @return
+     * @param tiny whether to use compact HTML for this component and its events
+     * @return this component
      */
     J setTiny(boolean tiny);
 

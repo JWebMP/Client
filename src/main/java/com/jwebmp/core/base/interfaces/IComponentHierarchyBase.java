@@ -96,103 +96,72 @@ public interface IComponentHierarchyBase<C extends GlobalChildren, J extends ICo
     J addClass(ICSSComponent<?> classComponent);
 
     /**
-     * Returns All the angular objects mapped to this component and its children
-     *
-     * @return
+     * @return the named data objects collected from this component and its descendants
      */
     Map<String, Object> getAngularObjectsAll();
 
     /**
-     * Returns the children ArrayList of type Component
-     * <p>
-     *
-     * @return An array list of components
+     * @return the immediate children in their current order
      */
     List<C> getChildren();
 
     /**
-     * Get an array list of all children and their children recursively Includes this object
-     * <p>
-     *
-     * @return A complete array list of all children at time of call
+     * @return the unique set containing this component and its descendants
      */
     Set<IComponentHierarchyBase<?, ?>> getChildrenHierarchy();
 
     /**
-     * Get an array list of all children and their children recursively Excludes this object
-     * <p>
-     *
-     * @param includeSelf Whether or not to include this component
-     *                    <p>
-     * @return A complete array list of all children at time of call
+     * @param includeSelf whether to include this component
+     * @return the unique set of matching components in the hierarchy
      */
     Set<IComponentHierarchyBase<?, ?>> getChildrenHierarchy(boolean includeSelf);
 
     /**
-     * Adds the children of this component onto the array list coming in
-     * <p>
+     * Adds the descendants of this component to the supplied set.
      *
-     * @param componentsToAddTo The component Array List to add to
-     *                          <p>
-     * @return original components added with
+     * @param componentsToAddTo the mutable set to extend
+     * @return the supplied set
      */
     Set<IComponentHierarchyBase<?, ?>> getChildrenHierarchy(Set<IComponentHierarchyBase<?, ?>> componentsToAddTo);
 
     /**
-     * Adds in the JavaScript References for all the children
-     *
-     * @return
+     * @return CSS resource references required by the component hierarchy
      */
     Set<CSSReference> getCssReferencesAll();
 
     /**
-     * Returns a complete list of events
-     *
-     * @return
+     * @return the set of events registered throughout the component hierarchy
      */
     Set<IEvent<?, ?>> getEventsAll();
 
     /**
-     * Adds in the JavaScript References for all the children
-     *
-     * @return
+     * @return JavaScript resource references required by the component hierarchy
      */
     Set<JavascriptReference> getJavascriptReferencesAll();
 
     /**
-     * Get the page this component exists on
-     * <p>
-     *
-     * @return A Page
+     * @return the page associated with this component
      */
     IPage<?> getPage();
 
     /**
-     * Gets the parent of this hierarchy item
-     *
-     * @return
+     * @return the parent component, or {@code null} if the component has no parent
      */
     IComponentHierarchyBase<?, ?> getParent();
 
     /**
-     * Returns all the feature queries associated to this component and all its children
-     *
-     * @return
+     * @return the script fragments collected from the component hierarchy and its features and events
      */
     Set<StringBuilder> getQueriesAll();
 
     /**
-     * *
-     * Returns all the variables for all the components
-     *
-     * @return
+     * @return the JavaScript variable declarations collected from the component hierarchy
      */
     Set<String> getVariablesAll();
 
     /**
-     * Creates loading part objects that return an injected instance of the class associated to that part
-     *
-     * @return
+     * @param events the events for a loading component when the implementation supplies one
+     * @return a loading component, or {@code null} when unavailable
      */
     IComponentHierarchyBase<C, ?> getLoadingPart(IEvent... events);
 
@@ -223,27 +192,20 @@ public interface IComponentHierarchyBase<C extends GlobalChildren, J extends ICo
     StringBuilder renderJavascriptAll();
 
     /**
-     * Sets the page this component belongs on.
-     * <p>
-     *
-     * @param page A Page
-     * @return This Class
+     * @param page the page to associate with the hierarchy, or {@code null} to reset the association
+     * @return this component
      */
     J setPage(IPage<?> page);
 
     /**
-     * Sets the parent of this item
-     *
-     * @param parent
-     * @return This Class
+     * @param parent the parent reference, or {@code null} to clear it
+     * @return this component
      */
     J setParent(IComponentHierarchyBase<?, ?> parent);
 
     /**
-     * Overrides this and all below components to set tiny false
-     *
-     * @param tiny
-     * @return
+     * @param tiny whether to use compact HTML for this component and its descendants
+     * @return this component
      */
     J setTiny(boolean tiny);
 
@@ -294,10 +256,8 @@ public interface IComponentHierarchyBase<C extends GlobalChildren, J extends ICo
     boolean removeClass(Enum<?> className);
 
     /**
-     * Sets the ID and adds the attribute to the global set
-     *
-     * @param id
-     * @return
+     * @param id the identifier to assign for this component
+     * @return this component
      */
     J setID(String id);
 
@@ -318,17 +278,13 @@ public interface IComponentHierarchyBase<C extends GlobalChildren, J extends ICo
     J addClass(ICssClassName className, ICssClassName... classNames);
 
     /**
-     * Returns a complete list of all class names associated with this component
-     * <p>
-     *
-     * @return
+     * @return the CSS class names assigned to this component
      */
     Set<String> getClasses();
 
     /**
-     * Sets the classes set
-     *
-     * @param classes a new set of classes
+     * @param classes the replacement CSS class names
+     * @return this component
      */
     J setClasses(Set<String> classes);
 
@@ -368,20 +324,19 @@ public interface IComponentHierarchyBase<C extends GlobalChildren, J extends ICo
     boolean readChildrenPropertyFirstResult(String propertyName, boolean returnBool);
 
     /**
-     * if children should be rendered
-     *
-     * @return
+     * @return whether this component renders its children
      */
     boolean isRenderChildren();
 
     /**
-     * if children should be rendered
-     *
-     * @param renderChildren
-     * @return
+     * @param renderChildren whether subsequent rendering includes this component's children
+     * @return this component
      */
     J setRenderChildren(boolean renderChildren);
 
+    /**
+     * @return the configuration objects assigned to this component
+     */
     Set<IConfiguration> getConfigurations();
 
     /**
@@ -393,13 +348,18 @@ public interface IComponentHierarchyBase<C extends GlobalChildren, J extends ICo
     J addConfiguration(IConfiguration configuration);
 
     /**
-     * Returns all the component based configurations for this object
-     *
-     * @param configurationType
-     * @return
+     * @param <T> the requested configuration type
+     * @param configurationType the class or interface used to filter configurations
+     * @param childrenHierarchy whether to include descendants as well as this component
+     * @return configurations assignable to the requested type
      */
     <T> Set<T> getConfigurations(Class<T> configurationType, boolean childrenHierarchy);
 
+    /**
+     * @param <T> the requested configuration type
+     * @param configurationType the class or interface used to filter configurations
+     * @return configurations assignable to the requested type on this component
+     */
     default <T> Set<T> getConfigurations(Class<T> configurationType) {
         return getConfigurations(configurationType, false);
     }

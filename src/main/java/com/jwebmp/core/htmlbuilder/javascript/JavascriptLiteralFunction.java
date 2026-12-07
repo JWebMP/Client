@@ -69,34 +69,26 @@ public abstract class JavascriptLiteralFunction<J extends JavascriptLiteralFunct
     }
 
     /**
-     * The actual string to include in the function
-     *
-     * @return
+     * @return the literal JavaScript content supplied by a concrete renderer
      */
     public abstract StringBuilder getLiteralFunction();
 
     /**
-     * Sets the function's ending string
-     *
-     * @return
+     * @return the configured prefix builder for this literal function
      */
     public StringBuilder getLiteralFunctionStartingString() {
         return literalFunctionStartingString;
     }
 
     /**
-     * Sets the function starting string
-     *
-     * @param literalFunctionStartingString
+     * @param literalFunctionStartingString the replacement prefix builder to store by reference
      */
     public void setLiteralFunctionStartingString(StringBuilder literalFunctionStartingString) {
         this.literalFunctionStartingString = literalFunctionStartingString;
     }
 
     /**
-     * Gets any functional argument that may be required
-     *
-     * @return
+     * @return the live list of argument strings, initialized to an empty mutable list when unset
      */
     public final List<String> getFunctionArugments() {
         if (functionArugments == null) {
@@ -106,9 +98,7 @@ public abstract class JavascriptLiteralFunction<J extends JavascriptLiteralFunct
     }
 
     /**
-     * Sets any functional arguments required
-     *
-     * @param functionArugments
+     * @param functionArugments the replacement argument list to store by reference, or {@code null} to reset it
      */
     public final void setFunctionArugments(List<String> functionArugments) {
         this.functionArugments = functionArugments;

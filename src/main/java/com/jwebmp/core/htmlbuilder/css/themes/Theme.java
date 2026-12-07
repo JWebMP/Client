@@ -73,9 +73,9 @@ public abstract class Theme implements ITheme, Comparator<Theme>, Serializable {
     }
 
     /**
-     * Returns this theme's class name
+     * Returns the CSS class supplied when constructing the theme.
      *
-     * @return
+     * @return the configured class name, or {@code null} if omitted
      */
     @Override
     public final String getClassName() {
@@ -83,10 +83,9 @@ public abstract class Theme implements ITheme, Comparator<Theme>, Serializable {
     }
 
     /**
-     * Returns all the CSS References used by this theme
-     * <p>
+     * Returns the mutable stylesheet reference list. The first access initializes it to an empty list.
      *
-     * @return
+     * @return the live list of CSS references
      */
     @Override
     public final List<CSSReference> getCssReferences() {
@@ -97,10 +96,9 @@ public abstract class Theme implements ITheme, Comparator<Theme>, Serializable {
     }
 
     /**
-     * Returns all JavaScript references used by this theme
-     * <p>
+     * Returns the mutable script reference list. The first access initializes it to an empty list.
      *
-     * @return
+     * @return the live list of JavaScript references
      */
     @Override
     public final List<JavascriptReference> getJavascriptReferences() {
@@ -111,10 +109,9 @@ public abstract class Theme implements ITheme, Comparator<Theme>, Serializable {
     }
 
     /**
-     * Returns a size 30x30 icon if present
-     * <p>
+     * Returns the configured small icon location.
      *
-     * @return
+     * @return the 30 by 30 icon location, or {@code null} if omitted
      */
     @Override
     public final String getSize30Icon() {
@@ -122,10 +119,9 @@ public abstract class Theme implements ITheme, Comparator<Theme>, Serializable {
     }
 
     /**
-     * Returns a size 60x60 icon if present
-     * <p>
+     * Returns the configured medium icon location.
      *
-     * @return
+     * @return the 60 by 60 icon location, or {@code null} if omitted
      */
     @Override
     public final String getSize60Icon() {
@@ -133,10 +129,9 @@ public abstract class Theme implements ITheme, Comparator<Theme>, Serializable {
     }
 
     /**
-     * Returns a size 90x90 icon if present
-     * <p>
+     * Returns the configured large icon location.
      *
-     * @return
+     * @return the 90 by 90 icon location, or {@code null} if omitted
      */
     @Override
     public final String getSize90Icon() {
@@ -144,9 +139,9 @@ public abstract class Theme implements ITheme, Comparator<Theme>, Serializable {
     }
 
     /**
-     * Returns the CSS Class name for this theme
+     * Returns the name supplied when constructing the theme.
      *
-     * @return
+     * @return the configured theme name
      */
     @Override
     public final String getName() {
@@ -169,18 +164,19 @@ public abstract class Theme implements ITheme, Comparator<Theme>, Serializable {
     }
 
     /**
-     * Sets if the class name should be rendered
+     * Returns whether the theme class is enabled for rendering.
      *
-     * @return
+     * @return {@code true} if the class is enabled, which is the default
      */
     public boolean isRenderClassName() {
         return renderClassName;
     }
 
     /**
-     * Sets if the class name should be rendered
+     * Changes whether the theme class is enabled for rendering.
      *
-     * @param renderClassName
+     * @param renderClassName {@code true} to enable the theme class or {@code false} to suppress it
+     * @throws NullPointerException if {@code renderClassName} is {@code null}
      */
     public void setRenderClassName(Boolean renderClassName) {
         this.renderClassName = renderClassName;

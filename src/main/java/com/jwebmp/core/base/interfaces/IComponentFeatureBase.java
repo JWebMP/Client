@@ -49,16 +49,12 @@ public interface IComponentFeatureBase<F extends GlobalFeatures, J extends IComp
     J addVariable(String variable);
 
     /**
-     * Adds in the JavaScript References for the Features
-     *
-     * @return
+     * @return the stylesheet references required by this feature and its nested features
      */
     Set<CSSReference> getCssReferencesAll();
 
     /**
-     * Adds in the JavaScript References for the Features
-     *
-     * @return
+     * @return the script references required by this feature and its nested features
      */
     Set<JavascriptReference> getJavascriptReferencesAll();
 
@@ -70,44 +66,32 @@ public interface IComponentFeatureBase<F extends GlobalFeatures, J extends IComp
     String getName();
 
     /**
-     * Returns any client side options available with this component
-     *
-     * @return
+     * @return the JavaScript options associated with this feature, when provided by the implementation
      */
     JavaScriptPart<?> getOptions();
 
     /**
-     * Gets the render priority of this feature
-     *
-     * @return
+     * @return the asset and feature render priority
      */
     RequirementsPriority getPriority();
 
     /**
-     * Returns all Queries Associated with a component
-     *
-     * @return
+     * @return the generated JavaScript query fragments associated with this feature
      */
     Set<StringBuilder> getQueriesAll();
 
     /**
-     * Sets the sort order for this feature. Default 10000
-     *
-     * @return
+     * @return the ordering value used when rendering this feature
      */
     Integer getSortOrder();
 
     /**
-     * Returns the list of variables
-     *
-     * @return
+     * @return the registered JavaScript variable declarations
      */
     Set<String> getVariables();
 
     /**
-     * Sets if this feature must be rendered in an $(document).ready statement
-     *
-     * @return If this feature has executed the assignFunctionToComponents method
+     * @return whether the feature requests rendering in the document-ready script
      */
     boolean isRenderAfterLoad();
 
@@ -144,10 +128,7 @@ public interface IComponentFeatureBase<F extends GlobalFeatures, J extends IComp
     boolean scriptAvailable();
 
     /**
-     * Returns a list of all the features associated with this component
-     * <p>
-     *
-     * @return An ArrayList of features
+     * @return the features associated with this component
      */
     Set<F> getFeatures();
 
@@ -157,17 +138,13 @@ public interface IComponentFeatureBase<F extends GlobalFeatures, J extends IComp
     void checkAssignedFunctions();
 
     /**
-     * Sets the associated component
-     *
-     * @param component
-     * @return This object
+     * @param component the associated component
+     * @return this feature
      */
     J setComponent(IComponentHierarchyBase<?, ?> component);
 
     /**
-     * Gets the component
-     *
-     * @return A typed component
+     * @return the component associated with this feature, or {@code null} if unset
      */
     IComponentHierarchyBase<?, ?> getComponent();
 }

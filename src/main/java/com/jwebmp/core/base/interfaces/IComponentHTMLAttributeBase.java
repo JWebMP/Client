@@ -43,10 +43,11 @@ public interface IComponentHTMLAttributeBase<
     J addAttribute(GlobalAttributes attribute, Object value);
 
     /**
-     * Renders the double quotas as single for the attributes
+     * Sets the quote style used to render attribute values.
      *
-     * @param invertColonRender
-     * @return
+     * @param invertColonRender {@code true} to wrap attribute values in single quotes and replace internal single
+     *     quotes with double quotes, or {@code false} for double quotes around values and single quotes inside
+     * @return this component
      */
     public @org.jspecify.annotations.NonNull J setInvertColonRender(boolean invertColonRender);
 
@@ -202,16 +203,16 @@ public interface IComponentHTMLAttributeBase<
     Boolean getAttribute(A attributeValue, Boolean uselessInt);
 
     /**
-     * Returns the attributes map
+     * Returns the component's configured attributes.
      *
-     * @return
+     * @return the mutable map of attribute names to configured values
      */
     Map<String, String> getAttributes();
 
     /**
-     * A set of attributes that can be used as hard overrides for any custom attributes specified
+     * Returns attributes that take precedence during rendering.
      *
-     * @return
+     * @return the mutable map of explicit overrides by attribute name
      */
     Map<String, String> getOverrideAttributes();
 }

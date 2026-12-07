@@ -63,46 +63,39 @@ public interface IComponentDependencyBase<J extends IComponentBase<J>> {
     Set<CSSReference> getCssReferences();
 
     /**
-     * Return all the CSS References associated with this component
+     * Returns stylesheet dependencies, including any added by an overriding component implementation.
      *
-     * @return
+     * @return the stylesheet references for rendering
      */
     Set<CSSReference> getCssReferencesAll();
 
     /**
-     * Returns all the CSS references with the given priority
+     * Collects stylesheet references whose configured priority matches the argument.
      *
-     * @param priority
-     * 		The priority of the references to retrieve
-     *
-     * @return A new array list of all the requested for references
+     * @param priority the priority to select
+     * @return a separate set containing the matching stylesheet references
      */
     Set<CSSReference> getCssReferencesAll(RequirementsPriority priority);
 
     /**
-     * Returns the JavaScript links attached to this component
-     * <p>
+     * Returns the script references attached directly to the component.
      *
-     * @return
+     * @return the component's JavaScript references
      */
     Set<JavascriptReference> getJavascriptReferences();
 
     /**
-     * Return all the CSS References associated with this component.
-     * Override and add the references required for the functionality
+     * Returns script dependencies, including any added by an overriding component implementation.
      *
-     * @return
+     * @return the JavaScript references for rendering
      */
     Set<JavascriptReference> getJavascriptReferencesAll();
 
     /**
-     * Returns all the CSS references with the given priority
-     * Override and add the references required for the functionality
+     * Collects script references whose configured priority matches the argument.
      *
-     * @param priority
-     * 		The priority of the references to retrieve
-     *
-     * @return A new array list of all the requested for references
+     * @param priority the priority to select
+     * @return a separate set containing the matching JavaScript references
      */
     Set<JavascriptReference> getJavascriptReferencesAll(RequirementsPriority priority);
 

@@ -91,9 +91,7 @@ public class JavaScriptPart<J extends JavaScriptPart<J>> implements Serializable
     }
 
     /**
-     * Returns the JSON Renderer
-     *
-     * @return
+     * @return the JSON object reader configured through the Guice JSON representation binding
      */
     @JsonIgnore
     public ObjectReader getJsonObjectReader() {
@@ -101,9 +99,7 @@ public class JavaScriptPart<J extends JavaScriptPart<J>> implements Serializable
     }
 
     /**
-     * Returns the raw function renderer
-     *
-     * @return
+     * @return the Guice object mapper for JavaScript function serialization
      */
     @JsonIgnore
     public ObjectMapper getFunctionObjectMapper() {
@@ -176,10 +172,7 @@ public class JavaScriptPart<J extends JavaScriptPart<J>> implements Serializable
     }
 
     /**
-     * Set the render type
-     * <p>
-     *
-     * @return
+     * @return the JavaScript part type used by the base implementation
      */
     @JsonIgnore
     public JavascriptPartType getJavascriptType() {
@@ -187,9 +180,7 @@ public class JavaScriptPart<J extends JavaScriptPart<J>> implements Serializable
     }
 
     /**
-     * Returns the JavaScript renderer
-     *
-     * @return
+     * @return the configured JavaScript writer, or {@code null} if lookup fails with a null reference
      */
     @JsonIgnore
     public ObjectWriter getJavascriptObjectMapper() {
@@ -202,9 +193,7 @@ public class JavaScriptPart<J extends JavaScriptPart<J>> implements Serializable
     }
 
     /**
-     * Returns the JSON Renderer
-     *
-     * @return
+     * @return the Guice object writer for JSON serialization
      */
     @JsonIgnore
     public ObjectWriter getJsonObjectMapper() {
@@ -212,11 +201,7 @@ public class JavaScriptPart<J extends JavaScriptPart<J>> implements Serializable
     }
 
     /**
-     * Method isRenderEmptyBraces returns the renderEmptyBraces of this JavaScriptPart object.
-     * <p>
-     * if empty braces should be rendered
-     *
-     * @return the renderEmptyBraces (type boolean) of this JavaScriptPart object.
+     * @return whether empty object braces are emitted when rendering this part, false by default
      */
     @JsonIgnore
     public boolean isRenderEmptyBraces() {
@@ -224,10 +209,8 @@ public class JavaScriptPart<J extends JavaScriptPart<J>> implements Serializable
     }
 
     /**
-     * If this part should render when its just empty braces
-     *
-     * @param renderEmptyBraces
-     * @return
+     * @param renderEmptyBraces whether to emit empty object braces
+     * @return this part
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
@@ -236,6 +219,9 @@ public class JavaScriptPart<J extends JavaScriptPart<J>> implements Serializable
         return (J) this;
     }
 
+    /**
+     * @return the configured JavaScript reader, or {@code null} if lookup fails with a null reference
+     */
     @JsonIgnore
     public ObjectReader getJavascriptObjectReader() {
         try {
@@ -297,9 +283,7 @@ public class JavaScriptPart<J extends JavaScriptPart<J>> implements Serializable
     }
 
     /**
-     * Sets the JW ID to send if necessary
-     *
-     * @return
+     * @return the optional identifier used when returning this part, or {@code null} when unset
      */
     @JsonProperty(value = "$jwid")
     public String getReferenceId() {
@@ -307,9 +291,7 @@ public class JavaScriptPart<J extends JavaScriptPart<J>> implements Serializable
     }
 
     /**
-     * Sets the JW ID to send if necessary
-     *
-     * @param referenceId
+     * @param referenceId the identifier to associate with this part, or {@code null} to clear it
      */
     @JsonProperty(value = "$jwid")
     public void setReferenceId(String referenceId) {
@@ -317,9 +299,7 @@ public class JavaScriptPart<J extends JavaScriptPart<J>> implements Serializable
     }
 
     /**
-     * Method isConfigured returns the configured of this JavaScriptPart object.
-     *
-     * @return the configured (type boolean) of this JavaScriptPart object.
+     * @return {@code true} for this base implementation
      */
     @JsonIgnore
     public boolean isConfigured() {
@@ -327,9 +307,7 @@ public class JavaScriptPart<J extends JavaScriptPart<J>> implements Serializable
     }
 
     /**
-     * Method isInitialized returns the initialized of this JavaScriptPart object.
-     *
-     * @return the initialized (type boolean) of this JavaScriptPart object.
+     * @return {@code true} for this base implementation
      */
     @JsonIgnore
     public boolean isInitialized() {

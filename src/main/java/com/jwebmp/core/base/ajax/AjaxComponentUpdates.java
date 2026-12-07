@@ -53,18 +53,15 @@ public class AjaxComponentUpdates<J extends AjaxComponentUpdates<J>> extends Jav
     }
 
     /**
-     * Returns the HTML of the component
-     *
-     * @return
+     * @return the markup to send for the update, or {@code null} if unset
      */
     public String getHtml() {
         return html;
     }
 
     /**
-     * Sets the HTML
-     *
-     * @param html
+     * @param html the markup to send to the client, or {@code null} to clear it
+     * @return this update
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setHtml(String html) {
@@ -73,18 +70,15 @@ public class AjaxComponentUpdates<J extends AjaxComponentUpdates<J>> extends Jav
     }
 
     /**
-     * Returns which component ID is getting replaced
-     *
-     * @return
+     * @return the target component identifier, or {@code null} if unset
      */
     public String getId() {
         return id;
     }
 
     /**
-     * Sets the ID being used for the insert type
-     *
-     * @param id
+     * @param id the target component identifier, or {@code null} to clear it
+     * @return this update
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setId(String id) {
@@ -93,18 +87,15 @@ public class AjaxComponentUpdates<J extends AjaxComponentUpdates<J>> extends Jav
     }
 
     /**
-     * Sets the type of insert that should occur on component ID
-     *
-     * @return
+     * @return the operation to apply to the target, or {@code null} if unset
      */
     public AjaxComponentInsertType getInsertType() {
         return insertType;
     }
 
     /**
-     * Sets the type of insert that should occur on component ID
-     *
-     * @param insertType
+     * @param insertType the operation to apply, or {@code null} to clear it
+     * @return this update
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setInsertType(AjaxComponentInsertType insertType) {
