@@ -152,18 +152,17 @@ public class WebReference<J extends WebReference<J>>
     }
 
     /**
-     * Sets whether or not to use "min.js" or use a folder for the min directory
-     *
-     * @return if min is used
+     * @return the shared filename minification setting, false by default
      */
     public static boolean isUseMinAtEndOfExtension() {
         return useMinAtEndOfExtension;
     }
 
     /**
-     * Sets whether or not to append min into the filename
+     * Controls whether rendered URLs insert {@code .min} before the filename extension.
+     * Remote references also require {@link #isCanMinifyAtRemote()}.
      *
-     * @param useMinAtEndOfExtension if min is used
+     * @param useMinAtEndOfExtension the shared minification setting for all references
      */
     public static void setUseMinAtEndOfExtension(boolean useMinAtEndOfExtension) {
         WebReference.useMinAtEndOfExtension = useMinAtEndOfExtension;
@@ -359,9 +358,7 @@ public class WebReference<J extends WebReference<J>>
     }
 
     /**
-     * Whether or not to return the local reference or the remote reference
-     *
-     * @return Always this
+     * @return whether URL rendering uses local references, true by default
      */
     @JsonProperty("local")
     public static boolean isIsLocal() {
@@ -369,9 +366,7 @@ public class WebReference<J extends WebReference<J>>
     }
 
     /**
-     * Sets whether this reference should be local or remote
-     *
-     * @param isLocal If local references must be used
+     * @param isLocal the shared setting to use local URLs when true and remote URLs when false
      */
     public static void setIsLocal(boolean isLocal) {
         WebReference.isLocal = isLocal;
@@ -460,9 +455,7 @@ public class WebReference<J extends WebReference<J>>
     }
 
     /**
-     * If the version number should be appended for caching
-     *
-     * @return if version identification is enabled
+     * @return whether rendered URLs include the version parameter, false by default
      */
     @SuppressWarnings("WeakerAccess")
     public static boolean isUseVersionIdentifier() {
@@ -470,9 +463,7 @@ public class WebReference<J extends WebReference<J>>
     }
 
     /**
-     * If the version number should be appended for caching
-     *
-     * @param useVersionIdentifier If version identification is enabled
+     * @param useVersionIdentifier the shared setting to include the version as a URL query parameter
      */
     public static void setUseVersionIdentifier(boolean useVersionIdentifier) {
         WebReference.useVersionIdentifier = useVersionIdentifier;
@@ -512,9 +503,7 @@ public class WebReference<J extends WebReference<J>>
     }
 
     /**
-     * If this reference is a cordova reference, e.g. does it render in the dynamic site loader
-     * <p>
-     * if cordova is required
+     * @return whether the reference is marked as requiring Cordova, false by default
      */
     public boolean isCordovaRequired() {
         return cordovaRequired;
@@ -542,9 +531,8 @@ public class WebReference<J extends WebReference<J>>
     }
 
     /**
-     * A specified class name that can identify these classes on the html
-     *
-     * @param specifiedClassName A class string to add
+     * @param specifiedClassName the class attribute value supplied to resource renderers, or {@code null} to clear it
+     * @return this reference
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setSpecifiedClassName(String specifiedClassName) {
@@ -610,19 +598,15 @@ public class WebReference<J extends WebReference<J>>
     }
 
     /**
-     * Gets the id that must be applied to the link that is generated
-     *
-     * @return
+     * @return the identifier supplied to resource renderers, or {@code null} if unset
      */
     public String getLinkId() {
         return linkId;
     }
 
     /**
-     * Sets the link id that must be applied when it is generated
-     *
-     * @param linkId
-     * @return
+     * @param linkId the rendered element identifier, or {@code null} to clear it
+     * @return this reference
      */
     @SuppressWarnings("unchecked")
     public @org.jspecify.annotations.NonNull J setLinkId(String linkId) {
@@ -643,6 +627,9 @@ public class WebReference<J extends WebReference<J>>
         return (J) this;
     }
 
+    /**
+     * @return the mutable insertion-ordered map of additional resource attributes, initially empty
+     */
     public Map<String, String> getAdditionalAttributes() {
         return additionalAttributes;
     }

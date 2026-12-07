@@ -24,15 +24,19 @@ import com.jwebmp.core.base.html.interfaces.*;
 public enum LabelAttributes implements AttributeDefinitions {
 
     /**
-     * Returns the labeled control
+     * Legacy token corresponding to the DOM control property.
+     * Use {@link #For} to associate a label with a control in HTML.
      */
     Control,
     /**
-     * Returns a reference to the form that contains the label
+     * Legacy token retained for form association metadata.
+     * The browser determines a label's form from its associated control.
      */
     Form,
     /**
-     * Sets or returns the value of the for attribute of a label
+     * The HTML {@code for} attribute, whose value identifies the labeled control.
+     *
+     * @see <a href="https://html.spec.whatwg.org/multipage/forms.html#attr-label-for">HTML for attribute</a>
      */
     For,
     ;

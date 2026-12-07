@@ -19,6 +19,9 @@ package com.jwebmp.core.base.html.attributes;
 import com.jwebmp.core.base.html.interfaces.*;
 
 /**
+ * Input type tokens and legacy component identifiers used by the input API.
+ *
+ * @see <a href="https://html.spec.whatwg.org/multipage/input.html#states-of-the-type-attribute">HTML input states</a>
  * @author mmagon
  */
 public enum InputTypes implements AttributeDefinitions {
@@ -40,11 +43,11 @@ public enum InputTypes implements AttributeDefinitions {
      */
     Date,
     /**
-     * The date time input type
+     * The legacy {@code datetime} token. Use {@link #Datetime_local} for a local date and time control.
      */
     Datetime,
     /**
-     *
+     * A local date and time control, rendered as {@code datetime-local}.
      */
     Datetime_local,
     /**
@@ -141,11 +144,11 @@ public enum InputTypes implements AttributeDefinitions {
      */
     Value,
     /**
-     * This is a tag not a type
+     * The component identifier for an HTML {@code select} element.
      */
     Select,
     /**
-     * This is a tag not a type
+     * The component identifier for an HTML {@code textarea} element.
      */
     TextArea;
 
