@@ -42,92 +42,62 @@ public interface IComponentBase<J extends IComponentBase<J>> extends Cloneable, 
     J cloneComponent();
 
     /**
-     * Gets the ID of this component
-     * <p>
-     *
-     * @return The ID of this component
+     * @return the component identifier
      */
     String getID();
 
     /**
-     * Returns the ID with the # in the front of it
-     * <p>
-     *
-     * @param jQueryHolder Anything
-     *                     <p>
-     * @return An ID starting with #
+     * @param jQueryHolder unused selector overload argument
+     * @return the component identifier prefixed with {@code #}
      */
     String getID(boolean jQueryHolder);
 
     /**
-     * Returns the component rendering for JQuery string Requires the rendering for component is set
-     * <p>
-     *
-     * @return $(' # x ').
+     * @return a jQuery selector expression for the component ID, ending with a dot for chaining
      */
     String getJQueryID();
 
     /**
-     * Returns the new line character according to Running Environment
-     * <p>
-     *
-     * @return A new line if is in development mode
+     * @return the rendering newline, or the empty string when compact rendering is enabled
      */
     String getNewLine();
 
     /**
-     * Returns a map of user defined properties for this component
-     *
-     * @return
+     * @return the user-defined properties associated with this component
      */
     Map<String, Object> getProperties();
 
     /**
-     * returns a new StringSuilder of the raw text with the specific tab counts
-     * <p>
-     *
-     * @param tabCounts <p>
-     * @return
+     * @param tabCounts the indentation depth passed through the rendering API
+     * @return a builder containing the component's raw text
      */
     StringBuilder getText(int tabCounts);
 
     /**
-     * If this component is already configured
-     *
-     * @return
+     * @return whether the component has been marked configured
      */
     boolean isConfigured();
 
     /**
-     * Specifies whether or not to render this component in a Production/QA fashion
-     * <p>
-     *
-     * @return If this component will render in production mode
+     * @return whether compact HTML rendering is enabled
      */
     boolean isTiny();
 
     /**
-     * If this component is already configured
-     *
-     * @param configured
-     * @return
+     * @param configured whether to mark the component configured
+     * @return this component
      */
     J setConfigured(boolean configured);
 
     /**
-     * Sets the ID of this component
-     * <p>
-     *
-     * @param id The ID
-     * @return
+     * @param id the identifier to assign
+     * @return this component
      */
     J setID(String id);
 
     /**
-     * Sets this components user defined properties
-     *
-     * @param properties
-     * @return
+     * @param properties the replacement user-defined properties
+     * @return this component
      */
     J setProperties(Map<String, Object> properties);
 
@@ -144,53 +114,49 @@ public interface IComponentBase<J extends IComponentBase<J>> extends Cloneable, 
     }
 
     /**
-     * Sets this components Raw Text
-     * <p>
-     *
-     * @param text The text to display as Raw Text
-     * @return
+     * @param text the raw text content
+     * @return this component
      */
     J setText(String text);
 
     /**
-     * Sets this components Raw Text
-     * <p>
-     *
-     * @param text The text to display as Raw Text
-     * @return
+     * @param text the builder whose current string content is copied
+     * @return this component
+     * @throws NullPointerException if text is null
      */
     J setText(StringBuilder text);
 
     /**
-     * If this component will render as tiny HTML. Global override value
-     * <p>
-     *
-     * @param tiny Set if this component must render as tiny HTML. Does not affect CSS or JavaScript rendering
-     * @return
+     * @param tiny whether to emit compact HTML
+     * @return this component
      */
     J setTiny(boolean tiny);
 
     /**
-     * Returns if this component is needing refresh on next Ajax call
-     * <p>
-     *
-     * @return true if going to be touched
+     * @return whether the component is marked for an AJAX refresh
      */
     boolean isTouched();
 
     /**
-     * Mark this component as needing refresh to the Ajax Controller
-     * <p>
-     *
-     * @param touched Whether or not to update on next ajax call
-     * @return
+     * @param touched whether to mark the component for an AJAX refresh
+     * @return this component
      */
     J setTouched(boolean touched);
 
+    /**
+     * @return the component type used by the framework
+     */
     ComponentTypes getComponentType();
 
+    /**
+     * @return whether the renderer has marked this component as a rendering entry point
+     */
     boolean isStartOfRender();
 
+    /**
+     * @param startOfRender whether to mark this component as a rendering entry point
+     * @return this component
+     */
     J setStartOfRender(boolean startOfRender);
 
     /**
