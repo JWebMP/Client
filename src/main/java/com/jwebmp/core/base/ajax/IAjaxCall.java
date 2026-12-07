@@ -26,96 +26,80 @@ import java.util.Map;
 
 public interface IAjaxCall<J extends AjaxCall<J>> extends IJsonRepresentation<J> {
     /**
-     * Returns this component ID
-     *
-     * @return
+     * @return the submitted component identifier, or {@code null} when unset
      */
     String getComponentId();
 
     /**
      * Copies the incoming event data into this call for event handling.
      * Attributes, state, history, and unrecognized JSON fields receive shallow map copies.
+     * Parameters and browser storage are shared with the source.
      * Server-populated headers and the page-call flag retain their values on this call.
      *
      * @param incoming the source call
      * @return this call
+     * @throws NullPointerException if {@code incoming} is {@code null}
      */
     J fromCall(AjaxCall<?> incoming);
 
     /**
-     * Returns this date time of this call
-     *
-     * @return
+     * @return the submitted event timestamp, or {@code null} when unset
      */
     Date getDatetime();
 
     /**
-     * Sets this calls component
-     *
-     * @param component
+     * @param component the resolved server-side component, or {@code null} to clear it
+     * @return this call
      */
     J setComponent(IComponentHierarchyBase<?, ?> component);
 
     /**
-     * Gets event type
-     *
-     * @return
+     * @return the event type, or {@code null} when unset
      */
     IEventTypes<?> getEventType();
 
     /**
-     * Sets this component ID
-     *
-     * @param componentId
+     * @param componentId the identifier of the originating component, or {@code null} to clear it
+     * @return this call
      */
     J setComponentId(String componentId);
 
     /**
-     * Sets the date time of this call
-     *
-     * @param datetime
+     * @param datetime the submitted event timestamp, or {@code null} to clear it
+     * @return this call
      */
     J setDatetime(Date datetime);
 
     /**
-     * Returns this calls component
-     *
-     * @return
+     * @return the resolved server-side component, or {@code null} before it is set
      */
     IComponentHierarchyBase<?, ?> getComponent();
 
     /**
-     * Sets the event type
-     *
-     * @param eventType
+     * @param eventType the event type, or {@code null} to clear it
+     * @return this call
      */
     J setEventType(IEventTypes<?> eventType);
 
     /**
-     * Returns a list of parameters
-     *
-     * @return
+     * @return the parameter map, initialized to an empty mutable map on first access if unset
      */
     Map<String, String> getParameters();
 
     /**
-     * Sets the list of parameters
-     *
-     * @param parameters
+     * @param parameters the parameter map to store by reference, or {@code null} to reset it
+     * @return this call
      */
     J setParameters(Map<String, String> parameters);
 
     /**
-     * Returns the event class this event is associated with
-     *
-     * @return
+     * @return the submitted event class name, or {@code null} when unset
      */
     String getClassName();
 
     /**
-     * Sets the class name this event is associated with
-     *
-     * @param className
+     * @param className the event class name, or {@code null} to clear it
+     * @return this call
      */
     J setClassName(String className);
 }
