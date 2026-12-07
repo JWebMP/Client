@@ -33,9 +33,12 @@ public interface IAjaxCall<J extends AjaxCall<J>> extends IJsonRepresentation<J>
     String getComponentId();
 
     /**
-     * Creates this as a copy from the incoming call
+     * Copies the incoming event data into this call for event handling.
+     * Attributes, state, history, and unrecognized JSON fields receive shallow map copies.
+     * Server-populated headers and the page-call flag retain their values on this call.
      *
-     * @param incoming
+     * @param incoming the source call
+     * @return this call
      */
     J fromCall(AjaxCall<?> incoming);
 
